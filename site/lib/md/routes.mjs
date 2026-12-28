@@ -24,6 +24,7 @@ export const RENDERED = [
   "/",
   "/features",
   "/resources",
+  "/resources/[topic]",
   "/about",
   "/determinism",
   "/problems",

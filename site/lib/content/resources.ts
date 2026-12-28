@@ -155,12 +155,14 @@ export const resourceGroups = (sizes?: FileSizes): Group[] => [
 export const RESOURCES = {
   path: "/resources",
   meta: {
-    title: "Motion graphics resources: easing, components, agents | vawe",
-    description: `${EASES.length} CSS easing functions, ${MOVES.length} video components with clips, the files an AI agent reads to make a video, guides, and comparisons with Remotion, HyperFrames, Motion Canvas and Lottie.`,
+    title: "Motion graphics and video-from-code resources | vawe",
+    description: "References, tools and free assets for making video with code: easing, web animation, ffmpeg, sound, fonts, colour, shaders, 3D and motion design.",
   } as Meta,
   crumb: { current: "Resources" } as Crumb,
-  h1: "Resources for motion graphics by code",
-  lede: (count: number) =>
-    `Easing curves, video components, files for AI agents, guides and comparisons: ${count} links in six groups. The easing page holds ${EASES.length} curves, and the video components library holds ${MOVES.length} components, each with the CSS and one markdown file to copy, and ${MOVES.filter((m) => m.clipHash).length} of them with a short clip. The agent files are plain text that a model can fetch without a browser.`,
+  h1: "Resources for video and motion by code",
+  lede: (topics: number, links: number, checked: string) =>
+    `${links} references, tools and assets on other sites, in ${topics} topics. The links were checked on ${checked}. Below them are the pages and files of vawe itself.`,
+  topicsTitle: "Topics",
+  ownTitle: "From vawe",
   tocLabel: "Groups",
 };

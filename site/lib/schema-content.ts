@@ -33,6 +33,17 @@ const isoDuration = (seconds: number) => `PT${Number(seconds.toFixed(2))}S`;
 // Google rejects a date-only uploadDate ("missing a timezone"); a bare YYYY-MM-DD becomes midnight UTC.
 const isoDateTime = (date: string) => (/^\d{4}-\d{2}-\d{2}$/.test(date) ? `${date}T00:00:00Z` : date);
 
+// An ItemList of links, for /resources and its topic pages.
+export function linkListSchema(name: string, links: { title: string; url: string }[]) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    name,
+    numberOfItems: links.length,
+    itemListElement: links.map((l, i) => ({ "@type": "ListItem", position: i + 1, url: l.url, name: l.title })),
+  };
+}
+
 export function templatesItemListSchema() {
   return {
     "@context": "https://schema.org",

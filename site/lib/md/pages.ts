@@ -15,6 +15,7 @@ import { EXPLAINER, PRODUCT_SHOWCASE, type VideoTypePage } from "../content/vide
 import { OPEN, PROBLEMS_PAGE, SOLVED, STATUS_LABEL, type Problem } from "../content/problems";
 import { REMOTION_ALTERNATIVES } from "../content/remotion-alternatives";
 import { RESOURCES, resourceGroups } from "../content/resources";
+import { CHECKED, TOPICS, domainOf, facts, ownLinks, topicById, topicPath } from "../content/resource-topics";
 import { ROADMAP } from "../content/roadmap";
 import { COMPARE_REMOTION_HYPERFRAMES as COMPARE } from "../content/compare";
 import { GROUP_PAGES, groupFacts, groupMetaDescription, groupMetaTitle, groupPage, groupPath } from "../content/move-groups";
@@ -117,19 +118,38 @@ const features = single(FEATURES.path, FEATURES.meta, () =>
   ], FEATURES.next),
 );
 
-const resources = single(RESOURCES.path, RESOURCES.meta, () => {
-  const groups = resourceGroups();
-  const count = groups.reduce((n, g) => n + g.items.length, 0);
-  return {
-    title: RESOURCES.h1,
-    description: RESOURCES.meta.description,
-    updated: dates[RESOURCES.path],
-    body: join([
-      RESOURCES.lede(count),
-      ...groups.map((g) => join([heading(2, g.title), g.lead, g.items.map((i) => item(i.title, i.href, i.line)).join("\n")])),
-    ]),
-  };
-});
+const resources = single(RESOURCES.path, RESOURCES.meta, () => ({
+  title: RESOURCES.h1,
+  description: RESOURCES.meta.description,
+  updated: dates[RESOURCES.path],
+  body: join([
+    RESOURCES.lede(TOPICS.length, TOPICS.reduce((n, t) => n + t.links.length, 0), CHECKED),
+    heading(2, RESOURCES.topicsTitle),
+    TOPICS.map((t) => item(t.title, topicPath(t.id), t.description)).join("\n"),
+    heading(2, RESOURCES.ownTitle),
+    ...resourceGroups().map((g) => join([heading(3, g.title), g.lead, g.items.map((i) => item(i.title, i.href, i.line)).join("\n")])),
+  ]),
+}));
+
+const resourceTopic: Renderer = {
+  entries: () => TOPICS.map((t) => ({ path: topicPath(t.id), title: t.seoTitle, description: t.description, kind: "item", full: false })),
+  render: ({ topic }) => {
+    const t = topicById(topic);
+    if (!t) return null;
+    return {
+      title: t.title,
+      description: t.description,
+      updated: CHECKED,
+      body: join([
+        t.intro,
+        heading(2, `${t.links.length} links, checked ${CHECKED}`),
+        t.links.map((l) => `- [${l.title}](${l.url}): ${l.line} (${domainOf(l.url)}; ${facts(l)})`).join("\n"),
+        heading(2, "On vawe.dev"),
+        ownLinks(t.id).map((l) => item(l.title, l.href)).join("\n"),
+      ]),
+    };
+  },
+};
 
 const engine = single(ENGINE.path, ENGINE.meta, () =>
   doc(ENGINE.path, ENGINE.h1, ENGINE.meta, [ENGINE.lede, ...ENGINE.sections.map((s) => section(s))], ENGINE.next),
@@ -446,6 +466,7 @@ export const CONTENT_RENDERERS: Record<string, Renderer> = {
   "/": home,
   "/features": features,
   "/resources": resources,
+  "/resources/[topic]": resourceTopic,
   "/engine": engine,
   "/about": about,
   "/determinism": determinism,
