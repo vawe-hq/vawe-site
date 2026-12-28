@@ -145,6 +145,7 @@ export const PRODUCT_SHOWCASE: VideoTypePage = {
       text: `bin/vawe new acme-showcase \\
   --request "a product showcase for acme" \\
   --from-url https://acme.com --full
+# answer the questions new prints, with --answers <file>
 bin/vawe frame films/acme-showcase/page.html \\
   --world all
 bin/vawe dev films/acme-showcase/page.html`,
@@ -277,6 +278,7 @@ export const EXPLAINER: VideoTypePage = {
       label: "Terminal",
       text: `bin/vawe new how-it-works \\
   --from prompts/story-explainer.md --length 30
+# answer the questions new prints, with --answers <file>
 bin/vawe dev films/how-it-works/page.html`,
     },
   },

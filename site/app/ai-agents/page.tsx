@@ -23,14 +23,15 @@ export const metadata = pageMetadata({
  * benchmark, no characterisation of any other product.
  */
 
-const LOOP = `bin/vawe new launch          # page.html + brief.md
+const LOOP = `bin/vawe new launch --request "a launch film"   # asks for the missing facts
+bin/vawe new launch --request "a launch film" --answers answers.txt
 bin/vawe dev films/launch/page.html
 bin/vawe critique films/launch/page.html
 bin/vawe ship films/launch/page.html`;
 
 const INSTALL = `npm install
 bin/vawe-dev doctor      # names each missing tool
-bin/vawe new hello`;
+bin/vawe new hello --template kinetic-quote`;
 
 export default function AiAgents() {
   return (

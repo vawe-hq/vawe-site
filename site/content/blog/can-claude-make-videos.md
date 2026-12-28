@@ -74,7 +74,8 @@ There is no video format to learn. The motion is a CSS `@keyframes` rule, which 
 The loop has five commands. Claude runs them, and you can run them too:
 
 ```bash
-bin/vawe new hello --request "4 second title card that says Hello, video"
+# new asks for the missing facts first; answer them, or add --defaults to have it guess
+bin/vawe new hello --request "4 second title card that says Hello, video" --defaults
 bin/vawe dev films/hello/page.html --whole --small
 bin/vawe frame films/hello/page.html --at 2
 bin/vawe critique films/hello/page.html
