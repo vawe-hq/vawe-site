@@ -11,10 +11,14 @@ export const STAMP = 'site/public/og/stamp.json';
 
 const hash = (v) => crypto.createHash('sha256').update(JSON.stringify(v, (_, x) => (typeof x === 'function' ? String(x) : x))).digest('hex').slice(0, 16);
 
-// The main routes: the pages in site-pages.json with their own opengraph-image.tsx. The home page keeps its own card.
+// The main routes: the pages in site-pages.json whose opengraph-image.tsx serves a pre-rendered PNG. The home page keeps its own card.
 function mainRoutes(root) {
   const { routes } = JSON.parse(fs.readFileSync(path.join(root, 'site/lib/site-pages.json'), 'utf8'));
-  return routes.map((r) => r.path).filter((p) => p !== '/' && fs.existsSync(path.join(root, 'site/app', p, 'opengraph-image.tsx')));
+  const prerendered = (p) => {
+    const file = path.join(root, 'site/app', p, 'opengraph-image.tsx');
+    return fs.existsSync(file) && fs.readFileSync(file, 'utf8').includes('prerenderedOg(');
+  };
+  return routes.map((r) => r.path).filter((p) => p !== '/' && prerendered(p));
 }
 
 /**

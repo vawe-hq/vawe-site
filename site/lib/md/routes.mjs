@@ -13,6 +13,7 @@ export const RENDERED = [
   "/video-components/[name]",
   "/templates",
   "/templates/[id]",
+  "/engine",
   "/easing",
   "/easing/[slug]",
   "/easing/for/[job]",

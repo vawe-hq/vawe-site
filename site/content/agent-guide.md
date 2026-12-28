@@ -13,16 +13,18 @@ vawe is the npm package `@vawe/cli`; its command is `vawe`. There is no hosted A
 
 ```bash
 npm install @vawe/cli
-npx vawe new my-film --request "a 10 second title card"   # checks Node 22+ and ffmpeg; prints the install line for each missing tool
+npx vawe new my-film --template kinetic-quote   # a finished film to change; names each missing tool with its install line
 npx vawe dev films/my-film/page.html
 ```
 
-The first render fetches Chrome once (about 150 MB). In the docs, read `bin/vawe` as `npx vawe`.
+The first render that needs Chrome fetches it once (about 150 MB). In the docs, read `bin/vawe` as `npx vawe`.
 
 ## Make a film
 
 ```bash
-bin/vawe new hello --request "a 6 second title sting for a note-taking app"
+bin/vawe new hello --request "a 6 second title sting for a note-taking app"   # asks for the missing facts first
+# Answer them in a file, then run new again with --answers. Or add --defaults to have it guess.
+bin/vawe new hello --request "a 6 second title sting for a note-taking app" --answers answers.txt
 bin/vawe dev  films/hello/page.html     # draft: half size, 30 fps, audio mixed
 bin/vawe ship films/hello/page.html     # final: full size, 60 fps, motion blur, audio (after the owner types /vawe-approve)
 bin/vawe --help                         # every verb; run `bin/vawe <verb> --help` before any raw ffmpeg or Chrome

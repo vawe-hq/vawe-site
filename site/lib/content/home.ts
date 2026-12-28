@@ -18,7 +18,7 @@ export const HOME = {
       prompt:
         "Install vawe in this folder: run npm install @vawe/cli. vawe (https://vawe.dev) is the open-source HTML-to-video tool. "
         + "It needs Node 22 or newer and ffmpeg; npx vawe new prints the install line for anything missing. "
-        + "Then make a test film: run npx vawe new hello and ask for a 5 second title card that says hello. Render the draft with npx vawe dev films/hello/page.html. "
+        + "Then make a test film: run npx vawe new hello --request \"a 5 second title card that says hello\", answer the questions it prints, and write the page. Render the draft with npx vawe dev films/hello/page.html. "
         + "Follow each command’s next: line, and show me the mp4 when it is done.",
       label: "Or copy a setup prompt for your agent",
       copied: "Copied. Paste it into Claude Code, Codex or Cursor.",
@@ -62,11 +62,12 @@ export const HOME = {
     codeFile: "films/hello/page.html",
     side: "Open it in a browser and it plays. Hand it to vawe and it seeks the page to each frame, so frame 412 is the same on every run. A change to the motion is a diff you can read before it ships.",
     commands: [
-      { cmd: "bin/vawe new hello", note: "a valid starter" },
+      { cmd: "bin/vawe new hello --defaults", note: "a starter page" },
       { cmd: "bin/vawe dev films/hello/page.html", note: "draft, 30 fps" },
       { cmd: "bin/vawe ship films/hello/page.html", note: "final, 60 fps" },
     ] as Command[],
     contract: { href: REPO_URL, label: "Read the page contract" } as Link,
+    engine: { text: "Drafts render with vawe’s own native engine when it can draw the page, and in Chrome when it cannot.", link: { href: "/engine", label: "About the native engine" } as Link },
   },
   moves: {
     title: `${MOVES.length} video components to copy.`,
@@ -80,7 +81,8 @@ export const HOME = {
     docs: { href: "/docs", label: "Read the docs" } as Link,
     install: [
       { cmd: "npm install @vawe/cli", note: "Node 22+, ffmpeg" },
-      { cmd: "npx vawe new hello", note: "checks each tool" },
+      { cmd: "npx vawe new my-film --template kinetic-quote", note: "a finished film" },
+      { cmd: "npx vawe dev films/my-film/page.html", note: "draft" },
     ] as Command[],
   },
 };

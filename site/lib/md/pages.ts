@@ -2,6 +2,7 @@ import lastmod from "../lastmod.json";
 import { ABOUT } from "../content/about";
 import { ALT_EVIDENCE } from "../content/alt-evidence";
 import { DETERMINISM } from "../content/determinism";
+import { ENGINE } from "../content/engine";
 import { FEATURES, FEATURES_BARS, FEATURES_SESSION } from "../content/features";
 import { HOME } from "../content/home";
 import { HYPERFRAMES_ALTERNATIVES } from "../content/hyperframes-alternatives";
@@ -82,7 +83,7 @@ const home = single("/", { title: "vawe", description: HOME.hero.lede }, () => (
   body: join([
     HOME.hero.brand,
     ...HOME.chapters.map((c) => join([heading(2, c.title), c.text])),
-    join([heading(2, HOME.how.title), HOME.how.side, `${HOME.how.codeLabel} (${HOME.how.codeFile}):\n\n${codeBlock(HOME.how.code.map((c) => c.text).join(""), "html")}`, codeBlock(HOME.how.commands.map((c) => `${c.cmd}   # ${c.note}`).join("\n"), "sh")]),
+    join([heading(2, HOME.how.title), HOME.how.side, `${HOME.how.engine.text} ${link(HOME.how.engine.link.label, HOME.how.engine.link.href)}.`, `${HOME.how.codeLabel} (${HOME.how.codeFile}):\n\n${codeBlock(HOME.how.code.map((c) => c.text).join(""), "html")}`, codeBlock(HOME.how.commands.map((c) => `${c.cmd}   # ${c.note}`).join("\n"), "sh")]),
     join([heading(2, HOME.moves.title), HOME.moves.shown.map((name) => item(name, `/video-components/${name}`)).join("\n"), item(HOME.moves.all.label, HOME.moves.all.href)]),
     join([heading(2, HOME.faqTitle.replace(/\.$/, "")), qa(FAQ)]),
     join([heading(2, HOME.end.title), codeBlock(HOME.end.install.map((c) => `${c.cmd}   # ${c.note}`).join("\n"), "sh")]),
@@ -129,6 +130,10 @@ const resources = single(RESOURCES.path, RESOURCES.meta, () => {
     ]),
   };
 });
+
+const engine = single(ENGINE.path, ENGINE.meta, () =>
+  doc(ENGINE.path, ENGINE.h1, ENGINE.meta, [ENGINE.lede, ...ENGINE.sections.map((s) => section(s))], ENGINE.next),
+);
 
 const about = single(ABOUT.path, ABOUT.meta, () =>
   doc(ABOUT.path, ABOUT.h1, ABOUT.meta, [
@@ -441,6 +446,7 @@ export const CONTENT_RENDERERS: Record<string, Renderer> = {
   "/": home,
   "/features": features,
   "/resources": resources,
+  "/engine": engine,
   "/about": about,
   "/determinism": determinism,
   "/problems": problems,

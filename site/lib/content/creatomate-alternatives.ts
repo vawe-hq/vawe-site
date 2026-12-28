@@ -108,7 +108,7 @@ export const CREATOMATE_ALTERNATIVES = {
       {
         p: [
           { strong: "vawe" },
-          " renders one HTML page to an H.264 mp4 in headless Chrome. It is Apache-2.0 and free for commercial use. You need Node 22 or newer, ffmpeg and Chrome. It has no hosted API: you run it yourself, and there is no per-render fee. It is built so that a coding agent can write the page.",
+          " renders one HTML page to an H.264 mp4, with headless Chrome for the final file. It is Apache-2.0 and free for commercial use. You need Node 22 or newer, ffmpeg and Chrome. It has no hosted API: you run it yourself, and there is no per-render fee. It is built so that a coding agent can write the page.",
         ],
       },
       {

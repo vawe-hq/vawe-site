@@ -115,6 +115,7 @@
 .lp-how .lp-side > div{width:100%}
 .lp-how p{max-width:var(--measure)}
 .lp-how .lp-side p{color:var(--muted)}
+.lp-how .lp-side p a{color:var(--ink);text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--line-2)}
 .lp-code{font:400 13px/1.7 var(--font-mono),monospace;color:var(--muted);white-space:pre;overflow-x:auto;tab-size:2;background:#000;border:1px solid var(--line);border-radius:var(--r);padding:20px 22px}
 .lp-code b{color:var(--ink);font-weight:400}
 .lp-code i{color:var(--dim);font-style:normal}

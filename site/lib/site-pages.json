@@ -29,6 +29,13 @@
       "label": "Templates"
     },
     {
+      "path": "/engine",
+      "priority": 0.8,
+      "changeFrequency": "monthly",
+      "group": "product",
+      "label": "Native engine"
+    },
+    {
       "path": "/video-components/group/reveal-a-title",
       "priority": 0.7,
       "changeFrequency": "monthly"

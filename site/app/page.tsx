@@ -88,6 +88,9 @@ export default function Home() {
           </div>
           <div className="lp-side lp-rv">
             <p>{how.side}</p>
+            <p>
+              {how.engine.text} <Link href={how.engine.link.href}>{how.engine.link.label}</Link>.
+            </p>
             <div>
               {how.commands.map((c) => (
                 <div className="lp-cmd" key={c.cmd}><span>$</span>{c.cmd}<em>{c.note}</em></div>

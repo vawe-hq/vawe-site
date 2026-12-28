@@ -19,7 +19,7 @@ export const FACTS: Fact[] = [
     a: [
       "From npm: ",
       { code: "npm install @vawe/cli" },
-      ". The package is @vawe/cli and its command is vawe. Run npx vawe new <name>: it checks each tool and prints the install line for any that is missing. See ",
+      ". The package is @vawe/cli and its command is vawe. Run npx vawe new my-film --template kinetic-quote: it checks each tool and prints the install line for any that is missing. See ",
       { text: "the quickstart", href: "/docs/quickstart" },
       ".",
     ],
@@ -34,7 +34,7 @@ export const FACTS: Fact[] = [
     id: "needs",
     lead: "Needs.",
     q: "What does vawe need on my machine?",
-    a: ["Node 22 or newer, git, and ffmpeg with libx264 and drawtext. The renderer drives Chrome, and a command that needs it prints the install line if Chrome is missing. tesseract is optional, for OCR."],
+    a: ["Node 22 or newer, git, and ffmpeg with libx264 and drawtext. The final render drives Chrome, and a command that needs it prints the install line if Chrome is missing. tesseract is optional, for OCR."],
   },
   {
     id: "output",
