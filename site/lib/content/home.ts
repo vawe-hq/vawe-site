@@ -18,7 +18,7 @@ export const HOME = {
       prompt:
         "Install vawe in this folder: run npm install @vawe/cli. vawe (https://vawe.dev) is the open-source HTML-to-video tool. "
         + "It needs Node 22 or newer and ffmpeg; npx vawe new prints the install line for anything missing. "
-        + "Then make a test film: run npx vawe new hello --request \"a 5 second title card that says hello\", answer the questions it prints, and write the page. Render the draft with npx vawe dev films/hello/page.html. "
+        + "Then make a test film: run npx vawe new hello --defaults and change its headline to say hello. Render the draft with npx vawe dev films/hello/page.html. "
         + "Follow each command’s next: line, and show me the mp4 when it is done.",
       label: "Or copy a setup prompt for your agent",
       copied: "Copied. Paste it into Claude Code, Codex or Cursor.",
