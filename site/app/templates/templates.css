@@ -23,14 +23,17 @@
   .tpl-card[data-shape=tall] .mv-media{flex:none;aspect-ratio:var(--frame)}
 }
 @media (hover:none){ .tpl-card .mv-use-touch{padding-left:0} }
+/* On a phone the count would sit alone on its own line; the All chip already shows it. Screen readers still get it. */
+@media (max-width:640px){ .tpl-chips ~ .mv-count{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)} }
 .tpl-tier[data-tier=pro]{background:var(--ink);color:var(--bg);box-shadow:none}
 .tpl-pro{margin-top:var(--sp-8);scroll-margin-top:calc(var(--hit) + var(--sp-5))}
 .tpl-pro p{max-width:var(--measure);color:var(--ink-2);margin-top:var(--sp-3)}
-.tpl-pro code{font-family:var(--font-mono),monospace;font-size:max(12px,.86em);color:var(--ink);background:var(--surface-2);padding:1px var(--sp-1);border-radius:var(--r-in)}
+.tpl-pro code{white-space:nowrap;font-family:var(--font-mono),monospace;font-size:max(12px,.86em);color:var(--ink);background:var(--surface-2);padding:1px var(--sp-1);border-radius:var(--r-in)}
 
 .tpl-cmd{margin-top:var(--sp-5)}
 .tpl-cmd .mv-code-bar{text-transform:none}
 .tpl-cmd pre{white-space:pre-wrap;overflow-wrap:anywhere}
+.phead p.tpl-style{font-size:var(--fs-ui);color:var(--ink-2)}
 .tpl-stage{aspect-ratio:var(--frame);max-height:80svh;width:100%;margin-inline:auto}
 .tpl-stage video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block}
 .tpl-lead{margin-top:var(--sp-5)}

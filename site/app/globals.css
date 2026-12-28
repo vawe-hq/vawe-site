@@ -298,11 +298,11 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible{o
   .mark{order:1}
   .ghbtn{order:2;margin-left:auto}
   .nav{order:3;width:100%;flex-wrap:wrap}
-  /* Five links on one line at 390: 13 px type and 4 px sides measure 340 px of the 358 the gutters leave. */
-  .nav{justify-content:space-between;font-size:.8125rem}
+  /* The links take two lines at 390, so they pack to the left. */
+  .nav{justify-content:flex-start;column-gap:var(--sp-2);font-size:.8125rem}
   .nav a,.nav [aria-current="page"]{padding:0 var(--sp-1)}
 }
-/* At 320 the five links need 4 px sides to fit the 288 px row (measured 278 px). */
+/* Narrow sides keep the link rows short at 320. */
 @media (max-width:360px){ .nav a,.nav [aria-current="page"]{padding:0 var(--sp-1)} }
 /* ===== SECTIONS: one centred column of studio panels, shared by every page =================== */
 .ls{max-width:1040px;margin:0 auto;padding-top:112px}

@@ -63,7 +63,7 @@
   .rs-row{min-height:var(--hit)}
 }
 
-.rs-checked{margin-top:var(--sp-3);white-space:normal}
+.phead p.rs-checked{font-size:var(--fs-label);color:var(--dim);white-space:normal}
 .rs-list h3,.rs-group h3{font-size:var(--fs-ui);font-weight:600;margin-top:var(--sp-5)}
 .rs-row.rs-out,.rs-row.rs-topic{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"body arw"}
 .rs-source{font-family:var(--font-mono),monospace;font-size:var(--fs-label);color:var(--dim);overflow-wrap:anywhere}

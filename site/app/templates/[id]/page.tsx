@@ -65,7 +65,7 @@ export default async function TemplatePage({ params }: Params) {
               <span className="mv-pill mv-pill-mono"><MiscSvg name="clock" size={14} />{t.length} s</span>
               <span className="mv-pill mv-pill-mono">{t.aspect}</span>
             </p>
-            {t.style ? <p className="meta">Style: {t.style}.</p> : null}
+            {t.style ? <p className="tpl-style">Style: {t.style}.</p> : null}
           </header>
 
           <figure className="mvd-clip panel">

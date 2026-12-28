@@ -40,8 +40,8 @@ export const ENGINE = {
       cite: "README.md",
       code: {
         label: "terminal",
-        text: `npx vawe dev films/my-film/page.html                  # auto
-npx vawe dev films/my-film/page.html --engine native  # or exit code 3
+        text: `npx vawe dev films/my-film/page.html
+npx vawe dev films/my-film/page.html --engine native
 npx vawe dev films/my-film/page.html --engine chrome`,
       },
     },
