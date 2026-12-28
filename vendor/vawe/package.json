@@ -2,9 +2,17 @@
   "name": "@vawe/cli",
   "version": "2.0.1",
   "type": "module",
-  "description": "Open-source HTML to video: deterministic motion graphics as code for developers and AI agents. One HTML page in, one video out. Renders frame-by-frame in Chrome, encodes with ffmpeg.",
+  "mcpName": "io.github.vawe-hq/vawe",
+  "description": "Open-source HTML to video: deterministic motion graphics as code for developers and AI agents. One HTML page in, one mp4 out, drawn by its own Rust engine or by Chrome.",
   "bin": {
     "vawe": "bin/vawe"
+  },
+  "exports": {
+    "./api": {
+      "types": "./harness/api.d.ts",
+      "default": "./harness/api.mjs"
+    },
+    "./package.json": "./package.json"
   },
   "files": [
     "bin/vawe",
@@ -12,7 +20,11 @@
     "AGENTS.md",
     "core",
     "harness",
+    "studio",
     "prompts",
+    "!prompts/moves/clips",
+    "templates",
+    "!templates/*/preview.mp4",
     "taste",
     "guides",
     "skills",
@@ -21,6 +33,7 @@
     "commands",
     "hooks",
     "pi",
+    "sounds",
     "themes",
     "generators",
     "films/examples",
@@ -31,7 +44,6 @@
     "assets/flags",
     "assets/geo",
     "assets/globe",
-    "assets/cutouts",
     "assets/lottie",
     "assets/brand-art",
     "assets/music",
@@ -43,17 +55,17 @@
   ],
   "scripts": {
     "setup:audio": "node generators/media/audio-bake.mjs",
+    "version": "node engine/packaging/version.mjs && git add engine/Cargo.toml engine/Cargo.lock server.json .claude-plugin/plugin.json",
     "postinstall": "node harness/dev/doctor.mjs --quiet || exit 0"
   },
   "devDependencies": {
-    "acorn": "^8.18.0",
-    "fontkit": "^2.0.4",
-    "oxlint": "^1.80.0",
-    "puppeteer": "^25.16.0",
-    "three": "^0.185.1",
-    "wawoff2": "^2.0.1"
+    "fontkit": "3.0.0",
+    "oxlint": "1.94.0",
+    "puppeteer": "25.18.1",
+    "three": "0.187.0",
+    "wawoff2": "2.0.1"
   },
-  "//puppeteer-note": "Renders launch puppeteer-core with the Chrome pinned in .puppeteerrc.cjs; the first render fetches it into ~/.cache/puppeteer. Full puppeteer is a dev dependency for the scripts and for npx puppeteer browsers install chrome in a checkout; its postinstall downloads a Chrome, so CI jobs that open no browser set PUPPETEER_SKIP_DOWNLOAD=1.",
+  "//puppeteer-note": "Renders launch puppeteer-core with the Chrome pinned in .puppeteerrc.cjs; the first render fetches it into ~/.cache/puppeteer. Full puppeteer is a dev dependency for the scripts and for npx puppeteer browsers install chrome in a checkout; its postinstall downloads a Chrome. CI installs with --ignore-scripts and runs npx puppeteer browsers install chrome itself.",
   "engines": {
     "node": ">=22"
   },
@@ -82,6 +94,9 @@
     "programmatic-video",
     "ai-agent",
     "remotion-alternative",
+    "claude-code",
+    "mcp",
+    "rust",
     "pi-package"
   ],
   "pi": {
@@ -96,9 +111,8 @@
   },
   "//oxlint-note": "Code-quality enforcement: complexity, function length, nesting depth. Rust, so a whole-repo sweep runs in under a second and a single-file check is instant. That speed is what lets it run on every file WRITE (harness/live/post-edit.mjs) rather than only at push, which is the difference between a rule that shapes code and a rule that scolds after the fact. A comment key must stay at the ROOT of this file: npm parses every key inside devDependencies as a package name, and a `//name` entry there breaks `npm install` outright.",
   "dependencies": {
-    "@modelcontextprotocol/sdk": "^1.29.0",
-    "@puppeteer/browsers": "3.2.6",
-    "puppeteer-core": "25.16.0",
-    "zod": "^4.6.5"
+    "@puppeteer/browsers": "3.2.7",
+    "acorn": "8.19.0",
+    "puppeteer-core": "25.18.1"
   }
 }

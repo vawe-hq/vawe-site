@@ -4,6 +4,7 @@
 import { curveToLinear, rng } from './springs.js';
 import { handleCurve } from './motion.js';
 import { readSignature } from './signature.js';
+import { gsapEase, GSAP_EASE_NAMES } from './gsap-eases.js';
 import LIMITS from './taste-limits.js';
 
 export { UI } from './ui.js';
@@ -30,7 +31,7 @@ const STAGGER = { gap: GAP.gap_default_s, min: GAP.gap_min_s, max: GAP.gap_max_s
 const signed = (dial, fallback) => readSignature()[dial] ?? fallback;
 const signedGap = () => (Number(signed('stagger')) > 0 ? Number(signed('stagger')) / 1000 : STAGGER.gap);
 
-// After Effects handle pairs [out, in] of one segment, named by what the move does (core/motion/README.md).
+// After Effects handle pairs [out, in] of one segment, named by what the move does.
 // A handle is a name from HANDLE_REGISTRY or { influence, speed }.
 export const EASE_HANDLES = {
   land: ['fling', 'hang'],
@@ -50,21 +51,34 @@ export const EASE_HANDLES = {
 const LINEAR_TOLERANCE = 0.002;
 const linearOf = (out, into) => curveToLinear(handleCurve(out, into), { tolerance: LINEAR_TOLERANCE });
 
+const gsapLinear = (name) => curveToLinear(gsapEase(name), { tolerance: LINEAR_TOLERANCE });
+
 /** The named eases as CSS linear() strings for `easing:`. */
 export const EASE = Object.fromEntries(Object.entries(EASE_HANDLES).map(([name, [out, into]]) => [name, linearOf(out, into)]));
 
 /** Each named ease by its CSS custom property name (landSoft as land-soft): the renderer and the studio set them as --ease-<name> on :root. */
 export const EASE_VARS = Object.fromEntries(Object.entries(EASE).map(([name, curve]) => [name.replace(/[A-Z]/g, (c) => `-${c.toLowerCase()}`), curve]));
 
+/** GSAP's eases as CSS custom properties, --ease-power2-out for power2.out and --ease-linear for linear; samples of the exact GSAP formulas. */
+export const GSAP_EASE_VARS = Object.fromEntries(GSAP_EASE_NAMES.filter((n) => n !== 'none').map((n) => [n.replace(/\./, '-').replace(/[A-Z]/g, (c) => `-${c.toLowerCase()}`), gsapLinear(n)]));
+
+/** Every ease custom property a page can use: the vawe names, then GSAP's. The renderer and the studio set these on :root. */
+export const PAGE_EASE_VARS = { ...EASE_VARS, ...GSAP_EASE_VARS };
+
 /** The same named ease as a function of u in 0..1, for `vawe.onFrame` and `window.seek`, where a `linear()` string cannot run. */
 export function easeFn(name) {
-  if (!EASE_HANDLES[name]) throw new Error(`presets: unknown ease "${name}"; valid: ${Object.keys(EASE).join(' ')}`);
-  return handleCurve(...EASE_HANDLES[name]);
+  if (EASE_HANDLES[name]) return handleCurve(...EASE_HANDLES[name]);
+  return gsapEase(name) ?? unknownEase(name);
 }
 
 function easeOf(name) {
-  if (!EASE[name]) throw new Error(`presets: unknown ease "${name}"; valid: ${Object.keys(EASE).join(' ')}`);
-  return EASE[name];
+  if (EASE[name]) return EASE[name];
+  if (!gsapEase(name)) unknownEase(name);
+  return gsapLinear(name);
+}
+
+function unknownEase(name) {
+  throw new Error(`presets: unknown ease "${name}"; valid: ${Object.keys(EASE_HANDLES).join(' ')} or a GSAP name (${GSAP_EASE_NAMES.join(' ')})`);
 }
 
 /** The mid duration of a band, in seconds. Throws on an unknown name. */
@@ -104,7 +118,7 @@ const OVERSHOOT_PEAK = 0.4;
 const OVERSHOOT_MAX = 0.4;
 
 const lengthsOf = (s) => String(s).match(/calc\((?:[^()]|\([^()]*\))*\)|\S+/g) || [];
-const isZero = (len) => parseFloat(len) === 0 && !/^calc/.test(len);
+const isZero = (len) => parseFloat(len) === 0 && !String(len).startsWith('calc');
 
 /** Pure: a CSS translate pushed `share` of its length further from the rest pose: the counter-move of an anticipation. */
 export function windUpTranslate(from, share) {
@@ -231,7 +245,7 @@ export function staggerTimes(n, { at = 0, gap = signedGap(), seed = 1 } = {}) {
   return times;
 }
 
-// Every nth arrival (the nth, 2nth, ...) overshoots by about 6 per cent; the reference films overshoot 21 to 41 per cent of theirs.
+// Every nth arrival (the nth, 2nth, ...) overshoots by about 6 per cent.
 const springs = (nudgeEvery, i, ease) => (nudgeEvery > 0 && (i + 1) % nudgeEvery === 0 ? 'nudge' : ease);
 
 /** enter() on each element in order, on staggerTimes. opts: enter's, plus gap, seed and nudgeEvery (every nth element lands on EASE.nudge). */
