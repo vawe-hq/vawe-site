@@ -1,6 +1,6 @@
 # vawe-site
 
-The source of https://vawe.dev: the website, the template gallery and the motion design marketplace for [vawe](https://github.com/vawe-hq/vawe), the open-source framework that renders one HTML page to an mp4.
+The source of https://vawe.dev: the website and the template gallery for [vawe](https://github.com/vawe-hq/vawe), the open-source framework that renders one HTML page to an mp4.
 
 It holds the marketing site (`site/`, a Next 15 app), its build scripts (`scripts/site/`) and its SEO and typography gates (`quality/gates/`). The engine is in [vawe-hq/vawe](https://github.com/vawe-hq/vawe). The docs app is in [vawe-hq/vawe-docs](https://github.com/vawe-hq/vawe-docs); this site proxies `/docs/*` to it. The agent skills are in [vawe-hq/skills](https://github.com/vawe-hq/skills). Paid templates live in a private repo and reach buyers only through the vawe.dev license key check.
 
@@ -38,10 +38,6 @@ films (`og-cards.mjs`, `easing-clips.mjs`, `easing-rule-clips.mjs`, `inspiration
 
 `.github/workflows/sync-docs-vendor.yml` copies `site/lib/typo.mjs` and `site/lib/md/accept.ts` to vawe-docs.
 It needs the secret `DOCS_DEPLOY_KEY`.
-
-## Marketplace listings
-
-Anyone can submit a listing. The submit form on vawe.dev opens a pull request against this repository. A maintainer reviews it and merges it, and the listing goes live with the next deploy. To fix or remove a listing, open a pull request or an issue here.
 
 ## Contribute
 

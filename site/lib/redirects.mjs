@@ -224,7 +224,15 @@ const MERGED_PAGES = {
 };
 const MERGED_PAGE_RULES = Object.entries(MERGED_PAGES).flatMap(([old, to]) => [permanent(old, to), permanent(`${old}.md`, to.replace(/#.*/, ".md"))]);
 
+// The marketplace and the jobs board were removed. Their pages go to the nearest page that stayed.
+export const REMOVED_BOARDS = { "/marketplace": "/templates", "/creators": "/templates", "/jobs": "/resources", "/hire": "/resources" };
+const REMOVED_BOARD_RULES = Object.entries(REMOVED_BOARDS).flatMap(([old, to]) => [
+  permanent(`${old}.md`, `${to}.md`),
+  permanent(`${old}/:path*`, to),
+]);
+
 export const LEGACY_REDIRECTS = [
+  ...REMOVED_BOARD_RULES,
   ...MERGED_PAGE_RULES,
   ...BLOG_MOVED_RULES,
   ...effectRules(),
