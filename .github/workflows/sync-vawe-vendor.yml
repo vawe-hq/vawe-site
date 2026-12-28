@@ -35,6 +35,8 @@ jobs:
             harness/media/fonts.lock.json
             harness/lib/clip-hash.mjs
             harness/lib/findings.mjs
+            harness/lib/template-slots.mjs
+            harness/lib/template-imports.mjs
             assets/brand-art
           sparse-checkout-cone-mode: false
       - run: node scripts/vendor-sync.mjs vawe

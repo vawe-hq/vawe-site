@@ -12,7 +12,7 @@ keywords: "batch render videos from template, automate social media video genera
 
 To batch render videos from one HTML template, write one page file per row of data, then render each file with a short Node script. You get one video per row: one clip per user, product or post. We ran it for three rows and give the real times and sizes.
 
-We render with [vawe](https://github.com/vawe-hq/vawe), where a film is one `page.html` file and `bin/vawe dev` renders that file. vawe has no template feature and no `--data` flag. For a few small values, `--param key=value` passes them to the page (see below). For a whole row, the pattern is yours: write one page file per row, then render each file.
+We render with [vawe](https://github.com/vawe-hq/vawe), where a film is one `page.html` file and `bin/vawe dev` renders that file. For a few small values, `--param key=value` passes them to the page (see below). For a whole row, `--data row.json` gives one page the JSON as `window.VAWE_DATA`. The pattern in this post writes one page file per row instead, so each row has its own page that you can open, change and render again.
 
 ## The pattern
 

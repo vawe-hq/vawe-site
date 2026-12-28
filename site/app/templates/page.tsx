@@ -3,7 +3,7 @@ import { Header } from "../components/Header";
 import { Footer } from "../components/Footer";
 import { Next } from "../components/Xp";
 import { pageMetadata } from "../components/seo";
-import { CATEGORIES, TEMPLATES, TEMPLATES_DESCRIPTION, TEMPLATES_INTRO, templatesTitle, toCard } from "../../lib/templates";
+import { CATEGORIES, HAS_PRO, TEMPLATES, TEMPLATES_DESCRIPTION, TEMPLATES_INTRO, templatesTitle, toCard } from "../../lib/templates";
 import { jsonLdScript } from "../../lib/schema";
 import { templatesItemListSchema } from "../../lib/schema-content";
 import { TemplatesGallery } from "./TemplatesGallery";
@@ -25,18 +25,20 @@ export default function Templates() {
         <section className="ls ls-top mv">
           <h1>Templates.</h1>
           <p className="mv-intro">
-            {TEMPLATES_INTRO} Every template is built from the <Link href="/video-components">video components</Link>.
+            {TEMPLATES_INTRO} Each one is built from the <Link href="/video-components">video components</Link>.
           </p>
           <p className="mv-links">
             <a href="/templates.json">templates.json</a>
           </p>
           <TemplatesGallery templates={TEMPLATES.map(toCard)} categories={CATEGORIES} />
-          <div className="tpl-pro" id="pro">
-            <h2 className="mv-sec-h">Pro templates</h2>
-            <p>
-              A Pro template unlocks with a license key. You get the key when you buy it. Pass it to <code>vawe new</code> with <code>--key</code>, or set <code>VAWE_KEY</code>, and the files are copied into your project.
-            </p>
-          </div>
+          {HAS_PRO && (
+            <div className="tpl-pro" id="pro">
+              <h2 className="mv-sec-h">Pro templates</h2>
+              <p>
+                A Pro template unlocks with a license key. You get the key when you buy it. Pass it to <code>vawe new</code> with <code>--key</code>, or set <code>VAWE_KEY</code>, and the files are copied into your project.
+              </p>
+            </div>
+          )}
           <Next
             title="Start from a finished film."
             lead="Copy a template, change the words, render it."

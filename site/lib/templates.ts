@@ -36,8 +36,10 @@ export const TEMPLATES = data.templates as Template[];
 export const templatesTitle = (n = TEMPLATES.length) => (n ? `${n} video templates you remix with one command | vawe` : "Video templates | vawe");
 export const TEMPLATES_DESCRIPTION =
   "Finished films you copy and change. Each template is one HTML page that vawe renders to video. Start one with a single command.";
-export const TEMPLATES_INTRO =
-  "A template is a finished film. Copy it, change the words, and render it. Free templates are open source. Pro templates unlock with a license key.";
+export const HAS_PRO = TEMPLATES.some((t) => t.tier === "pro");
+export const TEMPLATES_INTRO = `A template is a finished film. Copy it, change the words, and render it. ${
+  HAS_PRO ? "Free templates are open source. Pro templates unlock with a license key." : "Every template is free and open source."
+}`;
 
 export const templateById = (id: string, list: Template[] = TEMPLATES) => list.find((t) => t.id === id) ?? null;
 export const categoryLabel = (id: string) => CATEGORIES.find((c) => c.id === id)?.label ?? id;
