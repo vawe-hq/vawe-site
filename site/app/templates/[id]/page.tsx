@@ -5,7 +5,7 @@ import { Footer } from "../../components/Footer";
 import { Clip } from "../../components/Clip";
 import { Next } from "../../components/Xp";
 import { pageMetadata } from "../../components/seo";
-import { TEMPLATES, categoryLabel, checkoutUrl, newCommand, slotCommand, templateById, templateFiles, templateSource } from "../../../lib/templates";
+import { TEMPLATES, categoryLabel, checkoutUrl, downloadsOf, frameSize, megabytes, newCommand, relatedTemplates, slotCommand, templateById, templateFiles, templateSource } from "../../../lib/templates";
 import { jsonLdScript } from "../../../lib/schema";
 import { templateBreadcrumbSchema, templateSchema } from "../../../lib/schema-content";
 import { MiscSvg } from "../../video-components/icons";
@@ -37,6 +37,12 @@ export default async function TemplatePage({ params }: Params) {
   if (!t) notFound();
   const files = templateFiles(t);
   const pro = t.tier === "pro";
+  const size = frameSize(t.aspect);
+  const downloads = [
+    ...(pro ? [] : [{ label: "Preview video (mp4)", url: files.mp4, bytes: t.previewBytes, name: `${t.id}.mp4` }]),
+    ...(t.zip ? [{ label: "Template folder (zip): page, assets and brief", url: `/templates/${t.id}.zip?v=${t.zip.hash}`, bytes: t.zip.bytes, name: `${t.id}.zip` }] : []),
+    ...downloadsOf(t.id).map((d) => ({ ...d, name: undefined })),
+  ];
 
   return (
     <div className="shell">
@@ -59,14 +65,31 @@ export default async function TemplatePage({ params }: Params) {
               <span className="mv-pill mv-pill-mono"><MiscSvg name="clock" size={14} />{t.length} s</span>
               <span className="mv-pill mv-pill-mono">{t.aspect}</span>
             </p>
+            {t.style ? <p className="meta">Style: {t.style}.</p> : null}
           </header>
 
           <figure className="mvd-clip panel">
-            <div className="mvd-stage">
-              <img src={files.poster} alt={`${t.title}: a frame from the template`} width={1280} height={720} fetchPriority="high" decoding="async" />
-              <Clip src={files.mp4} poster={files.poster} label={`${t.title} preview`} />
+            <div className="mvd-stage tpl-stage" style={{ "--frame": `${size.width}/${size.height}` } as React.CSSProperties}>
+              <Clip src={files.mp4} poster={files.poster} label={`${t.title} preview`} controls />
             </div>
           </figure>
+
+          <div className="tpl-lead">
+            {pro ? (
+              <>
+                <p className="tpl-p">Buy the template to get a license key. Then run the command with your key.</p>
+                <div className="tpl-buy">
+                  <a className="btn btn-primary" href={checkoutUrl()}>Get vawe Pro <span className="arw">→</span></a>
+                </div>
+                <CopyCommand command={`${newCommand(t.id)} --key <your-key>`} />
+              </>
+            ) : (
+              <>
+                <p className="tpl-p">Start from this film. The command copies the page and its assets into <code>films/my-film</code>.</p>
+                <CopyCommand command={newCommand(t.id)} />
+              </>
+            )}
+          </div>
 
           <h2 className="tpl-h">What happens</h2>
           <p className="tpl-p">{t.structure}</p>
@@ -127,25 +150,41 @@ export default async function TemplatePage({ params }: Params) {
             </>
           ) : null}
 
-          <h2 className="tpl-h">{pro ? "Get it" : "Use it"}</h2>
-          {pro ? (
+          {downloads.length ? (
             <>
-              <p className="tpl-p">Buy the template to get a license key. Then run the command with your key.</p>
-              <div className="tpl-buy">
-                <a className="btn btn-primary" href={checkoutUrl()}>Get vawe Pro <span className="arw">→</span></a>
-              </div>
-              <CopyCommand command={`${newCommand(t.id)} --key <your-key>`} />
+              <h2 className="tpl-h">Downloads</h2>
+              <ul className="tpl-files">
+                {downloads.map((f) => (
+                  <li key={f.url}>
+                    <a href={f.url} download={f.name}>
+                      {f.label}
+                      {f.bytes ? <span className="meta">{megabytes(f.bytes)}</span> : null}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+              {t.zip ? <p className="tpl-p">Unzip it into the <code>films</code> folder of a vawe project, so that paths to the shared engine files stay correct.</p> : null}
             </>
-          ) : (
-            <>
-              <p className="tpl-p">Run one command. It copies the page and its assets into <code>films/my-film</code>.</p>
-              <CopyCommand command={newCommand(t.id)} />
-              <details className="tpl-src">
-                <summary>page.html</summary>
-                <pre><code>{templateSource(t.id)}</code></pre>
-              </details>
-            </>
-          )}
+          ) : null}
+
+          {t.hasSource ? (
+            <details className="tpl-src">
+              <summary>page.html</summary>
+              <pre><code>{templateSource(t.id)}</code></pre>
+            </details>
+          ) : null}
+
+          <h2 className="tpl-h">Related templates</h2>
+          <ul className="tpl-related">
+            {relatedTemplates(t).map((r) => (
+              <li key={r.id}>
+                <Link href={`/templates/${r.id}`} prefetch={false}>
+                  <img src={templateFiles(r).poster} alt="" {...frameSize(r.aspect)} loading="lazy" decoding="async" />
+                  <span>{r.title}</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
 
           <Next
             title="Make it yours."

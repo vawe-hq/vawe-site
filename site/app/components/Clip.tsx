@@ -20,6 +20,7 @@ export function Clip({
   className,
   label,
   decorative,
+  controls,
 }: {
   src: string;
   webm?: string;
@@ -27,6 +28,7 @@ export function Clip({
   className?: string;
   label?: string;
   decorative?: boolean;
+  controls?: boolean;
 }) {
   const ref = useRef<HTMLVideoElement>(null);
 
@@ -89,7 +91,8 @@ export function Clip({
       className={className}
       aria-label={label}
       aria-hidden={decorative || undefined}
-      onClick={tap}
+      controls={controls}
+      onClick={controls ? undefined : tap}
       onPlaying={(e) => e.currentTarget.setAttribute("data-on", "")}
       loop
       muted

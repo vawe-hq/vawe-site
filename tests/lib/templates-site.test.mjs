@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { deliverTemplate } from '../../site/lib/templates-pro-api.ts';
-import { buildTemplates } from '../../scripts/site/templates.mjs';
+import { buildTemplates, styleOf } from '../../scripts/site/templates.mjs';
 
 const ENV = { POLAR_ORG_ID: 'org-1', TEMPLATES_REPO_TOKEN: 'ghp_secret', TEMPLATES_REPO: 'acme/pro' };
 const b64 = (s) => Buffer.from(s).toString('base64');
@@ -181,4 +181,41 @@ test('an id used by a free and a Pro template is refused', () => {
   fs.writeFileSync(path.join(out, 'title-sting.mp4'), 'x');
   fs.writeFileSync(path.join(out, 'title-sting.webp'), 'x');
   assert.throws(() => buildTemplates({ root }), /used by a free and a Pro/);
+});
+
+test('templates-order.json sets the order and leaves out hidden templates', () => {
+  const root = fixtureRoot({ free: ['aaa', 'bbb', 'ccc', 'ddd'].map((id) => card({ id })) });
+  fs.writeFileSync(path.join(root, 'site', 'lib', 'templates-order.json'), JSON.stringify({ order: ['ccc', 'bbb'], hidden: { ddd: 'not ready' } }));
+  assert.deepEqual(buildTemplates({ root }).map((c) => c.id), ['ccc', 'bbb', 'aaa']);
+  assert.ok(!fs.existsSync(path.join(root, 'site', 'public', 'templates', 'ddd.mp4')));
+});
+
+test('the style is the first sentence of the brief Style section, and absent without one', () => {
+  assert.equal(styleOf('# T\n\n## Style\n- A printed metro map: pale ground `#fff`.\n- More.\n\n## Shots\n'), 'A printed metro map');
+  assert.equal(styleOf('## Style\nHand-made collage. Taken from the style: tape.\n'), 'Hand-made collage');
+  assert.equal(styleOf('## Shots\n- one\n'), null);
+});
+
+test('the zip holds the template folder without its preview, and is the same on every run', () => {
+  const root = fixtureRoot({ extra: { 'title-sting/brief.md': 'brief', 'title-sting/assets/a.js': 'x' } });
+  const file = path.join(root, 'site', 'public', 'templates', 'title-sting.zip');
+  buildTemplates({ root });
+  const first = fs.readFileSync(file);
+  buildTemplates({ root });
+  assert.ok(first.equals(fs.readFileSync(file)));
+  const names = [...first.toString('latin1').matchAll(/PK\x01\x02[\s\S]{42}(title-sting\/[a-z./]+)/g)].map((m) => m[1]);
+  assert.deepEqual(names, ['title-sting/assets/a.js', 'title-sting/brief.md', 'title-sting/page.html', 'title-sting/template.json']);
+});
+
+test('the gallery data follows the order file and every download entry is complete', () => {
+  const lib = path.resolve(import.meta.dirname, '../../site/lib');
+  const read = (file) => JSON.parse(fs.readFileSync(path.join(lib, file), 'utf8'));
+  const { order, hidden } = read('templates-order.json');
+  const ids = read('templates.json').templates.map((t) => t.id);
+  assert.deepEqual(ids.filter((id) => id in hidden), []);
+  assert.deepEqual(order.filter((id) => !ids.includes(id)), [], 'templates-order.json names a template that does not exist');
+  for (const d of read('template-downloads.json')) {
+    assert.ok(ids.includes(d.id), `download for unknown template ${d.id}`);
+    assert.ok(d.label && d.bytes > 0 && d.url.startsWith('https://'), `download entry for ${d.id} needs label, bytes and an https url`);
+  }
 });

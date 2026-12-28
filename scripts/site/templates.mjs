@@ -1,15 +1,18 @@
 // Build the /templates data: <VAWE_DIR>/templates/<id>/template.json (free, from the engine checkout) plus site/lib/templates-pro.json (Pro,
 // metadata only) become site/lib/templates.json. The free preview.mp4, poster.webp and page.html are
-// copied to site/public/templates/<id>.{mp4,webp,page.html}.
+// copied to site/public/templates/<id>.{mp4,webp,page.html}, and the template folder becomes <id>.zip.
+// site/lib/templates-order.json sets the gallery order and lists the templates that are left out.
 //
-//   node scripts/site/templates.mjs
+//   VAWE_DIR=<checkout> node scripts/site/templates.mjs
 import fs from 'node:fs';
+import { createHash } from 'node:crypto';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { clipHash } from '../../vendor/vawe/harness/lib/clip-hash.mjs';
 import { slotListProblem } from '../../vendor/vawe/harness/lib/template-slots.mjs';
 import { templateImportProblems } from '../../vendor/vawe/harness/lib/template-imports.mjs';
 import { vaweDirIfPresent } from './vawe-dir.mjs';
+import { zip } from './zip.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 export const CATEGORIES = [
@@ -57,6 +60,34 @@ const pick = (card) => ({
   tags: card.tags ?? [],
 });
 
+// The first sentence of the brief's "## Style" section, cut before the list of details. No section, no style.
+export function styleOf(brief) {
+  const section = /^## Style\n+([\s\S]*?)(?=^## |(?![\s\S]))/m.exec(brief)?.[1] ?? '';
+  const first = section.split(/\n\s*\n|\n- /)[0].replace(/^- /, '').replace(/\s+/g, ' ').replace(/ ?`[^`]*`/g, '');
+  return first.split(/: |\. |\.$/)[0].trim() || null;
+}
+
+// The files a person needs to start from the template by hand: everything but the rendered preview.
+function zipTemplate(folder, id) {
+  const names = fs.readdirSync(folder, { recursive: true, withFileTypes: true })
+    .filter((e) => e.isFile())
+    .map((e) => path.relative(folder, path.join(e.parentPath, e.name)).split(path.sep).join('/'))
+    .filter((name) => !['preview.mp4', 'poster.webp'].includes(name) && !name.split('/').some((part) => part.startsWith('.')))
+    .sort();
+  return zip(names.map((name) => ({ name: `${id}/${name}`, data: fs.readFileSync(path.join(folder, name)) })));
+}
+
+function writeIfChanged(file, data) {
+  if (fs.existsSync(file) && fs.readFileSync(file).equals(data)) return;
+  fs.writeFileSync(file, data);
+}
+
+// Listed ids first, in the list's order; the rest keep their order (free by name, then Pro).
+function inOrder(cards, order) {
+  const rank = (c) => (order.includes(c.id) ? order.indexOf(c.id) : order.length);
+  return [...cards].sort((a, b) => rank(a) - rank(b));
+}
+
 function copyIfChanged(from, to) {
   if (fs.existsSync(to) && fs.readFileSync(to).equals(fs.readFileSync(from))) return;
   fs.copyFileSync(from, to);
@@ -67,8 +98,10 @@ export function buildTemplates({ root, vaweDir = root }) {
   const proFile = path.join(root, 'site', 'lib', 'templates-pro.json');
   const outDir = path.join(root, 'site', 'public', 'templates');
   const dataFile = path.join(root, 'site', 'lib', 'templates.json');
+  const orderFile = path.join(root, 'site', 'lib', 'templates-order.json');
+  const { order = [], hidden = {} } = fs.existsSync(orderFile) ? readJson(orderFile) : {};
   const free = fs.existsSync(srcDir)
-    ? fs.readdirSync(srcDir, { withFileTypes: true }).filter((d) => d.isDirectory() && fs.existsSync(path.join(srcDir, d.name, 'template.json'))).map((d) => d.name).sort()
+    ? fs.readdirSync(srcDir, { withFileTypes: true }).filter((d) => d.isDirectory() && !(d.name in hidden) && fs.existsSync(path.join(srcDir, d.name, 'template.json'))).map((d) => d.name).sort()
     : [];
   const pro = fs.existsSync(proFile) ? readJson(proFile) : [];
 
@@ -87,7 +120,18 @@ export function buildTemplates({ root, vaweDir = root }) {
     copyIfChanged(path.join(folder, 'preview.mp4'), path.join(outDir, `${card.id}.mp4`));
     copyIfChanged(path.join(folder, 'poster.webp'), path.join(outDir, `${card.id}.webp`));
     copyIfChanged(path.join(folder, 'page.html'), path.join(outDir, `${card.id}.page.html`));
-    cards.push({ ...pick(card), hash: clipHash(path.join(folder, 'preview.mp4')), hasSource: true });
+    const archive = zipTemplate(folder, card.id);
+    writeIfChanged(path.join(outDir, `${card.id}.zip`), archive);
+    const briefFile = path.join(folder, 'brief.md');
+    const style = fs.existsSync(briefFile) ? styleOf(fs.readFileSync(briefFile, 'utf8')) : null;
+    cards.push({
+      ...pick(card),
+      ...(style ? { style } : {}),
+      hash: clipHash(path.join(folder, 'preview.mp4')),
+      hasSource: true,
+      previewBytes: fs.statSync(path.join(folder, 'preview.mp4')).size,
+      zip: { bytes: archive.length, hash: createHash('sha256').update(archive).digest('hex').slice(0, 8) },
+    });
   }
   for (const card of pro) {
     check(card, `site/lib/templates-pro.json (${card.id})`);
@@ -100,11 +144,12 @@ export function buildTemplates({ root, vaweDir = root }) {
   const dupe = ids.find((id, i) => ids.indexOf(id) !== i);
   if (dupe) throw new Error(`id ${dupe} is used by a free and a Pro template, or twice`);
 
-  const keep = new Set(cards.flatMap((c) => [`${c.id}.mp4`, `${c.id}.webp`, `${c.id}.page.html`]));
+  const keep = new Set(cards.flatMap((c) => [`${c.id}.mp4`, `${c.id}.webp`, `${c.id}.page.html`, `${c.id}.zip`]));
   for (const file of fs.readdirSync(outDir)) if (!keep.has(file) && !file.startsWith('.')) fs.rmSync(path.join(outDir, file));
 
-  fs.writeFileSync(dataFile, `${JSON.stringify({ categories: CATEGORIES, templates: cards }, null, 1)}\n`);
-  return cards;
+  const sorted = inOrder(cards, order);
+  fs.writeFileSync(dataFile, `${JSON.stringify({ categories: CATEGORIES, templates: sorted }, null, 1)}\n`);
+  return sorted;
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
