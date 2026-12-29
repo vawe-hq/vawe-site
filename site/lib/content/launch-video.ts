@@ -64,17 +64,17 @@ export const LAUNCH_VIDEO = {
   },
   steps: {
     id: "steps",
-    title: "The three commands, run on a real site.",
+    title: "Three steps, from a real site to a draft.",
     blocks: [
       {
         ol: [
-          [{ strong: "Build a kit from the URL. " }, { code: "node scripts/brand/kit.mjs <url> <name>" }, " screenshots each section, reads the dominant colours and finds the icon. On vawe.dev it captured 10 sections and measured the site as dark-first. A white site gets a white film."],
+          [{ strong: "Collect the kit. " }, "Your agent opens the site in its own browser. It saves the palette, the fonts and the logo in ", { code: "films/<name>/assets/kit.json" }, ", and a screenshot of each moment at twice its size in the film. A white site gets a white film."],
           [{ strong: "Start from the launch template. " }, { code: "bin/vawe new my-launch --from prompts/brand-launch-from-url.md" }, " asks for the URL, the one-line promise, three to five moments, the platform and length, and music. It allows only the kit and real captures."],
           [{ strong: "Write the page and render a draft. " }, "Copy the captures you need into ", { code: "films/<name>/assets/" }, ", then run ", { code: "bin/vawe dev films/<name>/page.html" }, ". Our 9\u00a0second test film from two captures drafted in 16\u00a0seconds."],
         ],
       },
     ],
-    cite: "scripts/brand/kit.mjs · prompts/brand-launch-from-url.md",
+    cite: "prompts/brand-launch-from-url.md",
   } as Section,
   mistake: {
     id: "mistake",
@@ -110,7 +110,7 @@ export const LAUNCH_VIDEO = {
         ],
       },
     ],
-    cite: "prompts/brand-launch-from-url.md · scripts/brand/kit.mjs",
+    cite: "prompts/brand-launch-from-url.md",
   } as Section,
   family: {
     id: "family",

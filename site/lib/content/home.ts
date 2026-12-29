@@ -68,7 +68,7 @@ export const HOME = {
       { cmd: "bin/vawe ship films/hello/page.html", note: "final, 60 fps" },
     ] as Command[],
     contract: { href: REPO_URL, label: "Read the page contract" } as Link,
-    engine: { text: "Drafts render with vawe’s own native engine when it can draw the page, and in Chrome when it cannot.", link: { href: "/engine", label: "About the native engine" } as Link },
+    engine: { text: "vawe draws every page with its own engine, written in Rust. It needs no browser.", link: { href: "/engine", label: "About the native engine" } as Link },
   },
   moves: {
     title: `${MOVES.length} video components to copy.`,

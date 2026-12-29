@@ -106,7 +106,7 @@ Save it as `films/hello/page.html` and run:
 npx vawe dev films/hello/page.html
 ```
 
-The draft is `out/hello-draft.mp4`. Our run made 90 frames at 30 fps, 960 by 540 pixels and 120 KB. The whole command took 5.7 seconds, and it also printed advice about the page. A draft is half size and has no sound. The command `npx vawe ship` makes the full-size 60 fps file with sound, after you approve the draft.
+The draft is `out/hello-draft.mp4`. It has 90 frames at 30 fps, at 960 by 540 pixels, and the command also prints advice about the page. vawe draws the page with [its own engine](/engine), so this way needs no Chrome. A draft is half size and has no sound. The command `npx vawe ship` makes the full-size 60 fps file with sound, after you approve the draft.
 
 ## What we found
 
@@ -158,10 +158,10 @@ Yes. Pause the page, set the time, take a screenshot for each frame, and join th
 Only if the animation is a Web Animation, or if you drive it yourself from the frame time. A `requestAnimationFrame` loop runs on the real clock, so the script cannot seek it. vawe replaces that clock.
 
 **Will two machines give the same file?**
-Not always. Output can differ between hosts that rasterise on a different GPU or Chrome version. On one machine, the same page gives the same frames on every run.
+Not always. Output can differ between hosts with a different GPU, and the script's output also with the Chrome version. On one machine, the same page gives the same frames on every run.
 
 **How long does a render take?**
-Our 3-second page took 6.4 seconds with the script and 5.7 seconds with `vawe dev`. Time grows with the frame count and the size of each frame.
+Our 3-second page took 6.4 seconds with the script. Time grows with the frame count and the size of each frame.
 
 **Which tools do I need?**
-Node, ffmpeg and Chrome. Puppeteer downloads Chrome. vawe also needs git for the install.
+For the script: Node, ffmpeg and Chrome, which Puppeteer downloads. For vawe: Node 22, git and ffmpeg. It downloads its own engine once.

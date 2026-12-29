@@ -61,7 +61,7 @@ Save the page as `films/hello/page.html`, with `gsap.min.js` in the same folder.
 bin/vawe dev films/hello/page.html
 ```
 
-Our run wrote a draft with 90 frames at 30 fps and 960 by 540 pixels. The whole command took 5.7 seconds. Capture took 3.2 seconds of that. vawe also owns `Date`, `requestAnimationFrame` and the timers, so the page cannot read the real clock. To install vawe, read [render HTML to MP4 with headless Chrome](/blog/render-html-to-mp4).
+Our run wrote a draft with 90 frames at 30 fps and 960 by 540 pixels. vawe also owns `Date`, `requestAnimationFrame` and the timers, so the page cannot read the real clock. To install vawe, read [render HTML to MP4 with headless Chrome](/blog/render-html-to-mp4).
 
 ## Option 2: Puppeteer
 

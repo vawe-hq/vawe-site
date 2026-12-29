@@ -54,7 +54,7 @@ We ran two of the six: the Puppeteer script and vawe. We did not install or run 
 | Revideo | TypeScript scenes, each a generator function | `renderVideo()` renders a project to a file |
 | Motion Canvas | TypeScript generator functions, plus an editor | The editor plays the animation and saves each frame as an image |
 | HyperFrames | HTML with data attributes | The engine computes `time = floor(frame) / fps` and seeks every animation in headless Chrome |
-| vawe | One HTML page: CSS, Web Animations, SVG, canvas, three.js | Headless Chrome seeks the page and takes a screenshot of each frame |
+| vawe | One HTML page: CSS, Web Animations, SVG, canvas, three.js | Its own engine, written in Rust, seeks the page and draws each frame with no browser |
 | Puppeteer and ffmpeg | Any HTML page, plus a script of about 20 lines | The script sets `currentTime` on each animation and pipes screenshots to ffmpeg |
 
 Remotion, Revideo and Motion Canvas ask you to learn their model. HyperFrames, vawe and the script keep you in HTML, and the page is the film.

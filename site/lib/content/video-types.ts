@@ -121,7 +121,7 @@ export const PRODUCT_SHOWCASE: VideoTypePage = {
     blocks: [
       {
         p: [
-          "Start from your product’s URL. The first command writes a starter page and a brief, and saves screenshots of the site in the film’s assets folder. Then draft, review and render, in this order.",
+          "Start from the launch template. The first command writes a starter page and a brief. You or your agent save screenshots of your product in the film’s assets folder. Then draft, review and render, in this order.",
         ],
       },
       {
@@ -132,19 +132,13 @@ export const PRODUCT_SHOWCASE: VideoTypePage = {
           ["You approve the plan and the full draft. Then ", { code: "bin/vawe ship <page>" }, " renders the final film."],
         ],
       },
-      {
-        p: [
-          "To show a real page worked by a cursor, add a steps file and ",
-          { code: "--tour" },
-          ": vawe drives the page with real mouse events and writes one mp4 to use inside the film.",
-        ],
-      },
     ],
     code: {
       label: "Terminal",
       text: `bin/vawe new acme-showcase \\
   --request "a product showcase for acme" \\
-  --from-url https://acme.com --full
+  --from prompts/brand-launch-from-url.md
+# save your screenshots in films/acme-showcase/assets/
 # answer the questions new prints, with --answers <file>
 bin/vawe frame films/acme-showcase/page.html \\
   --world all
@@ -159,9 +153,9 @@ bin/vawe dev films/acme-showcase/page.html`,
     {
       q: "Can I use my real product screens?",
       a: [
-        "Yes, and you should. The template uses real captures only, and ",
-        { code: "bin/vawe new --from-url <url>" },
-        " saves screenshots of your site for the film. The palette, fonts and favicon come from the site, and nothing else is used.",
+        "Yes, and you should. The template uses real captures only. Save screenshots of your site in ",
+        { code: "films/<name>/assets/" },
+        ", or ask your agent to. The palette, fonts and logo come from the site, and nothing else is used.",
       ],
     },
     {
@@ -186,7 +180,7 @@ bin/vawe dev films/acme-showcase/page.html`,
     lead: [
       "Run ",
       { code: "bin/vawe new" },
-      " with your product’s URL. To see what a finished film is, read the product launch guide.",
+      " with the launch template and your own screenshots. To see what a finished film is, read the product launch guide.",
     ],
     primary: { href: REPO_URL, label: "Get vawe on GitHub" },
     related: [launchLink, explainerLink, { href: "/inspiration/product-ui", label: "Product UI video examples made with AI" }, { href: "/video-components", label: "Every video component, with its clip" }],

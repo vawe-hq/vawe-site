@@ -13,7 +13,7 @@ heroAlt: "A frame from colour-sting, a 5 second film that Claude Code made from 
 nav: "Video with Claude Code"
 ---
 
-Yes, Claude can make a video, but it does not paint the frames. Claude writes text and code, so it writes an HTML page that describes the film, and a renderer opens the page in headless Chrome and records every frame into an MP4. The film is code that a person can read, change and render again.
+Yes, Claude can make a video, but it does not paint the frames. Claude writes text and code, so it writes an HTML page that describes the film, and a renderer draws the page frame by frame into an MP4. The film is code that a person can read, change and render again.
 
 ![A frame from colour-sting, a 5 second film that Claude Code made from one HTML page.](/blog/make-video-claude-code/colour-sting.webp)
 
@@ -29,7 +29,7 @@ Both ways make real MP4 files. They suit different jobs. Code suits motion graph
 
 Claude in a chat window cannot render a film by itself, because it has no shell. You need an agent that can write files and run commands. Claude Code does both. You also need a renderer.
 
-We use [vawe](https://github.com/vawe-hq/vawe), a framework that renders one HTML page into one film. You need Node 22 or later, git, ffmpeg and the Chrome that puppeteer downloads. Install it, and the first `new` checks the tools for you:
+We use [vawe](https://github.com/vawe-hq/vawe), a framework that renders one HTML page into one film. You need Node 22 or later, git and ffmpeg. Install it, and the first `new` checks the tools for you:
 
 ```bash
 npm install
@@ -139,7 +139,7 @@ A thin request gives a generic film. The five questions collect the subject, mes
 Yes, through code. Claude Code writes an HTML page from your prompt and a renderer turns the page into an MP4. Claude does not generate the pixels itself.
 
 **Can the Claude chat app make an MP4?**
-Not on its own. It can write the page, but rendering needs a shell with Node, ffmpeg and puppeteer's Chrome. Claude Code has the shell.
+Not on its own. It can write the page, but rendering needs a shell with Node and ffmpeg. Claude Code has the shell.
 
 **Can ChatGPT or another model do the same?**
 Any agent that writes files and runs commands can follow the same loop. The page is plain HTML, so no model needs to learn a private format.

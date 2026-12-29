@@ -3,7 +3,7 @@
 
 export const SECTIONS = /** @type {const} */ ([
   { id: "how-to", label: "How-to", intro: "Step-by-step guides that end with a file you can run: render HTML to a video, export an animation, drive vawe from an agent." },
-  { id: "rendering", label: "Rendering", intro: "Headless Chrome, Puppeteer, speed and repeatable frames: what broke when we rendered a page to video, and what fixed it." },
+  { id: "rendering", label: "Rendering", intro: "Speed, repeatable frames, Puppeteer and headless Chrome: what broke when we rendered a page to video, and what fixed it." },
   { id: "agents", label: "Agents", intro: "What an AI agent gets wrong on its own, and the commands, defaults, checks and judges that make it succeed." },
   { id: "motion-sound", label: "Motion and sound", intro: "Easing, transitions, blur, depth and audio: how we turned a good film into measured rules." },
 ]);

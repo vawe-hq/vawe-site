@@ -28,7 +28,7 @@ We could not split the 443 failures by cause. Many came from shell habits, such 
 | Unknown verb lists verbs | The valid verbs, and a note if the checkout is stale. |
 | A result line last | `vawe: <verb> ok` or `FAILED (<reason>) in <s>s`. |
 | Verbs come from traces | A new verb for each hand-rolled command. |
-| Verbs before raw tools | AGENTS.md says to use `bin/vawe` before `ffmpeg`, Chrome or a script. |
+| Verbs before raw tools | AGENTS.md says to use `bin/vawe` before `ffmpeg` or a script. |
 
 Documentation did not close the gap. AGENTS.md got a Shell section, and later trace reviews still found the same `sed -i` and `cat a b` failures. A tool has to refuse the wrong call, name the right one, and be the only tool.
 
@@ -67,7 +67,7 @@ The question that caused the revert was short: if the agent wants to write this,
 
 The guard now covers only the four git commands that destroy local changes. The fixes that followed all change the environment. The habit then works, or the failure names its cause.
 
-- The `vawe-dev doctor` verb has a `--json` output and probes for encode, `drawtext` and launching Chrome. A render failure names the failed check.
+- The `vawe-dev doctor` verb has a `--json` output and probes for encode, `drawtext` and the engine. A render failure names the failed check.
 - The `vawe wait` verb blocks until any render of a film ends and prints a progress line each minute. AGENTS.md says: never `sleep`, run `vawe wait`.
 - A quality hook compares an edit only with the `HEAD` of its own worktree, so a tangle the edit did not add never blocks it.
 - The `vawe-page` skill gives the macOS `sed -i ''` form, and the Shell section of AGENTS.md lists what fails in this shell.

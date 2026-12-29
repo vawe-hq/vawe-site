@@ -12,10 +12,10 @@ export const ENGINE = {
   } as Meta,
   crumb: { current: "Native engine" } as Crumb,
   h1: "An mp4 from a page, with no browser.",
-  lede: "vawe has two renderers. Chrome draws every page. The native engine, written in Rust, draws a page with no browser. When a page uses something the engine does not have, it stops and names it.",
+  lede: "vawe has one renderer: its own engine, written in Rust. There is no Chrome to install and none to wait for. When a page uses something the engine does not have, it stops and names it.",
   toc: [
     { href: "#what", label: "What it does" },
-    { href: "#when", label: "When vawe uses it" },
+    { href: "#when", label: "How you get it" },
     { href: "#platforms", label: "Platforms" },
     { href: "#limits", label: "Known limits" },
     { href: "#source", label: "Source and licence" },
@@ -32,25 +32,24 @@ export const ENGINE = {
     },
     {
       id: "when",
-      title: "vawe picks it for drafts.",
+      title: "It installs itself.",
       blocks: [
-        { p: [{ code: "vawe dev" }, " uses the native engine when it can draw the page. When it cannot, vawe renders the draft in Chrome and prints one line that says why. ", { code: "vawe ship" }, " renders the final film in Chrome."] },
-        { p: ["The ", { code: "--engine" }, " flag chooses by hand: ", { code: "auto" }, ", ", { code: "native" }, " or ", { code: "chrome" }, "."] },
+        { p: ["The first command that draws a page downloads the engine for your machine once, about 36 MB, and checks it against its published SHA-256. You compile nothing."] },
+        { p: [{ code: "vawe dev" }, " and ", { code: "vawe ship" }, " use the same engine, so the draft and the final film show the same picture."] },
       ],
       cite: "README.md",
       code: {
         label: "terminal",
         text: `npx vawe dev films/my-film/page.html
-npx vawe dev films/my-film/page.html --engine native
-npx vawe dev films/my-film/page.html --engine chrome`,
+npx vawe ship films/my-film/page.html`,
       },
     },
     {
       id: "platforms",
       title: "macOS and Linux.",
       blocks: [
-        { p: ["The engine runs on macOS and Linux, on Arm and x86-64. The Linux build needs glibc. Windows renders in Chrome."] },
-        { p: ["In a checkout of the repo, run ", { code: "make engine" }, " once."] },
+        { p: ["The engine runs on macOS and Linux, on Arm and x86-64. The Linux build needs glibc. On Windows, use WSL 2 or Docker."] },
+        { p: ["To change the engine itself, build it from source: ", { code: "engine/SETUP.md" }, " has the steps."] },
       ],
       cite: "README.md · engine/packaging/platforms.mjs · engine/SETUP.md",
     },
@@ -67,7 +66,7 @@ npx vawe dev films/my-film/page.html --engine chrome`,
             ["Equal output on x86-64 Linux has not been tested yet."],
           ],
         },
-        { p: ["A page that hits one of these still renders with ", { code: "--engine auto" }, ": vawe falls back to Chrome."] },
+        { p: ["A page that hits one of these stops with the name of what is missing, so you never get a wrong frame without a message."] },
       ],
       cite: "engine/ARCHITECTURE.md · engine/SETUP.md",
     },

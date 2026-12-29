@@ -140,7 +140,6 @@ const SETUP: Code = {
   text: [
     "git clone https://github.com/vawe-hq/vawe && cd vawe",
     "npm install",
-    "npx puppeteer browsers install chrome",
     "brew install ffmpeg whisper-cpp",
     "# the first footage log prints the",
     "# whisper model download line (148\u00a0MB)",

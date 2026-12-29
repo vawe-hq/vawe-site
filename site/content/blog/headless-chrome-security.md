@@ -12,7 +12,9 @@ keywords: "puppeteer no-sandbox security, headless chrome sandbox, puppeteer chr
 
 A post went around on 2 November: Playwright 1.64.1, the newest release, ships Chromium 156.0.8078.4, which has four critical holes, and Playwright turns the sandbox off. We do not use Playwright. We use Puppeteer, and when we looked, our renderer was in a worse state: Chrome 131 from December 2024, with `--no-sandbox` on every render.
 
-[vawe](https://github.com/vawe-hq/vawe) turns an HTML page into an MP4 with headless Chrome. Agents run it on a developer's laptop, and one command, `vawe new --from-url`, opens any website the person names. So the browser is a real way into the machine. This post lists what we found and what we changed, with the versions, so you can check your own tool.
+[vawe](https://github.com/vawe-hq/vawe) turns an HTML page into an MP4. When we wrote this post it did so with headless Chrome, and one command opened any website the person named. Agents run it on a developer's laptop, so the browser was a real way into the machine. This post lists what we found and what we changed, with the versions, so you can check your own tool.
+
+> **Update, 2026-12-30:** vawe now draws every page with [its own engine](/engine) and uses no Chrome. This post stays for people who render with Puppeteer or headless Chrome.
 
 ## The four CVEs
 

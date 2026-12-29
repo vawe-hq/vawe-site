@@ -82,7 +82,7 @@ Save the page as `films/cube/page.html` and run the draft command:
 bin/vawe dev films/cube/page.html
 ```
 
-Our run wrote 90 frames at 30 fps and 960 by 540 pixels in 6.2 seconds. Capture took 3.6 seconds of that. We read the frame at 1.5 seconds and saw a lit blue cube, tilted, with soft shading on two faces. To install vawe, read [render HTML to MP4 with headless Chrome](/blog/render-html-to-mp4). For the same loop in plain Puppeteer, read [GSAP to MP4](/blog/gsap-to-mp4): the script works for any page that defines `window.seek`.
+Our run wrote 90 frames at 30 fps and 960 by 540 pixels. We read the frame at 1.5 seconds and saw a lit blue cube, tilted, with soft shading on two faces. To install vawe, read [render HTML to MP4 with headless Chrome](/blog/render-html-to-mp4). For the same loop in plain Puppeteer, read [GSAP to MP4](/blog/gsap-to-mp4): the script works for any page that defines `window.seek`.
 
 ## What we ran for repeatability
 
@@ -92,7 +92,7 @@ We also ran the page in Puppeteer at 640 by 360 pixels, with the seek function c
 
 ## The WebGL drift fix
 
-In [the determinism post](/blog/determinism) we measured a different WebGL drift. A half-size draft used the Chrome downscale, and 117 of 154 captures differed between runs. The fix in `harness/media/render-page.mjs` is to capture at full size and let ffmpeg shrink the frames with `scale=...:flags=area`.
+In [the determinism post](/blog/determinism) we measured a different WebGL drift. A half-size draft used the Chrome downscale, and 117 of 154 captures differed between runs. The fix is to capture at full size and let ffmpeg shrink the frames with `scale=...:flags=area`.
 
 We did not reproduce the 117 of 154 figure for this cube. We ran only the fixed path. The renderer captures the draft at full size and ffmpeg scales it. Two runs matched in all 30 frames. A single cube on one machine is a weak test, so treat it as a check that the fix does no harm.
 

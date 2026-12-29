@@ -13,14 +13,9 @@ export const ALT_EVIDENCE = {
       label: "HTML vs a custom JSON video format",
     },
     {
-      fact: "Two renders of one SVG-filter page differed in 70 of 216 frames in a shared browser, and in 0 of 648 after a Chrome per lane and software compositing.",
+      fact: "Two renders of one SVG-filter page differed in 70 of 216 frames in a shared browser, and in 0 of 648 after we fixed the causes. That work led to vawe’s own engine.",
       href: "/blog/determinism",
-      label: "Deterministic rendering in headless Chrome",
-    },
-    {
-      fact: "One headless Chrome per render lane cut frame capture for a 20 s film from 140 s to 47 s.",
-      href: "/blog/fast-drafts",
-      label: "Faster headless Chrome rendering",
+      label: "Deterministic rendering: the six causes of drift",
     },
     {
       fact: "The whole film format: one page.html, a duration meta and one data-world element per beat.",

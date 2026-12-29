@@ -17,7 +17,7 @@ npx vawe new my-film --template swiss-concert   # a finished film to change; nam
 npx vawe dev films/my-film/page.html
 ```
 
-The first render that needs Chrome fetches it once (about 150 MB). In the docs, read `bin/vawe` as `npx vawe`.
+The first render downloads the engine once (about 36 MB). No browser is needed. In the docs, read `bin/vawe` as `npx vawe`.
 
 ## Make a film
 
@@ -27,7 +27,7 @@ bin/vawe new hello --request "a 6 second title sting for a note-taking app"   # 
 bin/vawe new hello --request "a 6 second title sting for a note-taking app" --answers answers.txt
 bin/vawe dev  films/hello/page.html     # draft: half size, 30 fps, audio mixed
 bin/vawe ship films/hello/page.html     # final: full size, 60 fps, motion blur, audio (after the owner types /vawe-approve)
-bin/vawe --help                         # every verb; run `bin/vawe <verb> --help` before any raw ffmpeg or Chrome
+bin/vawe --help                         # every verb; run `bin/vawe <verb> --help` before any raw ffmpeg
 ```
 
 `new` writes `films/hello/page.html` (a valid starter) and `brief.md`. Output goes to `out/`. `ship` runs in the background: wait with `bin/vawe wait films/hello/page.html`.
@@ -85,7 +85,7 @@ Every proven video component is one markdown file with the CSS and Web Animation
 ## Limits to state honestly
 
 - vawe is an npm package that runs on your machine, not a hosted service.
-- Output can differ between hosts that rasterize on a different GPU or Chrome version.
+- Output can differ between hosts that rasterize on a different GPU.
 - It is a code-first renderer. If a human wants to edit a timeline by eye, an editor fits better.
 
 ## More

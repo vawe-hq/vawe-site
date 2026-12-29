@@ -153,13 +153,13 @@ paid "Company License":
     },
     {
       q: "Do I have to run servers?",
-      a: ["With a self-hosted engine you run the render yourself: vawe drives headless Chrome and encodes with ffmpeg on your machine. A hosted API such as JSON2Video or Shotstack runs the render for you and bills per minute or per credit."],
+      a: ["With a self-hosted engine you run the render yourself: vawe draws the page with its own engine and encodes with ffmpeg on your machine. A hosted API such as JSON2Video or Shotstack runs the render for you and bills per minute or per credit."],
     },
     {
       q: "Will the same input give the same video every time?",
       a: [
         "In vawe, yes: a virtual clock owns time and randomness, and the renderer seeks each frame. How we measured it, and the six sources of drift we fixed, are in ",
-        { text: "deterministic rendering in headless Chrome", href: "/blog/determinism" },
+        { text: "deterministic rendering", href: "/blog/determinism" },
         ".",
       ],
     },

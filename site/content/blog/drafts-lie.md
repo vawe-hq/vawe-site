@@ -14,6 +14,8 @@ heroAlt: "Before: the same translateX(600px) box lands at 62.5 percent of a 960 
 
 `deviceScaleFactor` is the option of Puppeteer's `page.setViewport` that sets how many screenshot pixels the browser paints per CSS pixel. A 1920x1080 viewport with a factor of 0.5 gives a 960x540 screenshot of a page that still lays out at 1920x1080. That is the right way to make a small preview: keep the layout, shrink the capture.
 
+> **Update, 2026-12-30:** vawe now draws every page with [its own engine](/engine) and uses no Chrome. This post stays for people who render with Puppeteer or headless Chrome.
+
 We learned it the hard way. Our half-size video drafts shrank the viewport instead, and the draft showed an agent a different layout from the final. This post covers why, what the factor fixed, and the one case, WebGL, where we stopped trusting it. It ends with a second viewport bug: Puppeteer's default 800x600 size.
 
 We use it in [vawe](https://github.com/vawe-hq/vawe) to render half-size video drafts that keep the final layout.

@@ -35,7 +35,7 @@ export const FACTS: Fact[] = [
     id: "needs",
     lead: "Needs.",
     q: "What does vawe need on my machine?",
-    a: ["Node 22 or newer, git, and ffmpeg with libx264 and drawtext. The final render drives Chrome, and a command that needs it prints the install line if Chrome is missing. tesseract is optional, for OCR."],
+    a: ["Node 22 or newer, git, and ffmpeg with libx264 and drawtext. The renderer is part of vawe: the first render downloads it once, about 36 MB. No browser is needed. tesseract is optional, for OCR."],
   },
   {
     id: "output",
@@ -48,7 +48,7 @@ export const FACTS: Fact[] = [
     lead: "Limits.",
     q: "What are the limits of vawe?",
     a: [
-      "vawe renders on one machine, with no distributed rendering. Output can differ between hosts that rasterise on a different GPU or Chrome version. The project is under active development, and the open problems are listed on the ",
+      "vawe renders on one machine, with no distributed rendering. Output can differ between hosts with a different GPU. The project is under active development, and the open problems are listed on the ",
       { text: "problems page", href: "/problems" },
       ".",
     ],

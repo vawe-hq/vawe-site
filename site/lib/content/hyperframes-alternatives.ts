@@ -39,7 +39,7 @@ export const HYPERFRAMES_ALTERNATIVES = {
       name: "vawe",
       href: "#vs-hyperframes",
       cta: "vawe vs HyperFrames, side by side",
-      body: "The closest peer. Both are Apache-2.0, both drive headless Chrome, and both aim at an agent that writes the file. vawe takes timing from CSS keyframes, element.animate() or a seek(t) function, and replaces Date, timers and Math.random with versions that follow the seek. HyperFrames forbids those calls instead.",
+      body: "The closest peer. Both are Apache-2.0, and both aim at an agent that writes the file. HyperFrames drives headless Chrome; vawe draws the page with its own engine. vawe takes timing from CSS keyframes, element.animate() or a seek(t) function, and replaces Date, timers and Math.random with versions that follow the seek. HyperFrames forbids those calls instead.",
     },
     {
       name: "Remotion",
@@ -76,9 +76,7 @@ export const HYPERFRAMES_ALTERNATIVES = {
     {
       q: "Which one renders faster?",
       a: [
-        "Neither project publishes a side-by-side number, so we do not claim one. vawe’s own figure: capture of a 20 s film fell from 140 s to 47 s with one Chrome per lane, in ",
-        { text: "faster headless Chrome rendering", href: "/blog/fast-drafts" },
-        ".",
+        "Neither project publishes a side-by-side number, so we do not claim one. HyperFrames screenshots each frame in Chrome. vawe draws the page with its own engine, with no browser to start. Render the same page in both on your own machine and time it.",
       ],
     },
     {

@@ -88,7 +88,7 @@ export const AGENT_LIMITS: Section = {
   blocks: [
     {
       p: [
-        "vawe is an npm package (@vawe/cli) that runs on your machine, not a hosted service. It renders on one machine. Output can differ between hosts that rasterize on a different GPU or Chrome version. It is a code-first renderer: if a person wants to edit a timeline by eye, an editor fits better.",
+        "vawe is an npm package (@vawe/cli) that runs on your machine, not a hosted service. It renders on one machine. Output can differ between hosts with a different GPU. It is a code-first renderer: if a person wants to edit a timeline by eye, an editor fits better.",
       ],
     },
   ],

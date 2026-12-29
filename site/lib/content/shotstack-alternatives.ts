@@ -103,7 +103,7 @@ export const SHOTSTACK_ALTERNATIVES = {
       {
         p: [
           { strong: "vawe" },
-          " renders one HTML page to an H.264 mp4, with headless Chrome for the final file. It is Apache-2.0 and free for commercial use. You need Node 22 or newer, ffmpeg and Chrome. It has no hosted API, so you run it yourself.",
+          " renders one HTML page to an H.264 mp4 with its own engine, with no browser. It is Apache-2.0 and free for commercial use. You need Node 22 or newer, git and ffmpeg. It has no hosted API, so you run it yourself.",
         ],
       },
       {
