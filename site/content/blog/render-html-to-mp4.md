@@ -84,7 +84,7 @@ vawe is an open-source renderer that does the same seek loop and also owns the c
 Install it. You need Node 22 or newer and ffmpeg:
 
 ```bash
-npm install @vawe/cli
+npm install github:vawe-hq/vawe
 ```
 
 `npx vawe new` names each missing tool and prints the install line for your system. Then write a page. This is the same page as above, with a duration and a `data-world` attribute on the beat (a beat is one scene of the film):

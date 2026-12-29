@@ -1,3 +1,4 @@
+import { INSTALL } from "../install";
 import type { Para } from "./types";
 
 export type Fact = { id: string; lead: string; q: string; a: Para; faqOpen?: string };
@@ -17,9 +18,9 @@ export const FACTS: Fact[] = [
     lead: "Install.",
     q: "How do I install vawe?",
     a: [
-      "From npm: ",
-      { code: "npm install @vawe/cli" },
-      ". The package is @vawe/cli and its command is vawe. Run npx vawe new my-film --template kinetic-quote: it checks each tool and prints the install line for any that is missing. See ",
+      "With npm, from GitHub: ",
+      { code: INSTALL },
+      ". The package is @vawe/cli and its command is vawe. Run npx vawe new my-film --template swiss-concert: it checks each tool and prints the install line for any that is missing. See ",
       { text: "the quickstart", href: "/docs/quickstart" },
       ".",
     ],

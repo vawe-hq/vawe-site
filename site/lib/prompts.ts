@@ -1,10 +1,13 @@
 // Copy-paste prompts for the pages that list steps. A person pastes one into Claude Code, Codex or Cursor,
 // and the agent does the steps. Each prompt carries the setup, because the reader may have no vawe checkout.
 
+import { INSTALL, NEEDS } from "./install";
+import type { Template } from "./templates";
+
 const SETUP = [
   "If vawe is not installed here, install it first:",
-  "npm install @vawe/cli",
-  "(it needs Node 22 or newer and ffmpeg; npx vawe new prints the install line for anything missing).",
+  INSTALL,
+  `(it needs ${NEEDS}; npx vawe new prints the install line for anything missing).`,
   "Then follow each command’s next: line.",
 ].join("\n");
 
@@ -83,3 +86,13 @@ export const BLOG_PROMPTS: Record<string, string> = {
   "kinetic-typography-css": FILM("make a kinetic typography video.", "The words: <your text>. Each line enters on the beat it is read."),
   "animated-chart-video": FILM("make an animated chart video.", "My data: <path or numbers>. Build the chart on screen and land on the one number that matters."),
 };
+
+export const templatePrompt = (t: Pick<Template, "id" | "title" | "slots">) =>
+  [
+    `Use vawe (https://github.com/vawe-hq/vawe), the open-source HTML-to-video tool, to make my own version of the "${t.title}" template (https://vawe.dev/templates/${t.id}).`,
+    "What my video is about: <your product, event or message, in one or two lines>.",
+    ...(t.slots.length ? ["My pictures and clips: <paths, or none>."] : []),
+    SETUP,
+    `Start with npx vawe new <name> --template ${t.id}. It copies the finished film and lists each word${t.slots.length ? ", picture" : ""} and colour to change. ${t.slots.length ? "Put my files in with --slot <key>=<path>. " : ""}Keep the motion, the timing and the sound of the template, and ask me for any text you do not have.`,
+    DRAFT,
+  ].join("\n\n");

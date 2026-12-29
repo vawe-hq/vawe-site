@@ -52,3 +52,9 @@ test('a command block that starts a film and renders it works as written', () =>
   );
   assert.deepEqual(broken.map((b) => `${b.file}: ${b.body.split('\n').find((l) => l.includes('vawe new'))}`), []);
 });
+
+// npm holds @vawe/cli 2.0.1, which has no --template, and holds no package named vawe. Drop this test when 2.1.0 is on npm.
+test('the site installs vawe from GitHub, never from npm', () => {
+  const fromNpm = files.filter((file) => /npm (?:install|i) (?:-g )?(?:@vawe\/cli|vawe)\b/.test(fs.readFileSync(path.join(SITE, file), 'utf8')));
+  assert.deepEqual(fromNpm, []);
+});

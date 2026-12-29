@@ -18,7 +18,7 @@ import { INSPIRATION, INSPIRATION_DESCRIPTION, INSPIRATION_PATH, INSPIRATION_TIT
 import { MOVES_DESCRIPTION, MOVES_TITLE, GROUPS, MOVES, JOBS as MOVE_JOBS, groupLabel, moveByName } from "../moves";
 import { moveSeoDescription, relatedMoves } from "../move-seo";
 import {
-  CATEGORIES as TEMPLATE_CATEGORIES, TEMPLATES, TEMPLATES_DESCRIPTION, TEMPLATES_INTRO, categoryLabel, newCommand, templateById, templateSource, templatesTitle,
+  CATEGORIES as TEMPLATE_CATEGORIES, TEMPLATES, TEMPLATES_DESCRIPTION, TEMPLATES_INTRO, categoryLabel, newCommand, startCommands, templateById, templateSource, templatesTitle,
 } from "../templates";
 import { SITE_URL, absoluteUrl } from "../site";
 import { absolutize, bareTitle, codeBlock, heading, item, markdownPage, table, type Link } from "./format";
@@ -139,7 +139,7 @@ const templateItem: Renderer = {
         ...(t.inputs.length ? [heading(2, "What you change"), table(["Text", "Default", "Where"], t.inputs.map((i) => [i.label, i.default, i.where]))] : []),
         heading(2, t.tier === "pro" ? "Get it" : "Use it"),
         t.tier === "pro" ? `Buy it at ${absoluteUrl(`/templates/${t.id}`)} to get a license key, then run:` : "Run:",
-        codeBlock(t.tier === "pro" ? `${newCommand(t.id)} --key <your-key>` : newCommand(t.id), "sh"),
+        codeBlock(t.tier === "pro" ? `${newCommand(t.id)} --key <your-key>` : startCommands(t.id), "sh"),
         ...(t.hasSource ? [heading(2, "page.html"), codeBlock(templateSource(t.id), "html")] : []),
       ].join("\n\n"),
       related: [{ text: "All templates", path: "/templates" }],

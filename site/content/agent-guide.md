@@ -9,11 +9,11 @@ Site: https://vawe.dev
 
 ## Install
 
-vawe is the npm package `@vawe/cli`; its command is `vawe`. There is no hosted API and no account.
+The package is `@vawe/cli`, installed from GitHub; its command is `vawe`. It needs Node 22 or newer, git and ffmpeg. There is no hosted API and no account.
 
 ```bash
-npm install @vawe/cli
-npx vawe new my-film --template kinetic-quote   # a finished film to change; names each missing tool with its install line
+npm install github:vawe-hq/vawe
+npx vawe new my-film --template swiss-concert   # a finished film to change; names each missing tool with its install line
 npx vawe dev films/my-film/page.html
 ```
 

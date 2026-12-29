@@ -49,7 +49,7 @@ npx vawe dev films/my-film/page.html --engine chrome`,
       id: "platforms",
       title: "macOS and Linux.",
       blocks: [
-        { p: ["From version 2.1.0, npm adds the engine with ", { code: "@vawe/cli" }, " on macOS and Linux, on Arm and x86-64. The Linux build needs glibc. Windows renders in Chrome."] },
+        { p: ["The engine runs on macOS and Linux, on Arm and x86-64. The Linux build needs glibc. Windows renders in Chrome."] },
         { p: ["In a checkout of the repo, run ", { code: "make engine" }, " once."] },
       ],
       cite: "README.md · engine/packaging/platforms.mjs · engine/SETUP.md",

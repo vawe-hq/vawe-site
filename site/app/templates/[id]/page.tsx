@@ -4,8 +4,10 @@ import { Header } from "../../components/Header";
 import { Footer } from "../../components/Footer";
 import { Clip } from "../../components/Clip";
 import { Next } from "../../components/Xp";
+import { PromptCard } from "../../components/PromptCard";
 import { pageMetadata } from "../../components/seo";
-import { TEMPLATES, categoryLabel, checkoutUrl, downloadsOf, frameSize, megabytes, newCommand, relatedTemplates, slotCommand, templateById, templateFiles, templateSource } from "../../../lib/templates";
+import { TEMPLATES, categoryLabel, checkoutUrl, downloadsOf, frameSize, megabytes, newCommand, relatedTemplates, startCommands, slotCommand, templateById, templateFiles, templateSource } from "../../../lib/templates";
+import { templatePrompt } from "../../../lib/prompts";
 import { jsonLdScript } from "../../../lib/schema";
 import { templateBreadcrumbSchema, templateSchema } from "../../../lib/schema-content";
 import { MiscSvg } from "../../video-components/icons";
@@ -85,8 +87,9 @@ export default async function TemplatePage({ params }: Params) {
               </>
             ) : (
               <>
-                <p className="tpl-p">Start from this film. The command copies the page and its assets into <code>films/my-film</code>.</p>
-                <CopyCommand command={newCommand(t.id)} />
+                <p className="tpl-p">Start from this film. The first line installs vawe, the second copies the page and its assets into <code>films/my-film</code>, and the third renders a draft.</p>
+                <CopyCommand command={startCommands(t.id)} />
+                <PromptCard prompt={templatePrompt(t)} />
               </>
             )}
           </div>

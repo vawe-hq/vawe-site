@@ -231,8 +231,19 @@ const REMOVED_BOARD_RULES = Object.entries(REMOVED_BOARDS).flatMap(([old, to]) =
   permanent(`${old}/:path*`, to),
 ]);
 
+// Films taken out of the gallery on 2026-12-30.
+export const REMOVED_TEMPLATES = [
+  "ai-chat-demo", "app-dock-reveal", "app-feature-reel", "desk-reveal", "feature-stack", "glow-type-sting", "kinetic-quote",
+  "photo-orbit", "pixel-logo-sting", "prompt-launch", "sky-hero", "streak-dive", "title-sting", "wallet-card-flow",
+];
+const REMOVED_TEMPLATE_RULES = REMOVED_TEMPLATES.flatMap((id) => [
+  permanent(`/templates/${id}`, "/templates"),
+  permanent(`/templates/${id}.md`, "/templates.md"),
+]);
+
 export const LEGACY_REDIRECTS = [
   ...REMOVED_BOARD_RULES,
+  ...REMOVED_TEMPLATE_RULES,
   ...MERGED_PAGE_RULES,
   ...BLOG_MOVED_RULES,
   ...effectRules(),

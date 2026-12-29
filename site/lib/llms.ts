@@ -39,7 +39,7 @@ export async function llmsText() {
   const components = itemsUnder("/video-components/").map((e) => item(e.title, mdUrlOf(e.path), e.description)).join("\n");
   const templates = [
     "## Templates",
-    "A template is a finished film an agent copies with one command: `npx vawe new my-film --template <id>`. The gallery is https://vawe.dev/templates and the data is https://vawe.dev/templates.json.",
+    "A template is a finished film an agent copies with one command after `npm install github:vawe-hq/vawe`: `npx vawe new my-film --template <id>`. The gallery is https://vawe.dev/templates and the data is https://vawe.dev/templates.json.",
     ...itemsUnder("/templates/").map((e) => item(e.title, mdUrlOf(e.path), e.description)),
   ].join("\n");
   const resources = ["## Resources", ...itemsUnder("/resources/").map((e) => item(e.title, mdUrlOf(e.path), e.description))].join("\n");

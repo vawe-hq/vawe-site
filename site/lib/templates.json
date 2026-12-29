@@ -35,6 +35,270 @@
  ],
  "templates": [
   {
+   "id": "studio-reel",
+   "title": "Studio reel",
+   "summary": "An 18 s showreel: letters burn on, a pixel computer turns, and your films fly in a ring and a grid.",
+   "category": "launch",
+   "tier": "free",
+   "length": 18,
+   "aspect": "16:9",
+   "structure": "hello and name, a pixel computer with your mark on its screen, what you do, a square bursts into a ring of eight pictures with three words, six clips in a grid, a wheel of five tools, a question, then the computer again with your links in the corners",
+   "inputs": [
+    {
+     "key": "hello",
+     "label": "Greeting",
+     "default": "Hey!",
+     "where": "#hello"
+    },
+    {
+     "key": "intro",
+     "label": "Your name",
+     "default": "I'm vawe",
+     "where": "#intro"
+    },
+    {
+     "key": "claim",
+     "label": "What you do, one short line",
+     "default": "I turn HTML into",
+     "where": "#claim"
+    },
+    {
+     "key": "word-1",
+     "label": "First thing you make",
+     "default": "Products",
+     "where": "#word-1"
+    },
+    {
+     "key": "word-2",
+     "label": "Second thing you make",
+     "default": "Launches",
+     "where": "#word-2"
+    },
+    {
+     "key": "word-3",
+     "label": "Third thing you make",
+     "default": "Stories",
+     "where": "#word-3"
+    },
+    {
+     "key": "grid-line",
+     "label": "Words over the six clips",
+     "default": "Made in HTML",
+     "where": "#grid-line"
+    },
+    {
+     "key": "work-line",
+     "label": "Line before the tools",
+     "default": "I work with",
+     "where": "#work-line"
+    },
+    {
+     "key": "step-1",
+     "label": "Tool 1",
+     "default": "HTML",
+     "where": "#step-1"
+    },
+    {
+     "key": "step-2",
+     "label": "Tool 2",
+     "default": "CSS",
+     "where": "#step-2"
+    },
+    {
+     "key": "step-3",
+     "label": "Tool 3",
+     "default": "SVG",
+     "where": "#step-3"
+    },
+    {
+     "key": "step-4",
+     "label": "Tool 4",
+     "default": "three.js",
+     "where": "#step-4"
+    },
+    {
+     "key": "step-5",
+     "label": "Tool 5, the one that stays",
+     "default": "Claude Code",
+     "where": "#step-5"
+    },
+    {
+     "key": "ask",
+     "label": "Closing question",
+     "default": "What will you make?",
+     "where": "#ask"
+    },
+    {
+     "key": "link-1",
+     "label": "Top left corner",
+     "default": "vawe.dev",
+     "where": "#link-1"
+    },
+    {
+     "key": "link-2",
+     "label": "Top right corner",
+     "default": "vawe-hq/vawe",
+     "where": "#link-2"
+    },
+    {
+     "key": "link-3",
+     "label": "Bottom left corner",
+     "default": "npm i @vawe/cli",
+     "where": "#link-3"
+    },
+    {
+     "key": "link-4",
+     "label": "Bottom right corner",
+     "default": "open source",
+     "where": "#link-4"
+    }
+   ],
+   "slots": [
+    {
+     "key": "mark",
+     "label": "Your mark on the computer screen, light on clear, simple shapes",
+     "kind": "image",
+     "size": "256x256",
+     "file": "assets/mark.png",
+     "where": "#face"
+    },
+    {
+     "key": "card-1",
+     "label": "Ring picture 1",
+     "kind": "image",
+     "size": "750x600",
+     "file": "assets/cards/1.webp",
+     "where": "#card-1"
+    },
+    {
+     "key": "card-2",
+     "label": "Ring picture 2",
+     "kind": "image",
+     "size": "750x600",
+     "file": "assets/cards/2.webp",
+     "where": "#card-2"
+    },
+    {
+     "key": "card-3",
+     "label": "Ring picture 3",
+     "kind": "image",
+     "size": "750x600",
+     "file": "assets/cards/3.webp",
+     "where": "#card-3"
+    },
+    {
+     "key": "card-4",
+     "label": "Ring picture 4",
+     "kind": "image",
+     "size": "750x600",
+     "file": "assets/cards/4.webp",
+     "where": "#card-4"
+    },
+    {
+     "key": "card-5",
+     "label": "Ring picture 5",
+     "kind": "image",
+     "size": "750x600",
+     "file": "assets/cards/5.webp",
+     "where": "#card-5"
+    },
+    {
+     "key": "card-6",
+     "label": "Ring picture 6",
+     "kind": "image",
+     "size": "750x600",
+     "file": "assets/cards/6.webp",
+     "where": "#card-6"
+    },
+    {
+     "key": "card-7",
+     "label": "Ring picture 7",
+     "kind": "image",
+     "size": "750x600",
+     "file": "assets/cards/7.webp",
+     "where": "#card-7"
+    },
+    {
+     "key": "card-8",
+     "label": "Ring picture 8",
+     "kind": "image",
+     "size": "750x600",
+     "file": "assets/cards/8.webp",
+     "where": "#card-8"
+    },
+    {
+     "key": "clip-1",
+     "label": "Grid clip 1",
+     "kind": "video",
+     "size": "640x360",
+     "file": "assets/clips/1.mp4",
+     "where": "#clip-1",
+     "span": 1.9
+    },
+    {
+     "key": "clip-2",
+     "label": "Grid clip 2",
+     "kind": "video",
+     "size": "640x360",
+     "file": "assets/clips/2.mp4",
+     "where": "#clip-2",
+     "span": 1.9
+    },
+    {
+     "key": "clip-3",
+     "label": "Grid clip 3",
+     "kind": "video",
+     "size": "640x360",
+     "file": "assets/clips/3.mp4",
+     "where": "#clip-3",
+     "span": 1.9
+    },
+    {
+     "key": "clip-4",
+     "label": "Grid clip 4",
+     "kind": "video",
+     "size": "640x360",
+     "file": "assets/clips/4.mp4",
+     "where": "#clip-4",
+     "span": 1.9
+    },
+    {
+     "key": "clip-5",
+     "label": "Grid clip 5",
+     "kind": "video",
+     "size": "640x360",
+     "file": "assets/clips/5.mp4",
+     "where": "#clip-5",
+     "span": 1.9
+    },
+    {
+     "key": "clip-6",
+     "label": "Grid clip 6",
+     "kind": "video",
+     "size": "640x360",
+     "file": "assets/clips/6.mp4",
+     "where": "#clip-6",
+     "span": 1.9
+    }
+   ],
+   "tags": [
+    "showreel",
+    "portfolio",
+    "studio",
+    "kinetic-type",
+    "pixel",
+    "3d",
+    "dark-and-light"
+   ],
+   "hash": "92913775cc30",
+   "hasSource": true,
+   "previewBytes": 1639126,
+   "zip": {
+    "bytes": 2410283,
+    "hash": "89b344e6"
+   }
+  },
+  {
    "id": "domino-run",
    "title": "Domino run",
    "summary": "Painted wooden dominoes chase along an S, flood a block field and fall into the letters of your name.",
@@ -212,12 +476,12 @@
     "product"
    ],
    "style": "A letters-patent sheet of the 1890s",
-   "hash": "1daedecccb6a",
+   "hash": "57338379eab5",
    "hasSource": true,
-   "previewBytes": 1036786,
+   "previewBytes": 1053907,
    "zip": {
-    "bytes": 172379,
-    "hash": "2201859f"
+    "bytes": 172376,
+    "hash": "21062e48"
    }
   },
   {
@@ -489,6 +753,137 @@
    "zip": {
     "bytes": 214541,
     "hash": "2d68e690"
+   }
+  },
+  {
+   "id": "tracking-hud",
+   "title": "Tracking HUD",
+   "summary": "Big words cut fast while hatched boxes and x, y readouts lock on their letters, seen through a lens.",
+   "category": "titles",
+   "tier": "free",
+   "length": 8,
+   "aspect": "16:9",
+   "structure": "fifteen short shots of one word or number each, a long hold on the big word as connectors fan out, then the message and your mark",
+   "inputs": [
+    {
+     "key": "w-counter",
+     "label": "First shot, a counter",
+     "default": "001",
+     "where": "#w-counter"
+    },
+    {
+     "key": "w-1",
+     "label": "Word 1",
+     "default": "seek",
+     "where": "#w-1"
+    },
+    {
+     "key": "w-2",
+     "label": "Number 1",
+     "default": "16.6",
+     "where": "#w-2"
+    },
+    {
+     "key": "w-3",
+     "label": "Word 2",
+     "default": "every",
+     "where": "#w-3"
+    },
+    {
+     "key": "w-4",
+     "label": "Word 3, one letter turns yellow",
+     "default": "frame",
+     "where": "#w-4"
+    },
+    {
+     "key": "w-5",
+     "label": "Word 4",
+     "default": "pixel",
+     "where": "#w-5"
+    },
+    {
+     "key": "w-6",
+     "label": "Number 2",
+     "default": "60",
+     "where": "#w-6"
+    },
+    {
+     "key": "w-code",
+     "label": "Typed lines, | starts a new line",
+     "default": "t = 3.20|x = f(t)|paint(x)",
+     "where": "#w-code"
+    },
+    {
+     "key": "w-7",
+     "label": "Word 5, two lines",
+     "default": "no|state",
+     "where": "#w-7"
+    },
+    {
+     "key": "w-8",
+     "label": "Word 6",
+     "default": "seed 7",
+     "where": "#w-8"
+    },
+    {
+     "key": "w-9",
+     "label": "Word 7",
+     "default": "pure",
+     "where": "#w-9"
+    },
+    {
+     "key": "w-10",
+     "label": "Word 8",
+     "default": "tracked",
+     "where": "#w-10"
+    },
+    {
+     "key": "w-11",
+     "label": "Number 3",
+     "default": "0.016",
+     "where": "#w-11"
+    },
+    {
+     "key": "w-hero",
+     "label": "The big word, held longest",
+     "default": "computed",
+     "where": "#w-hero"
+    },
+    {
+     "key": "w-12",
+     "label": "First half of the message",
+     "default": "every|frame,",
+     "where": "#w-12"
+    },
+    {
+     "key": "w-end",
+     "label": "The last message",
+     "default": "every frame,|computed.",
+     "where": "#w-end"
+    },
+    {
+     "key": "w-mark",
+     "label": "Small mark in the corner",
+     "default": "vawe",
+     "where": "#w-mark"
+    }
+   ],
+   "slots": [],
+   "tags": [
+    "tracking",
+    "hud",
+    "computer vision",
+    "kinetic type",
+    "glitch",
+    "titles"
+   ],
+   "style": "A computer-vision tracking overlay on big words, cut fast",
+   "hash": "d5a6538731b9",
+   "hasSource": true,
+   "previewBytes": 1965576,
+   "zip": {
+    "bytes": 117812,
+    "hash": "86f52430"
    }
   },
   {
@@ -1209,6 +1604,101 @@
    }
   },
   {
+   "id": "colour-sting",
+   "title": "Colour ring sting",
+   "summary": "A 5 s brand sting: a glossy ring flies through hot colour grounds and lands as the o of your name.",
+   "category": "logos",
+   "tier": "free",
+   "length": 5,
+   "aspect": "16:9",
+   "structure": "the ring turns close on blue, rushes the lens with the name in its hole, lands as the first letter on amber where the tagline opens, then the world turns red",
+   "inputs": [
+    {
+     "key": "name",
+     "label": "Name after the ring (the ring is its o, 3 to 12 letters)",
+     "default": "nsen",
+     "where": ".word .rest"
+    },
+    {
+     "key": "tagline",
+     "label": "Tagline, the last word takes the accent",
+     "default": "Turn up the colour",
+     "where": ".line"
+    },
+    {
+     "key": "ink",
+     "label": "Light text",
+     "default": "#fff3e3",
+     "where": ":root --ink"
+    },
+    {
+     "key": "deep",
+     "label": "Dark text on amber",
+     "default": "#2a0710",
+     "where": ":root --deep"
+    },
+    {
+     "key": "accent",
+     "label": "Accent word on amber",
+     "default": "#2536ff",
+     "where": ":root --accent"
+    },
+    {
+     "key": "cold",
+     "label": "Ground 1, centre to edge",
+     "default": "#4254ff, #1826cc, #0b1170",
+     "where": ":root --cold-1 to --cold-3"
+    },
+    {
+     "key": "warm",
+     "label": "Ground 2",
+     "default": "#ff5aa8, #e0197a, #a30d57",
+     "where": ":root --warm-1 to --warm-3"
+    },
+    {
+     "key": "hot",
+     "label": "Ground 3",
+     "default": "#ffb347, #ff4a1f, #d4320f, #b8260c",
+     "where": ":root --hot-1 to --hot-4"
+    },
+    {
+     "key": "amber",
+     "label": "Ground 4",
+     "default": "#ffd35c, #ffb52e, #f39212, #d8640a",
+     "where": ":root --amber-1 to --amber-4"
+    },
+    {
+     "key": "red",
+     "label": "Ground 5",
+     "default": "#ff8a3a, #f0400f, #a8160a",
+     "where": ":root --red-1 to --red-3"
+    },
+    {
+     "key": "dial",
+     "label": "Ring colours, cold to hot",
+     "default": "#2536ff, #6a2dff, #ff2b8c, #ff4a1f, #ffc24a",
+     "where": ":root --dial-1 to --dial-5"
+    }
+   ],
+   "slots": [],
+   "tags": [
+    "logo sting",
+    "brand",
+    "3d",
+    "glass",
+    "gradient",
+    "colour"
+   ],
+   "style": "Glossy 3D ring on saturated gradient grounds",
+   "hash": "2d6d5feccfe6",
+   "hasSource": true,
+   "previewBytes": 559739,
+   "zip": {
+    "bytes": 282084,
+    "hash": "f98d4e12"
+   }
+  },
+  {
    "id": "swiss-concert",
    "title": "Swiss concert",
    "summary": "A concert programme as a 1960s Swiss poster: circles, red note bars and rings that lock as the page turns black.",
@@ -1425,6 +1915,90 @@
    }
   },
   {
+   "id": "moth-photogram",
+   "title": "Moth photogram",
+   "summary": "A 12 s loop of glowing moths in a cyanotype photogram, with one slow pull of focus and no text.",
+   "category": "art",
+   "tier": "free",
+   "length": 12,
+   "aspect": "16:9",
+   "structure": "four moths orbit a light, the orbit slows and goes quiet, the focus pulls from the near moth to the far row and drifts back, so the loop closes",
+   "inputs": [
+    {
+     "key": "ground",
+     "label": "Ground colour, the darkest tone",
+     "default": "#010306",
+     "where": ":root --tone-1"
+    },
+    {
+     "key": "tone-2",
+     "label": "Tone 2",
+     "default": "#070d13",
+     "where": ":root --tone-2"
+    },
+    {
+     "key": "tone-3",
+     "label": "Tone 3",
+     "default": "#162432",
+     "where": ":root --tone-3"
+    },
+    {
+     "key": "tone-4",
+     "label": "Tone 4",
+     "default": "#3b4f64",
+     "where": ":root --tone-4"
+    },
+    {
+     "key": "tone-5",
+     "label": "Tone 5",
+     "default": "#6f8599",
+     "where": ":root --tone-5"
+    },
+    {
+     "key": "tone-6",
+     "label": "Lightest tone",
+     "default": "#ccd8e4",
+     "where": ":root --tone-6"
+    },
+    {
+     "key": "focus-pull",
+     "label": "Second the focus starts to move (1 to 9)",
+     "default": "6.55s",
+     "where": ":root --focus-pull"
+    },
+    {
+     "key": "moth-count",
+     "label": "Number of moths (1 to 4)",
+     "default": "4",
+     "where": ":root --moth-count"
+    },
+    {
+     "key": "moth-size",
+     "label": "Moth size, 1 is as made",
+     "default": "1",
+     "where": ":root --moth-size"
+    }
+   ],
+   "slots": [],
+   "tags": [
+    "moths",
+    "photogram",
+    "cyanotype",
+    "3d",
+    "loop",
+    "mood",
+    "no text"
+   ],
+   "style": "Glowing moths in a blue photogram, soft and grainy",
+   "hash": "435d5a032477",
+   "hasSource": true,
+   "previewBytes": 2219775,
+   "zip": {
+    "bytes": 230119,
+    "hash": "38292eea"
+   }
+  },
+  {
    "id": "sliced-type",
    "title": "Sliced type",
    "summary": "A talk title as kinetic poster type: huge condensed italics cut, repeated, waved and rolled until one line locks.",
@@ -1633,548 +2207,6 @@
    "zip": {
     "bytes": 159337,
     "hash": "410c9595"
-   }
-  },
-  {
-   "id": "app-feature-reel",
-   "title": "App feature reel",
-   "summary": "A phone turns slowly in 3D while three screens push past, each with a headline, then the brand and store pill.",
-   "category": "product",
-   "tier": "free",
-   "length": 10,
-   "aspect": "16:9",
-   "structure": "a phone on a soft two-tone ground with blurred colour blobs, three screens push in one after another (a balance that counts up with a bar chart, a list whose rows slide in, a goal ring that fills), a headline on the left and a call-out chip on the right change with each screen, the phone slides left and the brand with a store pill lands",
-   "inputs": [
-    {
-     "key": "brand",
-     "label": "Product name",
-     "default": "Tally",
-     "where": "#brand, world reel"
-    },
-    {
-     "key": "tagline",
-     "label": "End card line",
-     "default": "Budgeting that finally keeps up with you.",
-     "where": "#tag, world reel"
-    },
-    {
-     "key": "cta",
-     "label": "Store pill text",
-     "default": "Get Tally",
-     "where": "#cta, world reel"
-    },
-    {
-     "key": "headline1",
-     "label": "Headline for screen 1 (the accent word is the em)",
-     "default": "Know where your money goes",
-     "where": "#h1, world reel"
-    },
-    {
-     "key": "headline2",
-     "label": "Headline for screen 2",
-     "default": "Every spend, sorted on its own",
-     "where": "#h2, world reel"
-    },
-    {
-     "key": "headline3",
-     "label": "Headline for screen 3",
-     "default": "Goals that actually happen",
-     "where": "#h3, world reel"
-    },
-    {
-     "key": "balance",
-     "label": "Balance that counts up (a number)",
-     "default": "12480.5",
-     "where": "BALANCE in the script"
-    },
-    {
-     "key": "row1",
-     "label": "Transaction row 1 name",
-     "default": "Cafe Nori",
-     "where": "#r1 .n, world reel"
-    },
-    {
-     "key": "amount1",
-     "label": "Transaction row 1 amount",
-     "default": "-$4.50",
-     "where": "#r1 .am, world reel"
-    },
-    {
-     "key": "row2",
-     "label": "Transaction row 2 name (the one the chip points at)",
-     "default": "Greenleaf",
-     "where": "#r2 .n, world reel"
-    },
-    {
-     "key": "amount2",
-     "label": "Transaction row 2 amount",
-     "default": "-$62.18",
-     "where": "#r2 .am, world reel"
-    },
-    {
-     "key": "row3",
-     "label": "Transaction row 3 name",
-     "default": "Metro Rail",
-     "where": "#r3 .n, world reel"
-    },
-    {
-     "key": "amount3",
-     "label": "Transaction row 3 amount",
-     "default": "-$2.90",
-     "where": "#r3 .am, world reel"
-    },
-    {
-     "key": "goal",
-     "label": "Goal name",
-     "default": "Trip to Lisbon",
-     "where": "#goalname, world reel"
-    },
-    {
-     "key": "percent",
-     "label": "Goal percent (a number)",
-     "default": "62",
-     "where": "PERCENT in the script"
-    },
-    {
-     "key": "accent",
-     "label": "Accent colour",
-     "default": "#5b4bf5",
-     "where": "--accent on :root"
-    },
-    {
-     "key": "groundA",
-     "label": "Ground colour A",
-     "default": "#f1edff",
-     "where": "--ground-a on :root"
-    },
-    {
-     "key": "groundB",
-     "label": "Ground colour B",
-     "default": "#ffe6dc",
-     "where": "--ground-b on :root"
-    }
-   ],
-   "slots": [],
-   "tags": [
-    "product",
-    "app",
-    "phone",
-    "mobile",
-    "feature-reel",
-    "3d"
-   ],
-   "hash": "363fcc25d62f",
-   "hasSource": true,
-   "previewBytes": 931065,
-   "zip": {
-    "bytes": 171202,
-    "hash": "70011cfd"
-   }
-  },
-  {
-   "id": "wallet-card-flow",
-   "title": "Wallet card flow",
-   "summary": "A tilted payment card rises, a contactless payment goes to approved, then it lands beside today's payments.",
-   "category": "product",
-   "tier": "free",
-   "length": 10.8,
-   "aspect": "16:9",
-   "structure": "a dark green mesh ground with a top light, a 3D card grows from the corner with a long camera push and keeps drifting, a hard cut to a macro of the card number with a payment toast that turns from pending to approved while the balance counts down, a hard cut to the card settling on the right with a headline and four payment rows sliding in; three small sounds on the actions",
-   "inputs": [
-    {
-     "key": "brand",
-     "label": "Brand name on the card",
-     "default": "Marlow",
-     "where": "#brand, world rise"
-    },
-    {
-     "key": "balanceLabel",
-     "label": "Balance label on the card",
-     "default": "Available",
-     "where": "#ballabel, world rise"
-    },
-    {
-     "key": "balance",
-     "label": "Start balance (a number, the toast drops it by the amount)",
-     "default": "2480",
-     "where": "BAL0 and BAL1 in the script"
-    },
-    {
-     "key": "cardnum",
-     "label": "Card number line",
-     "default": "4821 .... .... 0963",
-     "where": "#cardnum, world rise"
-    },
-    {
-     "key": "holder",
-     "label": "Card holder",
-     "default": "AVA NAKAMURA",
-     "where": "#holder, world rise"
-    },
-    {
-     "key": "expiry",
-     "label": "Expiry",
-     "default": "09/29",
-     "where": "#expiry, world rise"
-    },
-    {
-     "key": "merchant",
-     "label": "Merchant in the payment toast",
-     "default": "Kettle & Co",
-     "where": "#merchant, world tap"
-    },
-    {
-     "key": "amount",
-     "label": "Payment amount",
-     "default": "-$12.40",
-     "where": "#amount, world tap"
-    },
-    {
-     "key": "kicker",
-     "label": "Small line above the headline",
-     "default": "Marlow Card",
-     "where": "#kicktext, world list"
-    },
-    {
-     "key": "headline",
-     "label": "Headline",
-     "default": "Paid in a tap.",
-     "where": "#headline, world list"
-    },
-    {
-     "key": "listtitle",
-     "label": "List title",
-     "default": "Today",
-     "where": "#ptitle, world list"
-    },
-    {
-     "key": "row1",
-     "label": "Payment row 1 name",
-     "default": "Kettle & Co",
-     "where": "#r1n, world list"
-    },
-    {
-     "key": "row1amount",
-     "label": "Payment row 1 amount",
-     "default": "-$12.40",
-     "where": "#r1a, world list"
-    },
-    {
-     "key": "row2",
-     "label": "Payment row 2 name",
-     "default": "Northline Rail",
-     "where": "#r2n, world list"
-    },
-    {
-     "key": "row2amount",
-     "label": "Payment row 2 amount",
-     "default": "-$2.90",
-     "where": "#r2a, world list"
-    },
-    {
-     "key": "row3",
-     "label": "Payment row 3 name",
-     "default": "Greenleaf Market",
-     "where": "#r3n, world list"
-    },
-    {
-     "key": "row3amount",
-     "label": "Payment row 3 amount",
-     "default": "-$62.18",
-     "where": "#r3a, world list"
-    },
-    {
-     "key": "row4",
-     "label": "Payment row 4 name",
-     "default": "Salary",
-     "where": "#r4n, world list"
-    },
-    {
-     "key": "row4amount",
-     "label": "Payment row 4 amount",
-     "default": "+$3,200.00",
-     "where": "#r4a, world list"
-    },
-    {
-     "key": "accent",
-     "label": "Accent colour",
-     "default": "#2fe6a6",
-     "where": "--accent on :root"
-    },
-    {
-     "key": "groundA",
-     "label": "Ground colour A (rgb list)",
-     "default": "8, 150, 110",
-     "where": "GA in the script"
-    },
-    {
-     "key": "groundB",
-     "label": "Ground colour B (rgb list)",
-     "default": "10, 70, 130",
-     "where": "GB in the script"
-    }
-   ],
-   "slots": [],
-   "tags": [
-    "product",
-    "payments",
-    "card",
-    "fintech",
-    "3d",
-    "macro",
-    "sound"
-   ],
-   "hash": "6f224e6bebb5",
-   "hasSource": true,
-   "previewBytes": 932926,
-   "zip": {
-    "bytes": 144099,
-    "hash": "ee456480"
-   }
-  },
-  {
-   "id": "feature-stack",
-   "title": "Feature stack",
-   "summary": "Hard cuts to flat colour grounds, one feature card per beat, then the stack lifts in 3D and a big line lands.",
-   "category": "product",
-   "tier": "free",
-   "length": 8,
-   "aspect": "16:9",
-   "structure": "five beats each add a feature card on a new colour ground, the stack lifts and tilts in 3D and spreads in layers, the hero line rises letter by letter over the stack with the brand mark",
-   "inputs": [
-    {
-     "key": "brand",
-     "label": "Brand name",
-     "default": "Orbit Labs",
-     "where": "#brand-name"
-    },
-    {
-     "key": "title-1",
-     "label": "Feature 1 title",
-     "default": "Live sync",
-     "where": "h3 in card 1, .card"
-    },
-    {
-     "key": "line-1",
-     "label": "Feature 1 line",
-     "default": "Every device agrees in a second.",
-     "where": "p in card 1, .card"
-    },
-    {
-     "key": "title-2",
-     "label": "Feature 2 title",
-     "default": "Private by default",
-     "where": "h3 in card 2, .card"
-    },
-    {
-     "key": "line-2",
-     "label": "Feature 2 line",
-     "default": "Keys never leave your team.",
-     "where": "p in card 2, .card"
-    },
-    {
-     "key": "title-3",
-     "label": "Feature 3 title (has the counter)",
-     "default": "Live pulse",
-     "where": "h3 in card 3, .card"
-    },
-    {
-     "key": "counter",
-     "label": "Counter end value (a whole number)",
-     "default": "12480",
-     "where": "#count, the data-to attribute"
-    },
-    {
-     "key": "line-3",
-     "label": "Feature 3 text after the counter",
-     "default": "events a second, tracked live",
-     "where": "#count-line"
-    },
-    {
-     "key": "title-4",
-     "label": "Feature 4 title",
-     "default": "Auto flows",
-     "where": "h3 in card 4, .card"
-    },
-    {
-     "key": "line-4",
-     "label": "Feature 4 line",
-     "default": "Turn a chore into a one click flow.",
-     "where": "p in card 4, .card"
-    },
-    {
-     "key": "title-5",
-     "label": "Feature 5 title",
-     "default": "Shared spaces",
-     "where": "h3 in card 5, .card"
-    },
-    {
-     "key": "line-5",
-     "label": "Feature 5 line",
-     "default": "Invite a team and ship together.",
-     "where": "p in card 5, .card"
-    },
-    {
-     "key": "hero-1",
-     "label": "Hero line, first part",
-     "default": "Everything in",
-     "where": "#hero-a"
-    },
-    {
-     "key": "hero-2",
-     "label": "Hero word (its letters rise on a wave)",
-     "default": "orbit.",
-     "where": "#hero-b"
-    },
-    {
-     "key": "tone-1",
-     "label": "Palette tone 1",
-     "default": "#5b3df5",
-     "where": ":root --tone-1"
-    },
-    {
-     "key": "tone-2",
-     "label": "Palette tone 2",
-     "default": "#ffcb2e",
-     "where": ":root --tone-2"
-    },
-    {
-     "key": "tone-3",
-     "label": "Palette tone 3",
-     "default": "#ff6a4a",
-     "where": ":root --tone-3"
-    },
-    {
-     "key": "tone-4",
-     "label": "Palette tone 4",
-     "default": "#0e1b3d",
-     "where": ":root --tone-4"
-    }
-   ],
-   "slots": [],
-   "tags": [
-    "product",
-    "features",
-    "cards",
-    "3d",
-    "colour cuts"
-   ],
-   "hash": "c0414ad1ccfd",
-   "hasSource": true,
-   "previewBytes": 975951,
-   "zip": {
-    "bytes": 122314,
-    "hash": "f53c5ab9"
-   }
-  },
-  {
-   "id": "ai-chat-demo",
-   "title": "AI chat demo",
-   "summary": "A chat product demo: a prompt is typed, the answer streams in, and one key part is called out.",
-   "category": "product",
-   "tier": "free",
-   "length": 10,
-   "aspect": "16:9",
-   "structure": "prompt types in the composer, bubble flies up on a spring, answer streams in chunks, corner marks and a label call out one key phrase, the screen holds",
-   "inputs": [
-    {
-     "key": "brand",
-     "label": "Product name",
-     "default": "Lumen",
-     "where": ".brand in the sidebar, world chat"
-    },
-    {
-     "key": "greeting",
-     "label": "Greeting",
-     "default": "What do you want to work out?",
-     "where": "#greet, world chat"
-    },
-    {
-     "key": "placeholder",
-     "label": "Composer placeholder",
-     "default": "Ask Lumen anything",
-     "where": "#ph, world chat"
-    },
-    {
-     "key": "prompt",
-     "label": "Prompt that is typed",
-     "default": "Save for a €30k car in 2 years?",
-     "where": "#user, world chat"
-    },
-    {
-     "key": "chatname",
-     "label": "Chat name in the sidebar after the answer",
-     "default": "Saving for a car",
-     "where": "#n2, world chat"
-    },
-    {
-     "key": "model",
-     "label": "Model name",
-     "default": "Lumen 2",
-     "where": ".top b, world chat"
-    },
-    {
-     "key": "heading",
-     "label": "Answer heading",
-     "default": "A simple monthly plan",
-     "where": "BLOCKS h2 in the script, world chat"
-    },
-    {
-     "key": "line1",
-     "label": "Answer line 1",
-     "default": "Divide the price by the months: €30,000 ÷ 24.",
-     "where": "BLOCKS first p in the script, world chat"
-    },
-    {
-     "key": "line2",
-     "label": "Answer line before the key part",
-     "default": "You need to save",
-     "where": "BLOCKS second p in the script, world chat"
-    },
-    {
-     "key": "keypart",
-     "label": "Key part that is called out (the double stars mark it)",
-     "default": "**€1,250 a month**",
-     "where": "BLOCKS third p in the script, world chat"
-    },
-    {
-     "key": "bullet",
-     "label": "Answer bullet",
-     "default": "A 4% account trims that to about €1,200.",
-     "where": "BLOCKS li in the script, world chat"
-    },
-    {
-     "key": "callout",
-     "label": "Call-out label",
-     "default": "Your goal",
-     "where": "CALLOUT in the script, world chat"
-    },
-    {
-     "key": "footnote",
-     "label": "Footnote",
-     "default": "Lumen can make mistakes. Check important numbers.",
-     "where": ".fine, world chat"
-    },
-    {
-     "key": "username",
-     "label": "User name in the sidebar",
-     "default": "Sam",
-     "where": ".me in the sidebar, world chat"
-    }
-   ],
-   "slots": [],
-   "tags": [
-    "chat",
-    "ai",
-    "streaming",
-    "call-out"
-   ],
-   "hash": "f3fb51b96209",
-   "hasSource": true,
-   "previewBytes": 1649243,
-   "zip": {
-    "bytes": 125540,
-    "hash": "ae9a6770"
    }
   },
   {
@@ -2681,12 +2713,12 @@
     "developer tool",
     "typing"
    ],
-   "hash": "4da4fc1b1491",
+   "hash": "e25d5478c9df",
    "hasSource": true,
-   "previewBytes": 1192985,
+   "previewBytes": 1066339,
    "zip": {
-    "bytes": 142491,
-    "hash": "94bccb14"
+    "bytes": 142490,
+    "hash": "5f51661f"
    }
   },
   {
@@ -2979,874 +3011,6 @@
    }
   },
   {
-   "id": "desk-reveal",
-   "title": "Desk reveal",
-   "summary": "In a dark room a slab lies on a desk, lifts and wakes, and a landing page builds itself on the screen.",
-   "category": "devices",
-   "tier": "free",
-   "length": 10.6,
-   "aspect": "16:9",
-   "structure": "one 3D shot: slow push in the dark, a camera snap at 2.6 s, the tablet lifts from flat to standing, the screen floods the desk with light at 4.1 s, window and calendar blocks stagger in, five headline words jumble in at different sizes and flow home at 8.3 s, a long camera drift to the end",
-   "inputs": [
-    {
-     "key": "brand",
-     "label": "Product name in the screen nav",
-     "default": "Marlow",
-     "where": ".brand in #nav"
-    },
-    {
-     "key": "nav-link",
-     "label": "Nav link",
-     "default": "Pricing",
-     "where": "#nav span (first)"
-    },
-    {
-     "key": "nav-button",
-     "label": "Nav button",
-     "default": "Start",
-     "where": ".cta in #nav"
-    },
-    {
-     "key": "headline",
-     "label": "Headline (five words in the first line, then the second line; keep five b elements)",
-     "default": "Plan your week in minutes",
-     "where": "#head b"
-    },
-    {
-     "key": "sub",
-     "label": "Line under the headline",
-     "default": "Plan calm, ship more.",
-     "where": "#sub"
-    },
-    {
-     "key": "chip-1",
-     "label": "Bottom tab 1",
-     "default": "Week",
-     "where": "#c1"
-    },
-    {
-     "key": "chip-2",
-     "label": "Bottom tab 2",
-     "default": "Today",
-     "where": "#c2"
-    },
-    {
-     "key": "chip-3",
-     "label": "Bottom tab 3",
-     "default": "Goals",
-     "where": "#c3"
-    },
-    {
-     "key": "glow-a",
-     "label": "Screen glow colour A",
-     "default": "#22d3c0",
-     "where": "--glow-a on :root and the mesh colours in the script"
-    },
-    {
-     "key": "glow-b",
-     "label": "Screen glow colour B",
-     "default": "#3a52e8",
-     "where": "--glow-b on :root and the mesh colours in the script"
-    },
-    {
-     "key": "accent",
-     "label": "Accent colour (light and tab dot)",
-     "default": "#ffb454",
-     "where": "--accent on :root"
-    }
-   ],
-   "slots": [],
-   "tags": [
-    "product",
-    "3d",
-    "reveal",
-    "dark",
-    "landing-page",
-    "camera"
-   ],
-   "hash": "379355e30b68",
-   "hasSource": true,
-   "previewBytes": 757606,
-   "zip": {
-    "bytes": 179263,
-    "hash": "427f620a"
-   }
-  },
-  {
-   "id": "streak-dive",
-   "title": "Streak dive",
-   "summary": "A tilted app window, a sidebar highlight hops to your new feature, and the camera whips in and counts it up.",
-   "category": "product",
-   "tier": "free",
-   "length": 15.4,
-   "aspect": "16:9",
-   "structure": "tilted 3D app window lands and pushes in on its sidebar, the list scrolls and a highlight hops to the new item, a fast whip into the feature page with a count-up and a pan to the lower row, a pull back, the page folds into white paper, three type lines with a stepped baseline, then the logo",
-   "inputs": [
-    {
-     "key": "workspace",
-     "label": "Workspace chip",
-     "default": "Studio",
-     "where": "#ws"
-    },
-    {
-     "key": "feature",
-     "label": "Feature name in the sidebar",
-     "default": "Streaks",
-     "where": "#feat"
-    },
-    {
-     "key": "page-title",
-     "label": "Feature page title",
-     "default": "Marlow Streaks",
-     "where": "#ptitle"
-    },
-    {
-     "key": "page-sub",
-     "label": "Feature page subtitle",
-     "default": "Show up each day to build a streak.",
-     "where": "#psub"
-    },
-    {
-     "key": "count",
-     "label": "Number that counts up",
-     "default": "28",
-     "where": "DAYS in the script"
-    },
-    {
-     "key": "intro",
-     "label": "First type line",
-     "default": "Introducing",
-     "where": "#intro"
-    },
-    {
-     "key": "brand",
-     "label": "Brand word, second line",
-     "default": "Marlow",
-     "where": "#brandw"
-    },
-    {
-     "key": "feature-word",
-     "label": "Feature word, second line",
-     "default": "Streaks",
-     "where": "#featw"
-    },
-    {
-     "key": "line",
-     "label": "Stepped line (five words)",
-     "default": "Earn credit for showing up",
-     "where": "#l3"
-    },
-    {
-     "key": "logo",
-     "label": "Logotype (end frame)",
-     "default": "Marlow",
-     "where": "#logo"
-    }
-   ],
-   "slots": [],
-   "tags": [
-    "product",
-    "feature",
-    "3d",
-    "camera",
-    "app",
-    "launch",
-    "type"
-   ],
-   "hash": "b15aba7e50fb",
-   "hasSource": true,
-   "previewBytes": 1082676,
-   "zip": {
-    "bytes": 156939,
-    "hash": "0726e112"
-   }
-  },
-  {
-   "id": "photo-orbit",
-   "title": "Photo orbit",
-   "summary": "Five portrait cards turn on a 3D ring over a huge three-row headline, then one swings to the front and holds.",
-   "category": "art",
-   "tier": "free",
-   "length": 6,
-   "aspect": "16:9",
-   "structure": "staggered entrance of five cards on a ring, one slow turn with motion blur and depth blur, a camera drift, one card swings to the front and holds over three rows of headline and a caption row",
-   "inputs": [
-    {
-     "key": "headline-1",
-     "label": "Headline row 1 (solid)",
-     "default": "Everyday carry",
-     "where": ".words b:nth-child(1) .t in world orbit"
-    },
-    {
-     "key": "headline-2",
-     "label": "Headline row 2 (outline)",
-     "default": "Carry the day",
-     "where": ".words b.o .t in world orbit"
-    },
-    {
-     "key": "headline-3",
-     "label": "Headline row 3 (accent)",
-     "default": "Spring edit",
-     "where": ".words b.k .t in world orbit"
-    },
-    {
-     "key": "caption-1",
-     "label": "Caption left",
-     "default": "Leather goods",
-     "where": ".caption span:nth-child(1) in world orbit"
-    },
-    {
-     "key": "caption-2",
-     "label": "Caption middle (accent)",
-     "default": "Spring carry",
-     "where": ".caption span:nth-child(2) in world orbit"
-    },
-    {
-     "key": "caption-3",
-     "label": "Caption right",
-     "default": "Nairobi, 2015",
-     "where": ".caption span:nth-child(3) in world orbit"
-    },
-    {
-     "key": "accent",
-     "label": "Accent colour",
-     "default": "#1f4fd8",
-     "where": ":root --key"
-    }
-   ],
-   "slots": [
-    {
-     "key": "photo-1",
-     "label": "Card 1 photo",
-     "kind": "image",
-     "size": "1200x1500",
-     "file": "assets/photo-1.jpg",
-     "where": ".slot:nth-child(1) .face img and .rf img"
-    },
-    {
-     "key": "photo-2",
-     "label": "Card 2 photo",
-     "kind": "image",
-     "size": "1200x1500",
-     "file": "assets/photo-2.jpg",
-     "where": ".slot:nth-child(2) .face img and .rf img"
-    },
-    {
-     "key": "photo-3",
-     "label": "Card 3 photo",
-     "kind": "image",
-     "size": "1200x1500",
-     "file": "assets/photo-3.jpg",
-     "where": ".slot:nth-child(3) .face img and .rf img"
-    },
-    {
-     "key": "photo-4",
-     "label": "Card 4 photo (the one that holds at the end)",
-     "kind": "image",
-     "size": "1200x1500",
-     "file": "assets/photo-4.jpg",
-     "where": ".slot:nth-child(4) .face img and .rf img"
-    },
-    {
-     "key": "photo-5",
-     "label": "Card 5 photo",
-     "kind": "image",
-     "size": "1200x1500",
-     "file": "assets/photo-5.jpg",
-     "where": ".slot:nth-child(5) .face img and .rf img"
-    }
-   ],
-   "tags": [
-    "photo",
-    "showreel",
-    "3d",
-    "carousel",
-    "portfolio"
-   ],
-   "hash": "f4f49ad1bc90",
-   "hasSource": true,
-   "previewBytes": 1120604,
-   "zip": {
-    "bytes": 1279355,
-    "hash": "530aed24"
-   }
-  },
-  {
-   "id": "glow-type-sting",
-   "title": "Glow type sting",
-   "summary": "A giant word types over a warm horizon glow, becomes three steps that light up, then flashes to your logotype.",
-   "category": "titles",
-   "tier": "free",
-   "length": 7.2,
-   "aspect": "16:9",
-   "structure": "giant gradient word types in on a glowing horizon, slides out left, a three word line slides in right to left and lights up as a rule fills, a flash cut to a black end frame where the logotype lands under a light sweep and a tagline",
-   "inputs": [
-    {
-     "key": "headline",
-     "label": "Giant word",
-     "default": "Draft",
-     "where": "h1#giant"
-    },
-    {
-     "key": "step-1",
-     "label": "Step 1",
-     "default": "sketch",
-     "where": "span#wa"
-    },
-    {
-     "key": "step-2",
-     "label": "Step 2",
-     "default": "review",
-     "where": "span#wb"
-    },
-    {
-     "key": "step-3",
-     "label": "Step 3",
-     "default": "ship",
-     "where": "span#wc"
-    },
-    {
-     "key": "caption",
-     "label": "Caption under the rule",
-     "default": "Monday to Friday",
-     "where": "div#tags"
-    },
-    {
-     "key": "brand",
-     "label": "Brand name (end frame)",
-     "default": "Oriel",
-     "where": "h2#logo"
-    },
-    {
-     "key": "tagline",
-     "label": "Tagline (end frame)",
-     "default": "Draft to launch in one week",
-     "where": "p#tag"
-    }
-   ],
-   "slots": [],
-   "tags": [
-    "type",
-    "sting",
-    "glow",
-    "gradient",
-    "kinetic",
-    "logo"
-   ],
-   "hash": "d87a4c00a34d",
-   "hasSource": true,
-   "previewBytes": 584544,
-   "zip": {
-    "bytes": 147538,
-    "hash": "d4a94608"
-   }
-  },
-  {
-   "id": "pixel-logo-sting",
-   "title": "Pixel logo sting",
-   "summary": "Ten looks flash behind your mark, it turns white, and the picture breaks into pixel blocks and settles dark.",
-   "category": "logos",
-   "tier": "free",
-   "length": 5,
-   "aspect": "16:9",
-   "structure": "0.1 s loop of photo, inverted photo, grid, flat grey and swatch card behind a black mark, the mark turns white at 2.5 s, the picture breaks into growing pixel blocks and smeared rows, a near-black end frame holds the mark and a tagline",
-   "inputs": [
-    {
-     "key": "mark-text",
-     "label": "Mark text (next to the logo)",
-     "default": "Halden",
-     "where": "span#word in .mark"
-    },
-    {
-     "key": "tagline",
-     "label": "Tagline (end frame)",
-     "default": "Motion for small teams",
-     "where": "p#tag"
-    }
-   ],
-   "slots": [
-    {
-     "key": "photo-landscape",
-     "label": "Photo for the first pass (a landscape)",
-     "kind": "image",
-     "size": "1600x900",
-     "file": "assets/photo-landscape.webp",
-     "where": "img#photo-landscape"
-    },
-    {
-     "key": "photo-texture",
-     "label": "Photo for the second pass (a texture)",
-     "kind": "image",
-     "size": "1600x900",
-     "file": "assets/photo-texture.webp",
-     "where": "img#photo-texture"
-    },
-    {
-     "key": "logo",
-     "label": "Logo symbol (any ink on transparent, it is tinted black then white)",
-     "kind": "image",
-     "size": "512x512",
-     "file": "assets/logo-mark.png",
-     "where": "img#logo in .mark"
-    }
-   ],
-   "tags": [
-    "logo",
-    "sting",
-    "pixel",
-    "glitch",
-    "brand"
-   ],
-   "hash": "afafc861a3f8",
-   "hasSource": true,
-   "previewBytes": 1278477,
-   "zip": {
-    "bytes": 395405,
-    "hash": "f6dae309"
-   }
-  },
-  {
-   "id": "kinetic-quote",
-   "title": "Kinetic quote",
-   "summary": "One short quote set word by word on moving colour, ending on a single word that fills the frame.",
-   "category": "titles",
-   "tier": "free",
-   "length": 10,
-   "aspect": "16:9",
-   "structure": "typed word, decoded word, two words slam on dark, two words tilt in, last word fills a colour field, typed credit",
-   "inputs": [
-    {
-     "key": "word-1",
-     "label": "Word 1 (typed)",
-     "default": "Say",
-     "where": "p#say in world say"
-    },
-    {
-     "key": "word-2",
-     "label": "Word 2 (decoded, up to 5 glyphs)",
-     "default": "less.",
-     "where": "h1#less in world less"
-    },
-    {
-     "key": "word-3",
-     "label": "Word 3 (slams)",
-     "default": "Mean",
-     "where": "span.m1 in world mean"
-    },
-    {
-     "key": "word-4",
-     "label": "Word 4 (slams)",
-     "default": "it.",
-     "where": "span.m2 in world mean"
-    },
-    {
-     "key": "word-5",
-     "label": "Word 5 (tilts in)",
-     "default": "Make",
-     "where": "h1.k1 in world make"
-    },
-    {
-     "key": "word-6",
-     "label": "Word 6 (tilts in)",
-     "default": "it",
-     "where": "h1.k2 in world make"
-    },
-    {
-     "key": "word-7",
-     "label": "Last word (fills the frame, up to 5 glyphs)",
-     "default": "move.",
-     "where": "h1#giant in world move"
-    },
-    {
-     "key": "credit",
-     "label": "Credit (typed)",
-     "default": "Northwind Type Studio",
-     "where": "p#credit in world credit"
-    }
-   ],
-   "slots": [],
-   "tags": [
-    "kinetic type",
-    "quote",
-    "typography"
-   ],
-   "hash": "0183fa6c092d",
-   "hasSource": true,
-   "previewBytes": 1562403,
-   "zip": {
-    "bytes": 129553,
-    "hash": "32165775"
-   }
-  },
-  {
-   "id": "title-sting",
-   "title": "Title sting",
-   "summary": "A 5 s sting for any product name: wind streaks, a needle, the name sliced in, then a tagline.",
-   "category": "titles",
-   "tier": "free",
-   "length": 5,
-   "aspect": "16:9",
-   "structure": "needle and wind streaks, the name slices in band by band, the tagline rises, one edge turns night to paper",
-   "inputs": [
-    {
-     "key": "name",
-     "label": "Product name",
-     "default": "Northwind",
-     "where": "h1.word in .lockup.night and in .lockup.paper (write it in both)"
-    },
-    {
-     "key": "tagline-1",
-     "label": "Tagline, word 1",
-     "default": "Find",
-     "where": "first span of p.line in both lockups"
-    },
-    {
-     "key": "tagline-2",
-     "label": "Tagline, word 2",
-     "default": "your",
-     "where": "second span of p.line in both lockups"
-    },
-    {
-     "key": "tagline-3",
-     "label": "Tagline, word 3",
-     "default": "way",
-     "where": "third span of p.line in both lockups"
-    }
-   ],
-   "slots": [],
-   "tags": [
-    "logo",
-    "wordmark",
-    "sting",
-    "wipe"
-   ],
-   "hash": "adc0d8ae07fa",
-   "hasSource": true,
-   "previewBytes": 523759,
-   "zip": {
-    "bytes": 159438,
-    "hash": "b6d6cc30"
-   }
-  },
-  {
-   "id": "sky-hero",
-   "title": "Sky hero",
-   "summary": "The camera drops through clouds, a headline lands word by word, a glass plan card ticks, and the logo rises.",
-   "category": "launch",
-   "tier": "free",
-   "length": 7.5,
-   "aspect": "16:9",
-   "structure": "one continuous camera descent (fast start, slow drift) through three cloud layers, headline stagger of 260 ms per word, glass card with count-up and three ticking rows, fast exit, clouds rise to cover, logo and tagline",
-   "inputs": [
-    {
-     "key": "eyebrow",
-     "label": "Chip above the headline",
-     "default": "Welcome gift",
-     "where": "#chip"
-    },
-    {
-     "key": "headline-1",
-     "label": "Headline line 1",
-     "default": "Three months of",
-     "where": "#h1 .line:nth-child(1)"
-    },
-    {
-     "key": "headline-2",
-     "label": "Headline line 2 (accent words, then plain)",
-     "default": "Cirro Pro, on us",
-     "where": "#h1 .line:nth-child(2)"
-    },
-    {
-     "key": "sub",
-     "label": "Line under the headline",
-     "default": "Starts today. No card needed.",
-     "where": "#sub"
-    },
-    {
-     "key": "card-label",
-     "label": "Card label",
-     "default": "Pro plan, free for",
-     "where": "#card .label"
-    },
-    {
-     "key": "days",
-     "label": "Number that counts up",
-     "default": "90",
-     "where": "DAYS in the script"
-    },
-    {
-     "key": "row-1",
-     "label": "Card row 1",
-     "default": "Unlimited projects",
-     "where": "#r1"
-    },
-    {
-     "key": "row-2",
-     "label": "Card row 2",
-     "default": "Priority support",
-     "where": "#r2"
-    },
-    {
-     "key": "row-3",
-     "label": "Card row 3",
-     "default": "Team seats",
-     "where": "#r3"
-    },
-    {
-     "key": "brand",
-     "label": "Closing brand name",
-     "default": "Cirro",
-     "where": "#brand"
-    },
-    {
-     "key": "tagline",
-     "label": "Closing tagline",
-     "default": "Work that floats",
-     "where": "#tag"
-    },
-    {
-     "key": "accent",
-     "label": "Accent colour",
-     "default": "#5b3df5",
-     "where": "--accent on :root"
-    },
-    {
-     "key": "sky-top",
-     "label": "Sky colour at the top",
-     "default": "#3f3fd6",
-     "where": "--sky-top on :root"
-    },
-    {
-     "key": "sky-low",
-     "label": "Sky colour at the horizon",
-     "default": "#ffc9b8",
-     "where": "--sky-low on :root"
-    }
-   ],
-   "slots": [],
-   "tags": [
-    "product",
-    "announcement",
-    "sky",
-    "clouds",
-    "launch",
-    "glass"
-   ],
-   "hash": "8ef7adc52df2",
-   "hasSource": true,
-   "previewBytes": 881913,
-   "zip": {
-    "bytes": 135617,
-    "hash": "f299f7c0"
-   }
-  },
-  {
-   "id": "prompt-launch",
-   "title": "Prompt launch",
-   "summary": "A prompt is typed, the camera pushes into send, then an agent panel thinks and writes its result.",
-   "category": "launch",
-   "tier": "free",
-   "length": 8,
-   "aspect": "16:9",
-   "structure": "prompt bar types, camera pushes into the send button with blur, a spring click, an agent panel staggers in (chip, name, two steps), a result card types its lines",
-   "inputs": [
-    {
-     "key": "brand",
-     "label": "Product name (hint under the bar and agent name)",
-     "default": "Halo",
-     "where": "#hint, #agentname, #ph, #w1"
-    },
-    {
-     "key": "placeholder",
-     "label": "Prompt bar placeholder",
-     "default": "Ask Halo to make anything",
-     "where": "#ph, world type"
-    },
-    {
-     "key": "hint",
-     "label": "Line under the prompt bar",
-     "default": "Halo can build, write and ship",
-     "where": "#hint, world type"
-    },
-    {
-     "key": "prompt",
-     "label": "Prompt that is typed",
-     "default": "Make a launch video for my app",
-     "where": "PROMPT in the script, #chip and #typed2"
-    },
-    {
-     "key": "agent",
-     "label": "Agent name",
-     "default": "Halo Agent",
-     "where": "#agentname, world agent"
-    },
-    {
-     "key": "thinking",
-     "label": "Thinking line",
-     "default": "Thinking it through",
-     "where": "#think, world agent"
-    },
-    {
-     "key": "step1",
-     "label": "Step 1",
-     "default": "Reading your brand and screens",
-     "where": "#b1, world agent"
-    },
-    {
-     "key": "step2",
-     "label": "Step 2",
-     "default": "Building the camera and scenes",
-     "where": "#b2, world agent"
-    },
-    {
-     "key": "resulttitle",
-     "label": "Result card title",
-     "default": "launch.js",
-     "where": "#rtitle, world agent"
-    },
-    {
-     "key": "line1",
-     "label": "Result line 1",
-     "default": "const film = halo.film({ length: 8 });",
-     "where": "#c1, world agent"
-    },
-    {
-     "key": "line2",
-     "label": "Result line 2",
-     "default": "film.scene(\"hero\").push(\"the app\");",
-     "where": "#c2, world agent"
-    },
-    {
-     "key": "line3",
-     "label": "Result line 3",
-     "default": "film.music(\"warm\", { fade: 1 });",
-     "where": "#c3, world agent"
-    },
-    {
-     "key": "line4",
-     "label": "Result line 4",
-     "default": "film.render(\"launch.mp4\");",
-     "where": "#c4, world agent"
-    },
-    {
-     "key": "gradA",
-     "label": "Gradient colour A",
-     "default": "#fda26a",
-     "where": "--grad-a on :root"
-    },
-    {
-     "key": "gradB",
-     "label": "Gradient colour B",
-     "default": "#c9a6f2",
-     "where": "--grad-b on :root"
-    }
-   ],
-   "slots": [],
-   "tags": [
-    "product",
-    "ai",
-    "prompt",
-    "launch",
-    "mesh-gradient"
-   ],
-   "hash": "f77f06d903b5",
-   "hasSource": true,
-   "previewBytes": 811907,
-   "zip": {
-    "bytes": 159119,
-    "hash": "8462484a"
-   }
-  },
-  {
-   "id": "app-dock-reveal",
-   "title": "App dock reveal",
-   "summary": "Four words land on a rising light, the brand shows, then a row of app icons whips into a close-up and a click.",
-   "category": "product",
-   "tier": "free",
-   "length": 6,
-   "aspect": "16:9",
-   "structure": "three single words on a night-to-dawn gradient, a brand lockup, a small icon dock with a drifting cursor, a fast push-in whip, a click with a badge and a tooltip",
-   "inputs": [
-    {
-     "key": "eyebrow",
-     "label": "Small label top left",
-     "default": "Tidewell spring update",
-     "where": "#eyebrow"
-    },
-    {
-     "key": "word-1",
-     "label": "Word 1",
-     "default": "Plan",
-     "where": "#w1"
-    },
-    {
-     "key": "word-2",
-     "label": "Word 2 (lime)",
-     "default": "calmer",
-     "where": "#w2"
-    },
-    {
-     "key": "word-3",
-     "label": "Word 3",
-     "default": "with",
-     "where": "#w3"
-    },
-    {
-     "key": "brand",
-     "label": "Brand name",
-     "default": "Tidewell",
-     "where": "#brand"
-    },
-    {
-     "key": "tagline",
-     "label": "Line under the brand",
-     "default": "Your day, in order",
-     "where": "#tagline"
-    },
-    {
-     "key": "caption",
-     "label": "Line under the dock",
-     "default": "Five apps, one calm day",
-     "where": "#cap"
-    },
-    {
-     "key": "day",
-     "label": "Number on the clicked icon",
-     "default": "14",
-     "where": "#day"
-    },
-    {
-     "key": "badge",
-     "label": "Badge count",
-     "default": "3",
-     "where": "#badge"
-    },
-    {
-     "key": "tooltip",
-     "label": "Tooltip after the click",
-     "default": "3 events today",
-     "where": "#tip"
-    }
-   ],
-   "slots": [],
-   "tags": [
-    "product",
-    "launch",
-    "dock",
-    "icons",
-    "cursor",
-    "mesh-gradient",
-    "kinetic-type"
-   ],
-   "hash": "86906ebf647b",
-   "hasSource": true,
-   "previewBytes": 533791,
-   "zip": {
-    "bytes": 102888,
-    "hash": "5cb38403"
-   }
-  },
-  {
    "id": "stat-poster",
    "title": "Stat poster",
    "summary": "A results poster: one huge number counts up beside a photo, then three stats, a bar chart, a quote and the brand.",
@@ -3965,12 +3129,12 @@
     "bar chart",
     "photo"
    ],
-   "hash": "92e84629d2f5",
+   "hash": "3fa4966a1392",
    "hasSource": true,
-   "previewBytes": 983910,
+   "previewBytes": 951926,
    "zip": {
     "bytes": 907201,
-    "hash": "7f9ed4b5"
+    "hash": "0d1688f5"
    }
   }
  ]

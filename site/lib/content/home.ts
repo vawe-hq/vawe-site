@@ -1,4 +1,5 @@
 import { REPO_URL } from "../schema";
+import { INSTALL, NEEDS } from "../install";
 import { MOVES } from "../moves";
 import type { Link } from "./types";
 
@@ -13,11 +14,11 @@ export const HOME = {
     lede: "Write one HTML page. vawe renders it to an mp4. You write the page, or an agent does.",
     primary: { href: REPO_URL, label: "Get started on GitHub" } as Link,
     secondary: { href: "/video-components", label: "See the video components" } as Link,
-    install: { cmd: "npm install @vawe/cli" },
+    install: { cmd: INSTALL },
     setup: {
       prompt:
-        "Install vawe in this folder: run npm install @vawe/cli. vawe (https://vawe.dev) is the open-source HTML-to-video tool. "
-        + "It needs Node 22 or newer and ffmpeg; npx vawe new prints the install line for anything missing. "
+        `Install vawe in this folder: run ${INSTALL}. vawe (https://vawe.dev) is the open-source HTML-to-video tool. `
+        + `It needs ${NEEDS}; npx vawe new prints the install line for anything missing. `
         + "Then make a test film: run npx vawe new hello --defaults and change its headline to say hello. Render the draft with npx vawe dev films/hello/page.html. "
         + "Follow each command’s next: line, and show me the mp4 when it is done.",
       label: "Or copy a setup prompt for your agent",
@@ -80,8 +81,8 @@ export const HOME = {
     primary: { href: REPO_URL, label: "Get started on GitHub" } as Link,
     docs: { href: "/docs", label: "Read the docs" } as Link,
     install: [
-      { cmd: "npm install @vawe/cli", note: "Node 22+, ffmpeg" },
-      { cmd: "npx vawe new my-film --template kinetic-quote", note: "a finished film" },
+      { cmd: INSTALL, note: "Node 22+, git, ffmpeg" },
+      { cmd: "npx vawe new my-film --template swiss-concert", note: "a finished film" },
       { cmd: "npx vawe dev films/my-film/page.html", note: "draft" },
     ] as Command[],
   },

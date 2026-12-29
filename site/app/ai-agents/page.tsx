@@ -31,7 +31,7 @@ bin/vawe ship films/launch/page.html`;
 
 const INSTALL = `npm install
 bin/vawe-dev doctor      # names each missing tool
-bin/vawe new hello --template kinetic-quote`;
+bin/vawe new hello --template swiss-concert`;
 
 export default function AiAgents() {
   return (
