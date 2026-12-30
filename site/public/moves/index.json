@@ -151,8 +151,8 @@
    "label": "two depths of words that resolve as the camera arrives; a focus pull"
   },
   {
-   "id": "make-some-arrivals-overshoot-21-to-41-percent-of-them",
-   "label": "make some arrivals overshoot (21 to 41 percent of them)"
+   "id": "a-thing-with-mass-should-land-with-a-spring-ui-and-devices-do-not",
+   "label": "a thing with mass should land with a spring (UI and devices do not)"
   },
   {
    "id": "enter-the-next-world-by-flying-into-an-element",
@@ -1383,7 +1383,7 @@
     "lean-the-camera-toward-a-subject",
     "move-the-camera-over-a-whole-world-push-pull-whip"
    ],
-   "use": "a whole world as one wrapper: push toward a subject (the ground scales less so the layers separate), pull, whip between worlds (camera()); the camera holds still by default",
+   "use": "a whole world as one wrapper: push toward a subject (the ground scales less so the layers separate), pull, whip between worlds (camera()); one slow ease per shot by default",
    "clip": "https://vawe.dev/moves/camera-moves.mp4",
    "md": "https://vawe.dev/moves/camera-moves.md",
    "page": "https://vawe.dev/video-components/camera-moves",
@@ -1438,7 +1438,7 @@
    "group": "move-the-camera",
    "look": "vawe",
    "jobs": [
-    "make-some-arrivals-overshoot-21-to-41-percent-of-them"
+    "a-thing-with-mass-should-land-with-a-spring-ui-and-devices-do-not"
    ],
    "use": "EASE.nudge on one arrival in three, EASE.pop on the one that matters (nudgeEvery)",
    "clip": "https://vawe.dev/moves/arrival-spring.mp4",
@@ -1846,7 +1846,7 @@
    "jobs": [
     "show-a-real-ui-arriving"
    ],
-   "use": "the product as an object: the UI on a CSS 3D laptop that rises from a steep top-down angle, turns and settles on a spring, the glass reflection sliding with the lid's angle",
+   "use": "the product as an object: the UI on a CSS 3D laptop that rises from a steep top-down angle, turns and settles with no overshoot, the glass reflection sliding with the lid's angle",
    "clip": "https://vawe.dev/moves/device-tilt-stage.mp4",
    "variants": {
     "dark": "https://vawe.dev/moves/device-tilt-stage-dark.mp4"

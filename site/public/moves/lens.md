@@ -14,7 +14,7 @@ const cam = lens(htmlSource(document.getElementById('screen'), { scale: 2 }), {
   aim: (t) => [1390, 520], zoom: (t) => 1 + 1.9 * ease(t), tiltY: 0.38, tiltX: 0.1,
   dof: { blur: 0.55, focus: [1400, 520] },
   palette: { stops: PALETTES.thermal, keepColor: 0.9 },
-  bloom: { strength: 0.9, radius: 42 }, grid: { amount: 0.9, cell: 3 },
+  bloom: { strength: 0.9, radius: 42 }, grid: { amount: 0.9, cell: 3 },  // the grid is off by default: ask for it
   aberration: { amount: (t) => 6 + 8 * lock(t) },
   tear: { amount: (t) => (hit(t) ? 70 : 0) },
 });
@@ -30,7 +30,7 @@ Sound: a short noise tick at each tear, and a low thud on a lock (aberration pea
   inlines its computed styles and fonts into an SVG image and uploads it every seek. `canvasSource(canvas)`
   takes a 2D canvas instead.
 - Every option is a literal the page can change: a number, an array, or a function of the seek time. The
-  defaults are the "filmed screen" look; `OFF` flattens every effect so one can be turned on alone.
+  defaults are a flat screen with bloom, a little fringe, grain and vignette (no LED grid: ask for it, or use the `crt` look); `OFF` flattens every effect so one can be turned on alone.
 - `perspective`: `tiltX`, `tiltY`, `roll`, `zoom` (up to about 3), `aim` (the source point at the middle).
   A ray hits a tilted plane, so the far side is smaller and softer by geometry, not by a CSS skew.
 - `dof`: blur grows with the depth difference to `focus` (a source point: pass a function to follow a
@@ -74,7 +74,7 @@ Sound: a short noise tick at each tear, and a low thud on a lock (aberration pea
   - `weave: { amount }`: gate weave. The whole image moves by up to `amount` px, a new seeded offset every
     frame (`seed`, `fps`). `project()` follows it.
 - `tear` (rows slide, seeded), `grain`, `vignette`, `exposure`, `lift`, `fade`. All noise is hashed from
-  `seed` and `floor(t * fps)`: a frame is a pure function of t, so renders match byte for byte.
+  `seed` and `floor(t * fps)`: a frame is a pure function of t, so renders match byte for byte. `fps` is the render fps (30 in a draft, 60 in a final) unless the page sets it, so noise changes on every output frame.
 - `project(x, y, t)` is the same camera on the CPU. Labels, links and brackets drawn in HTML on top
   of the canvas (z-index above 0) stay sharp and show real source coordinates.
 
@@ -89,7 +89,7 @@ px or more (reference 20 to 28). At 1080p a frame costs about 17 ms on the GPU (
 
 A look is a named set of lens options, data in `LOOKS` (`core/surfaces/lens.js`, next to `PALETTES`).
 `lens(source, { look: 'film-halation', ...own })` starts from a flat lens, switches on the look, then puts the
-page's own options over it: a page option always wins. A page with no `look` keeps the filmed-screen defaults.
+page's own options over it: a page option always wins. A page with no `look` keeps the defaults. Start a product film from `look: 'product'`.
 Choose by sight: `bin/vawe frame <page> --looks --at 4.5,9 [--only a,b] [--out dir]` films the page frame at each second
 under every look and as-is, and writes one labelled grid per second (draft size, so a fine `grid` cell shows only in a final).
 The verb sets `window.__vaweLensOverride` before the page runs. `lens()` merges it over the page options, and it
@@ -106,6 +106,7 @@ holds a full look: every effect the look does not name is off, while `aim`, `zoo
 | `soft-focus` | the whole image mixed half with a blurred copy | softFocus 0.5, radius 14 |
 | `vintage` | warm tone, grain, weave, strong vignette, soft halo | palette warm 4 stops at 0.4; halation 0.5; bloom 0.3; grain 0.09; weave 1.6; vignette 0.55; lift 0.02 |
 | `cyanotype` | the cyanotype palette, a cold halo, grain | PALETTES.cyanotype; halation 0.8, tint [0.1, 0.4, 1]; grain 0.07; vignette 0.3 |
+| `product` | a product on a dark ground: depth of field on the hero, a soft glow, a slight fringe, no panel grid | dof blur 0.45, soft 2.5; bloom 0.4, radius 42, threshold 0.35; aberration 1.5; grain 0.04; vignette 0.3 |
 | `crt` | LED stripe grid, torn rows, colour fringe, strong bloom | grid 0.9, cell 3; tear 6, prob 0.04; aberration 5; bloom 0.7; vignette 0.5; grain 0.04 |
 
 ## Depth of field for a 3D scene
@@ -159,11 +160,11 @@ These faked one effect per element and never matched a camera:
 
 `core/surfaces/lens-views.js` holds the presets of a product shot as data and pure helpers, so a page names a view instead of writing angles. Angles are degrees as CSS
 reads them; `lensPose(pose)` gives `tiltX`, `tiltY`, `roll`, `zoom`. The numbers come from a measured study of a product-shot tool (its four perspective presets, and its screen movement
-ranges with its clamp of 25 degrees on rotateX and rotateY); the source is recorded at the top of the file.
+ranges, which clamp rotateX and rotateY at 25 degrees; here the clamp is 50 so a tilted device keeps its angle); the source is recorded at the top of the file.
 
 ```js
 import { view, viewScaled, lensPose, moveBetween, backdropFor, shadowFor } from '/core/surfaces/lens-views.js';
-const orbit = moveBetween('soft-orbit', 3, { scale: 0.6 });   // { from, to } poses, seeded, x and y clamped to 25 degrees
+const orbit = moveBetween('soft-orbit', 3, { scale: 0.6 });   // { from, to } poses, seeded, x and y clamped to 50 degrees
 const away = viewScaled('reverse-isometric', 0.5);            // 10 and 22.5 degrees
 const backdrop = backdropFor(pageEdgeRgb);                    // the page's edge colour, a little lighter on a dark page
 const cue = shadowFor(backdrop, pageEdgeRgb);                 // layers, rim light and reflection that read on that backdrop
@@ -171,7 +172,7 @@ const cue = shadowFor(backdrop, pageEdgeRgb);                 // layers, rim lig
 
 - Views: `flat`, `side-angle`, `isometric`, `top-diagonal`, `reverse-isometric`. Movements: `soft-orbit`, `side-drift`, `focus-push`, `focus-pull`, `diagonal-rise`, `angle-settle`, `close-orbit`, `wide-sweep`, `isometric-glide`, `isometric-reveal`. The same name and seed give the same move.
 - `shadowFor`: a light backdrop (luminance 0.18 or more) gets the plain soft shadow. A dark one swallows it, so it gets layers of alpha 0.7 and 0.85, a rim light on the page edge (alpha 0.3) and a faint reflection (alpha 0.07). Draw them in the page; lens does not. Before you pick a backdrop, make 3 options and compare them in one `vawe frame`.
-- Keep text readable: reading poses stay within 10 degrees, a start within about 15. Put the lens `dof.focus` on what the viewer must read (a function of t) and push `zoom` and `aim` to it; keep `dof.blur` near 0.45 so only the far edge softens.
+- Keep text readable: reading poses stay within 30 degrees, a start within about 40; a device tilted 15 to 30 degrees reads as an object. Put the lens `dof.focus` on what the viewer must read (a function of t) and push `zoom` and `aim` to it; keep `dof.blur` near 0.45 so only the far edge softens.
 - A real screen keeps the real-surface rule: the plane and the camera move, the page moves only as it does.
 
 ## Never lose the screen
