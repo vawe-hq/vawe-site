@@ -58,6 +58,7 @@ const COPY: TypeCopy[] = [
     vawe: { href: "/product-showcase-video", label: "How to make a product showcase video with code" },
     also: [
       { href: "/video-components/group/product-moments", label: "Product moment components" },
+      { href: "/video-components/group/ui-states", label: "UI state components" },
       { href: "/launch-video", label: "How to make a launch video with code" },
     ],
   },

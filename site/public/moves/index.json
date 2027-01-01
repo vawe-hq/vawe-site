@@ -26,6 +26,10 @@
    "label": "Product moments"
   },
   {
+   "id": "ui-states",
+   "label": "UI states"
+  },
+  {
    "id": "grounds",
    "label": "Grounds"
   }
@@ -39,6 +43,7 @@
   "paper",
   "product",
   "signal",
+  "soft",
   "swiss",
   "terminal"
  ],
@@ -177,6 +182,10 @@
   {
    "id": "show-a-click-doing-its-job",
    "label": "show a click doing its job"
+  },
+  {
+   "id": "show-a-ui-changing-state",
+   "label": "show a UI changing state"
   },
   {
    "id": "show-a-real-ui-arriving",
@@ -1518,6 +1527,18 @@
    "duration": 1.6
   },
   {
+   "name": "relight-photo",
+   "title": "Relight photo",
+   "group": "move-the-camera",
+   "look": "editorial",
+   "jobs": [],
+   "use": "a flat picture reads as solid: one warm light travels over it and its brightness, read as height, throws shadows",
+   "clip": "https://vawe.dev/moves/relight-photo.mp4",
+   "md": "https://vawe.dev/moves/relight-photo.md",
+   "page": "https://vawe.dev/video-components/relight-photo",
+   "duration": 6
+  },
+  {
    "name": "logo-sting",
    "title": "Logo sting",
    "group": "end-a-film",
@@ -1657,6 +1678,18 @@
    "md": "https://vawe.dev/moves/cta-morph-press.md",
    "page": "https://vawe.dev/video-components/cta-morph-press",
    "duration": 5.5
+  },
+  {
+   "name": "extrude-mark",
+   "title": "Extrude mark",
+   "group": "end-a-film",
+   "look": "brutal",
+   "jobs": [],
+   "use": "a flat SVG mark gains real sides, turns under studio light and returns to flat colour",
+   "clip": "https://vawe.dev/moves/extrude-mark.mp4",
+   "md": "https://vawe.dev/moves/extrude-mark.md",
+   "page": "https://vawe.dev/video-components/extrude-mark",
+   "duration": 6
   },
   {
    "name": "clip-expand",
@@ -1980,6 +2013,90 @@
    "duration": 6
   },
   {
+   "name": "button-states",
+   "title": "Button states",
+   "group": "ui-states",
+   "look": "paper",
+   "jobs": [
+    "show-a-ui-changing-state"
+   ],
+   "use": "one action gives every answer: hover, press, loading, error, retry, success, disabled, on one button that never leaves",
+   "clip": "https://vawe.dev/moves/button-states.mp4",
+   "md": "https://vawe.dev/moves/button-states.md",
+   "page": "https://vawe.dev/video-components/button-states",
+   "duration": 6
+  },
+  {
+   "name": "input-states",
+   "title": "Input states",
+   "group": "ui-states",
+   "look": "swiss",
+   "jobs": [
+    "show-a-ui-changing-state"
+   ],
+   "use": "a field is typed, refused with its reason, fixed, accepted and locked",
+   "clip": "https://vawe.dev/moves/input-states.mp4",
+   "md": "https://vawe.dev/moves/input-states.md",
+   "page": "https://vawe.dev/video-components/input-states",
+   "duration": 6
+  },
+  {
+   "name": "upload-states",
+   "title": "Upload states",
+   "group": "ui-states",
+   "look": "vawe",
+   "jobs": [
+    "show-a-ui-changing-state"
+   ],
+   "use": "a photo is dragged in, uploads, fails at 62 percent, is retried and grows into the finished picture",
+   "clip": "https://vawe.dev/moves/upload-states.mp4",
+   "md": "https://vawe.dev/moves/upload-states.md",
+   "page": "https://vawe.dev/video-components/upload-states",
+   "duration": 6
+  },
+  {
+   "name": "list-states",
+   "title": "List states",
+   "group": "ui-states",
+   "look": "daylight",
+   "jobs": [
+    "show-a-ui-changing-state"
+   ],
+   "use": "one list loads, is empty, fills, gains a row, loses a row and fails to refresh",
+   "clip": "https://vawe.dev/moves/list-states.mp4",
+   "md": "https://vawe.dev/moves/list-states.md",
+   "page": "https://vawe.dev/video-components/list-states",
+   "duration": 6
+  },
+  {
+   "name": "paste-in",
+   "title": "Paste in",
+   "group": "ui-states",
+   "look": "soft",
+   "jobs": [
+    "show-a-ui-changing-state"
+   ],
+   "use": "a link, a picture and code are pasted into a chat box, each shrinks to a chip, then they are sent",
+   "clip": "https://vawe.dev/moves/paste-in.mp4",
+   "md": "https://vawe.dev/moves/paste-in.md",
+   "page": "https://vawe.dev/video-components/paste-in",
+   "duration": 6
+  },
+  {
+   "name": "icon-states",
+   "title": "Icon states",
+   "group": "ui-states",
+   "look": "field",
+   "jobs": [
+    "show-a-ui-changing-state"
+   ],
+   "use": "line icons draw on and change into each other, in loop, toggle and once modes",
+   "clip": "https://vawe.dev/moves/icon-states.mp4",
+   "md": "https://vawe.dev/moves/icon-states.md",
+   "page": "https://vawe.dev/video-components/icon-states",
+   "duration": 6
+  },
+  {
    "name": "aurora-drift",
    "title": "Aurora drift",
    "group": "grounds",
@@ -2163,6 +2280,18 @@
    "md": "https://vawe.dev/moves/media-between-text.md",
    "page": "https://vawe.dev/video-components/media-between-text",
    "duration": 4.4
+  },
+  {
+   "name": "pattern-field",
+   "title": "Pattern field",
+   "group": "grounds",
+   "look": "signal",
+   "jobs": [],
+   "use": "a moving ground from a seed: contour lines, low-poly triangles or tiles that turn in waves",
+   "clip": "https://vawe.dev/moves/pattern-field.mp4",
+   "md": "https://vawe.dev/moves/pattern-field.md",
+   "page": "https://vawe.dev/video-components/pattern-field",
+   "duration": 6
   }
  ]
 }

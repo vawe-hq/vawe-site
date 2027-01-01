@@ -9,7 +9,7 @@ export type Command = { cmd: string; note: string };
 export const HOME = {
   hero: {
     film: "tracking-hud",
-    brand: "vawe · HTML to video for developers and AI agents",
+    brand: "vawe beta · HTML to video for developers and AI agents",
     h1: ["One page in.", "One film out."],
     lede: "Write one HTML page. vawe renders it to an mp4. You write the page, or an agent does.",
     primary: { href: REPO_URL, label: "Get started on GitHub" } as Link,

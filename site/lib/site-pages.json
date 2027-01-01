@@ -66,6 +66,11 @@
       "changeFrequency": "monthly"
     },
     {
+      "path": "/video-components/group/ui-states",
+      "priority": 0.7,
+      "changeFrequency": "monthly"
+    },
+    {
       "path": "/video-components/group/grounds",
       "priority": 0.7,
       "changeFrequency": "monthly"

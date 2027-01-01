@@ -25,6 +25,10 @@
    "label": "Product moments"
   },
   {
+   "id": "ui-states",
+   "label": "UI states"
+  },
+  {
    "id": "grounds",
    "label": "Grounds"
   }
@@ -38,6 +42,7 @@
   "paper",
   "product",
   "signal",
+  "soft",
   "swiss",
   "terminal"
  ],
@@ -325,6 +330,18 @@
     "notification-pop",
     "success-check",
     "command-palette-summon"
+   ]
+  },
+  {
+   "id": "show-a-ui-changing-state",
+   "label": "show a UI changing state",
+   "moves": [
+    "button-states",
+    "input-states",
+    "upload-states",
+    "list-states",
+    "paste-in",
+    "icon-states"
    ]
   },
   {
@@ -4402,6 +4419,53 @@
    "notesHtml": "<p>Keep the push between 0.1 and 0.15 s: past 0.2 s it reads as an ordinary push. Eight copies show as separate ghosts at this speed; sixteen blend into streaks. Measure the target's rect once at load. The detail must be live type or vector, since it is seen at 2.6x for the rest of the shot; a small screenshot goes soft. No camera shake on the stop: the overshoot is the impact. Use it at most twice in a film, and put the hit on the sound's transient.</p>\n<p>Looks (ground, type, radius, accent) live in <code>demo/demo.css</code>; this snippet keeps neutral tokens.</p>"
   },
   {
+   "name": "relight-photo",
+   "title": "Relight photo",
+   "group": "move-the-camera",
+   "look": "editorial",
+   "use": "a flat picture reads as solid: one warm light travels over it and its brightness, read as height, throws shadows",
+   "useWhen": "a still picture has to feel solid: one light travels over it and the relief shows, with no 3D model and no video. The page reads the picture's brightness as height, makes a normal map from it, and lights that map in a shader. The light starts behind the head, crosses over the top and settles in front.",
+   "jobs": [],
+   "sound": "no sound.",
+   "snippet": "import { relight } from '../../core/surfaces/relight.js';\nconst image = new Image();\nimage.src = 'assets/photos/bust.jpg';\nawait image.decode();\nconst scene = relight(image, { centre: [0.67, 0.5], size: 1 });   // picture centre in frame fractions, side in frame heights\nvawe.onFrame((t) => {\n  const go = glide(clamp((t - 0.3) / 3.4)), settle = carry(clamp((t - 3.7) / 1.3));\n  const x = -0.35 + go * 1.75 - settle * 0.3;                     // picture widths from the picture's left edge\n  const y = 0.62 - Math.sin(go * Math.PI) * 0.62 - go * 0.4 + settle * 0.04;\n  const power = carry(clamp((t - 0.1) / 0.9)) * (1 - carry(clamp((t - 5.4) / 0.5)));\n  scene.draw(t, { light: [x, y, 0.5 + settle * 0.12], power });   // power 0 is black\n});",
+   "eases": [
+    {
+     "name": "carry",
+     "out": {
+      "influence": 33,
+      "speed": 0
+     },
+     "into": {
+      "influence": 12,
+      "speed": 4.8
+     }
+    },
+    {
+     "name": "glide",
+     "out": {
+      "influence": 33,
+      "speed": 0
+     },
+     "into": {
+      "influence": 33,
+      "speed": 0.1
+     }
+    }
+   ],
+   "published": "2026-12-31",
+   "modified": "2026-12-31",
+   "clipDate": "2026-12-30",
+   "clipHash": "58c87620b7d7",
+   "theme": "dark",
+   "variant": null,
+   "variantHash": null,
+   "duration": 6,
+   "useHtml": "<p><strong>Use when</strong> a still picture has to feel solid: one light travels over it and the relief shows, with no 3D model and no video. The page reads the picture's brightness as height, makes a normal map from it, and lights that map in a shader. The light starts behind the head, crosses over the top and settles in front.</p>",
+   "codeHtml": "<div class=\"mv-code\"><div class=\"mv-code-bar\"><span>js</span><button type=\"button\" class=\"mv-copy\" data-copy>Copy</button></div><pre><code><span class=\"tk-k\">import</span> { relight } <span class=\"tk-k\">from</span> <span class=\"tk-s\">'../../core/surfaces/relight.js'</span>;\n<span class=\"tk-k\">const</span> image = <span class=\"tk-k\">new</span> <span class=\"tk-f\">Image</span>();\nimage.src = <span class=\"tk-s\">'assets/photos/bust.jpg'</span>;\n<span class=\"tk-k\">await</span> image.<span class=\"tk-f\">decode</span>();\n<span class=\"tk-k\">const</span> scene = <span class=\"tk-f\">relight</span>(image, { centre: [<span class=\"tk-n\">0.67</span>, <span class=\"tk-n\">0.5</span>], size: <span class=\"tk-n\">1</span> });   <span class=\"tk-c\">// picture centre in frame fractions, side in frame heights</span>\nvawe.<span class=\"tk-f\">onFrame</span>((t) =&gt; {\n  <span class=\"tk-k\">const</span> go = <span class=\"tk-f\">glide</span>(<span class=\"tk-f\">clamp</span>((t - <span class=\"tk-n\">0.3</span>) / <span class=\"tk-n\">3.4</span>)), settle = <span class=\"tk-f\">carry</span>(<span class=\"tk-f\">clamp</span>((t - <span class=\"tk-n\">3.7</span>) / <span class=\"tk-n\">1.3</span>));\n  <span class=\"tk-k\">const</span> x = -<span class=\"tk-n\">0.35</span> + go * <span class=\"tk-n\">1.75</span> - settle * <span class=\"tk-n\">0.3</span>;                     <span class=\"tk-c\">// picture widths from the picture's left edge</span>\n  <span class=\"tk-k\">const</span> y = <span class=\"tk-n\">0.62</span> - Math.<span class=\"tk-f\">sin</span>(go * Math.PI) * <span class=\"tk-n\">0.62</span> - go * <span class=\"tk-n\">0.4</span> + settle * <span class=\"tk-n\">0.04</span>;\n  <span class=\"tk-k\">const</span> power = <span class=\"tk-f\">carry</span>(<span class=\"tk-f\">clamp</span>((t - <span class=\"tk-n\">0.1</span>) / <span class=\"tk-n\">0.9</span>)) * (<span class=\"tk-n\">1</span> - <span class=\"tk-f\">carry</span>(<span class=\"tk-f\">clamp</span>((t - <span class=\"tk-n\">5.4</span>) / <span class=\"tk-n\">0.5</span>)));\n  scene.<span class=\"tk-f\">draw</span>(t, { light: [x, y, <span class=\"tk-n\">0.5</span> + settle * <span class=\"tk-n\">0.12</span>], power });   <span class=\"tk-c\">// power 0 is black</span>\n});</code></pre></div>",
+   "soundHtml": "<p class=\"mv-sound\">Sound: no sound.</p>",
+   "notesHtml": "<p>Pick a picture that was lit softly from the front, on a dark ground: its bright parts must be its near parts. A photo with hard shadows or dark hair on a light wall reads inside out. Move the light slowly and on one path; a second light flattens the relief.</p>\n<p>Looks (ground, type, radius, accent) live in <code>demo/demo.css</code>; this snippet keeps neutral tokens.</p>"
+  },
+  {
    "name": "logo-sting",
    "title": "Logo sting",
    "group": "end-a-film",
@@ -4957,6 +5021,53 @@
    "codeHtml": "<div class=\"mv-code\"><div class=\"mv-code-bar\"><span>js</span><button type=\"button\" class=\"mv-copy\" data-copy>Copy</button></div><pre><code><span class=\"tk-k\">import</span> { spring } <span class=\"tk-k\">from</span> <span class=\"tk-s\">'../../core/motion/springs.js'</span>;\n<span class=\"tk-k\">import</span> { easeFn } <span class=\"tk-k\">from</span> <span class=\"tk-s\">'../../core/motion/presets.js'</span>;\n<span class=\"tk-k\">const</span> at = { morph: <span class=\"tk-n\">1.0</span>, go: <span class=\"tk-n\">1.35</span>, arrive: <span class=\"tk-n\">2.3</span>, down: <span class=\"tk-n\">2.4</span>, release: <span class=\"tk-n\">2.55</span>, busy: <span class=\"tk-n\">2.65</span>, done: <span class=\"tk-n\">3.55</span> };   <span class=\"tk-c\">// seconds</span>\n<span class=\"tk-k\">const</span> plate = { w: <span class=\"tk-n\">100</span> * u, h: <span class=\"tk-n\">46</span> * u, r: <span class=\"tk-n\">3</span> * u }, button = { w: <span class=\"tk-n\">84</span> * u, h: <span class=\"tk-n\">22</span> * u, r: <span class=\"tk-n\">3.4</span> * u };   <span class=\"tk-c\">// u = frame height / 100</span>\nvawe.<span class=\"tk-f\">onFrame</span>((t) =&gt; {\n  <span class=\"tk-k\">const</span> m = <span class=\"tk-f\">easeFn</span>(<span class=\"tk-s\">'land'</span>)(<span class=\"tk-f\">clamp</span>((t - at.morph) / <span class=\"tk-n\">0.8</span>));        <span class=\"tk-c\">// one curve drives all three, so the plate is the button at every frame</span>\n  el.style.width = <span class=\"tk-s\">`${lerp(plate.w, button.w, m)}px`</span>;\n  el.style.height = <span class=\"tk-s\">`${lerp(plate.h, button.h, m)}px`</span>;\n  el.style.borderRadius = <span class=\"tk-s\">`${lerp(plate.r, button.r, m)}px`</span>;\n  <span class=\"tk-k\">const</span> pressed = <span class=\"tk-f\">seg</span>(t, at.down, at.down + <span class=\"tk-n\">0.09</span>) - <span class=\"tk-f\">spring</span>(t - at.release, <span class=\"tk-n\">300</span>, <span class=\"tk-n\">13</span>);   <span class=\"tk-c\">// a fast dip, then a spring back that overshoots a little</span>\n  el.style.scale = <span class=\"tk-n\">1</span> - pressed * <span class=\"tk-n\">0.03</span>;\n  <span class=\"tk-c\">// fill: white to ink with the morph, a lighter ink while the cursor hovers, darker while pressed</span>\n  <span class=\"tk-c\">// labels swap in sequence, never two at half opacity: plate out, &quot;Start free&quot; in, spinner, then the check</span>\n  spin.style.rotate = <span class=\"tk-s\">`${((t - at.busy) / 0.8 * 360) % 360}deg`</span>;   <span class=\"tk-c\">// the spinner turns once in 0.8 s</span>\n});</code></pre></div>",
    "soundHtml": "<p class=\"mv-sound\">Sound: droplet at 2.4 s on the press (default gain); nothing on the morph or the approach.</p>",
    "notesHtml": "<p>The button is a real size (84 by 22 units), never a chip beside the plate. The fill changes after the shape, so the plate is never a muddy half colour: the plate label leaves first, and the new label arrives once the fill is dark. The release stays a physical spring (<code>spring(t, 300, 13)</code>): no <code>EASE</code> segment rings back past the press. The cursor rides a quadratic bow and <code>land</code> on the parameter makes it decelerate into the press. The cursor leaves before the result holds, and a note under the button confirms the result.</p>\n<p>Common mistake: a button with only a press. A real button shows hover, pressed, loading and done, and the loading state keeps the button size, so the width does not jump.</p>\n<p>Looks (ground, type, radius, accent) live in <code>demo/demo.css</code>; this snippet keeps neutral tokens.</p>"
+  },
+  {
+   "name": "extrude-mark",
+   "title": "Extrude mark",
+   "group": "end-a-film",
+   "look": "brutal",
+   "use": "a flat SVG mark gains real sides, turns under studio light and returns to flat colour",
+   "useWhen": "a logo has to become an object for a moment, at the open or the close of a film, and end as itself. A flat SVG mark gains real sides, turns under studio light and goes back to flat colour. The parts gain their depth one after the other.",
+   "jobs": [],
+   "sound": "no sound in the demo. In a film, one low soft hit at 1.1 s.",
+   "snippet": "// three.js page: see films/examples/three-star for the import map and renderer setup\nvawe.three.studio(renderer, scene, { colors: ['#ffffff', '#ffd2a8'], kind: 'metal' });\nconst geometry = vawe.three.extrude('M-60 -6 C-60 -39 -33 -66 0 -66 C33 -66 60 -39 60 -6 Z', { depth: 0.42, bevel: 0.022 });\nconst mesh = new THREE.Mesh(geometry, [face, side]);   // group 0 is the two faces, group 1 the sides and bevel\nvawe.onFrame((t) => {\n  const k = carry(run(t, 1.1, 0.9)) * (1 - carry(run(t, 3.9, 0.8)));   // run(t, start, seconds) is 0..1\n  mesh.scale.z = 0.02 + k * 0.98;                                       // depth, not a swap of models\n  // flat: emissive colour that ignores the lights. solid: diffuse colour that takes them\n  face.color.copy(cream).multiplyScalar(k * 0.7);\n  face.emissive.copy(cream).multiplyScalar(1 - k * 0.6);\n  mark.rotation.set(k * (0.3 - turn * 0.12), k * (-0.78 + turn * 1.45), 0);\n  renderer.render(scene, camera);\n});",
+   "eases": [
+    {
+     "name": "carry",
+     "out": {
+      "influence": 33,
+      "speed": 0
+     },
+     "into": {
+      "influence": 12,
+      "speed": 4.8
+     }
+    },
+    {
+     "name": "glide",
+     "out": {
+      "influence": 33,
+      "speed": 0
+     },
+     "into": {
+      "influence": 33,
+      "speed": 0.1
+     }
+    }
+   ],
+   "published": "2026-12-31",
+   "modified": "2026-12-31",
+   "clipDate": "2026-12-30",
+   "clipHash": "a0d9e83be2a1",
+   "theme": "dark",
+   "variant": null,
+   "variantHash": null,
+   "duration": 6,
+   "useHtml": "<p><strong>Use when</strong> a logo has to become an object for a moment, at the open or the close of a film, and end as itself. A flat SVG mark gains real sides, turns under studio light and goes back to flat colour. The parts gain their depth one after the other.</p>",
+   "codeHtml": "<div class=\"mv-code\"><div class=\"mv-code-bar\"><span>js</span><button type=\"button\" class=\"mv-copy\" data-copy>Copy</button></div><pre><code><span class=\"tk-c\">// three.js page: see films/examples/three-star for the import map and renderer setup</span>\nvawe.three.<span class=\"tk-f\">studio</span>(renderer, scene, { colors: [<span class=\"tk-s\">'#ffffff'</span>, <span class=\"tk-s\">'#ffd2a8'</span>], kind: <span class=\"tk-s\">'metal'</span> });\n<span class=\"tk-k\">const</span> geometry = vawe.three.<span class=\"tk-f\">extrude</span>(<span class=\"tk-s\">'M-60 -6 C-60 -39 -33 -66 0 -66 C33 -66 60 -39 60 -6 Z'</span>, { depth: <span class=\"tk-n\">0.42</span>, bevel: <span class=\"tk-n\">0.022</span> });\n<span class=\"tk-k\">const</span> mesh = <span class=\"tk-k\">new</span> THREE.<span class=\"tk-f\">Mesh</span>(geometry, [face, side]);   <span class=\"tk-c\">// group 0 is the two faces, group 1 the sides and bevel</span>\nvawe.<span class=\"tk-f\">onFrame</span>((t) =&gt; {\n  <span class=\"tk-k\">const</span> k = <span class=\"tk-f\">carry</span>(<span class=\"tk-f\">run</span>(t, <span class=\"tk-n\">1.1</span>, <span class=\"tk-n\">0.9</span>)) * (<span class=\"tk-n\">1</span> - <span class=\"tk-f\">carry</span>(<span class=\"tk-f\">run</span>(t, <span class=\"tk-n\">3.9</span>, <span class=\"tk-n\">0.8</span>)));   <span class=\"tk-c\">// run(t, start, seconds) is 0..1</span>\n  mesh.scale.z = <span class=\"tk-n\">0.02</span> + k * <span class=\"tk-n\">0.98</span>;                                       <span class=\"tk-c\">// depth, not a swap of models</span>\n  <span class=\"tk-c\">// flat: emissive colour that ignores the lights. solid: diffuse colour that takes them</span>\n  face.color.<span class=\"tk-f\">copy</span>(cream).<span class=\"tk-f\">multiplyScalar</span>(k * <span class=\"tk-n\">0.7</span>);\n  face.emissive.<span class=\"tk-f\">copy</span>(cream).<span class=\"tk-f\">multiplyScalar</span>(<span class=\"tk-n\">1</span> - k * <span class=\"tk-n\">0.6</span>);\n  mark.rotation.<span class=\"tk-f\">set</span>(k * (<span class=\"tk-n\">0.3</span> - turn * <span class=\"tk-n\">0.12</span>), k * (-<span class=\"tk-n\">0.78</span> + turn * <span class=\"tk-n\">1.45</span>), <span class=\"tk-n\">0</span>);\n  renderer.<span class=\"tk-f\">render</span>(scene, camera);\n});</code></pre></div>",
+   "soundHtml": "<p class=\"mv-sound\">Sound: no sound in the demo. In a film, one low soft hit at 1.1 s.</p>",
+   "notesHtml": "<p><code>extrude</code> reads M, L, H, V, C, Q and Z only, takes SVG coordinates (y down) and centres each part, so give each mesh the middle of its own path. A long lens (22 degrees) keeps the flat mark undistorted. The sides have their own colour: that is what makes the depth read.</p>\n<p>Looks (ground, type, radius, accent) live in <code>demo/demo.css</code>; this snippet keeps neutral tokens.</p>"
   },
   {
    "name": "clip-expand",
@@ -5995,6 +6106,233 @@
    "notesHtml": "<p>The clip copies GitHub: the top bar with the mark, the repo tabs with Pull requests selected, the title with the number, the state badge (green Open, purple Merged), the sentence &quot;wants to merge 4 commits into main from branch&quot;, the PR tabs with count pills and the green and red diffstat squares, and a file card with its hunk header, gutters, syntax colours, added and removed rows and the changed words darker. Colours are GitHub's light and dark themes; Inter stands in for the system face. The diff text is 2.6 percent of the frame height (the browser window is drawn 13 percent larger than the measured 65.6 percent share). The content is our own (a cache for invoice totals, +86 -19, 3 files). Nothing overshoots: GitHub swaps its badge and its checks instantly. The still window before the merge is declared with its measured seconds. One difference from the product: ticking Viewed would collapse the file in GitHub; the clip keeps it open so the diff stays the proof.</p>"
   },
   {
+   "name": "button-states",
+   "title": "Button states",
+   "group": "ui-states",
+   "look": "paper",
+   "use": "one action gives every answer: hover, press, loading, error, retry, success, disabled, on one button that never leaves",
+   "useWhen": "one action has to show every answer it can give: it waits, fails, is tried again and succeeds. One button goes through rest, hover, press, loading, error, retry, success and disabled. It is one element the whole time, so each change morphs from the last.",
+   "jobs": [
+    "show-a-ui-changing-state"
+   ],
+   "sound": "no sound in the demo. In a film, one soft click on each press and one chime at 4.35 s.",
+   "snippet": "import { stateTrack } from '../../core/motion/states.js';\n// one element, one data-state at a time; CSS styles each: #send[data-state=\"load\"] { width: 13u; border-radius: 6.5u }\n// <button id=\"send\"><span data-in=\"rest hover press\">Send to 12,480 readers</span><span data-in=\"load\">...</span></button>\nconst steps = [            // [at ms, state, morph ms]\n  [0, 'rest'], [650, 'hover', 220], [1050, 'press', 100], [1220, 'load', 380], [2250, 'error', 340],\n  [3100, 'again', 200], [3380, 'again-press', 100], [3550, 'load', 360], [4350, 'done', 380], [5100, 'off', 360],\n];\nstateTrack(send, steps, { end: 6000 });\nstateTrack(note, steps, { end: 6000 });   // the line under it changes on the same beats\n// error: a short shake that dies out\nsend.animate([0, -1.6, 1.3, -0.9, 0.5, -0.2, 0].map((x) => ({ transform: `translateX(${x}vh)` })), { duration: 420, delay: 2330, easing: 'linear' });",
+   "eases": [
+    {
+     "name": "landSoft",
+     "out": {
+      "influence": 20,
+      "speed": 2.5
+     },
+     "into": {
+      "influence": 75,
+      "speed": 0
+     }
+    }
+   ],
+   "published": "2026-12-31",
+   "modified": "2026-12-31",
+   "clipDate": "2026-12-30",
+   "clipHash": "80f271efa566",
+   "theme": "light",
+   "variant": null,
+   "variantHash": null,
+   "duration": 6,
+   "useHtml": "<p><strong>Use when</strong> one action has to show every answer it can give: it waits, fails, is tried again and succeeds. One button goes through rest, hover, press, loading, error, retry, success and disabled. It is one element the whole time, so each change morphs from the last.</p>",
+   "codeHtml": "<div class=\"mv-code\"><div class=\"mv-code-bar\"><span>js</span><button type=\"button\" class=\"mv-copy\" data-copy>Copy</button></div><pre><code><span class=\"tk-k\">import</span> { stateTrack } <span class=\"tk-k\">from</span> <span class=\"tk-s\">'../../core/motion/states.js'</span>;\n<span class=\"tk-c\">// one element, one data-state at a time; CSS styles each: #send[data-state=&quot;load&quot;] { width: 13u; border-radius: 6.5u }</span>\n<span class=\"tk-c\">// &lt;button id=&quot;send&quot;&gt;&lt;span data-in=&quot;rest hover press&quot;&gt;Send to 12,480 readers&lt;/span&gt;&lt;span data-in=&quot;load&quot;&gt;...&lt;/span&gt;&lt;/button&gt;</span>\n<span class=\"tk-k\">const</span> steps = [            <span class=\"tk-c\">// [at ms, state, morph ms]</span>\n  [<span class=\"tk-n\">0</span>, <span class=\"tk-s\">'rest'</span>], [<span class=\"tk-n\">650</span>, <span class=\"tk-s\">'hover'</span>, <span class=\"tk-n\">220</span>], [<span class=\"tk-n\">1050</span>, <span class=\"tk-s\">'press'</span>, <span class=\"tk-n\">100</span>], [<span class=\"tk-n\">1220</span>, <span class=\"tk-s\">'load'</span>, <span class=\"tk-n\">380</span>], [<span class=\"tk-n\">2250</span>, <span class=\"tk-s\">'error'</span>, <span class=\"tk-n\">340</span>],\n  [<span class=\"tk-n\">3100</span>, <span class=\"tk-s\">'again'</span>, <span class=\"tk-n\">200</span>], [<span class=\"tk-n\">3380</span>, <span class=\"tk-s\">'again-press'</span>, <span class=\"tk-n\">100</span>], [<span class=\"tk-n\">3550</span>, <span class=\"tk-s\">'load'</span>, <span class=\"tk-n\">360</span>], [<span class=\"tk-n\">4350</span>, <span class=\"tk-s\">'done'</span>, <span class=\"tk-n\">380</span>], [<span class=\"tk-n\">5100</span>, <span class=\"tk-s\">'off'</span>, <span class=\"tk-n\">360</span>],\n];\n<span class=\"tk-f\">stateTrack</span>(send, steps, { end: <span class=\"tk-n\">6000</span> });\n<span class=\"tk-f\">stateTrack</span>(note, steps, { end: <span class=\"tk-n\">6000</span> });   <span class=\"tk-c\">// the line under it changes on the same beats</span>\n<span class=\"tk-c\">// error: a short shake that dies out</span>\nsend.<span class=\"tk-f\">animate</span>([<span class=\"tk-n\">0</span>, -<span class=\"tk-n\">1.6</span>, <span class=\"tk-n\">1.3</span>, -<span class=\"tk-n\">0.9</span>, <span class=\"tk-n\">0.5</span>, -<span class=\"tk-n\">0.2</span>, <span class=\"tk-n\">0</span>].<span class=\"tk-f\">map</span>((x) =&gt; ({ transform: <span class=\"tk-s\">`translateX(${x}vh)`</span> })), { duration: <span class=\"tk-n\">420</span>, delay: <span class=\"tk-n\">2330</span>, easing: <span class=\"tk-s\">'linear'</span> });</code></pre></div>",
+   "soundHtml": "<p class=\"mv-sound\">Sound: no sound in the demo. In a film, one soft click on each press and one chime at 4.35 s.</p>",
+   "notesHtml": "<p><code>stateTrack</code> measures each state from your CSS, so a new state is one rule and one step. Text that is only in some states sits in <code>[data-in]</code>, and the old label is gone before the new one comes. Put the loading spinner inside the button: the eye stays on the thing that was pressed.</p>\n<p>Looks (ground, type, radius, accent) live in <code>demo/demo.css</code>; this snippet keeps neutral tokens.</p>"
+  },
+  {
+   "name": "input-states",
+   "title": "Input states",
+   "group": "ui-states",
+   "look": "swiss",
+   "use": "a field is typed, refused with its reason, fixed, accepted and locked",
+   "useWhen": "a form field is the story: the value is typed, refused with a reason, fixed and accepted. One field goes through empty, focus, typing, invalid with its message, valid and disabled. The message grows out from under the field, and the rest of the form moves down to make room.",
+   "jobs": [
+    "show-a-ui-changing-state"
+   ],
+   "sound": "no sound in the demo. In a film, key taps while the name is typed and one dull knock at 2.05 s.",
+   "snippet": "import { stateTrack } from '../../core/motion/states.js';\n// #field[data-state=\"bad\"] { border-color: accent }  #below[data-state=\"bad\"] { height: 11u }\nconst steps = [[0, 'empty'], [800, 'focus', 160], [1150, 'typing', 120], [2050, 'bad', 280], [3200, 'fix', 160], [4200, 'good', 280], [5050, 'locked', 340]];\nstateTrack(field, steps, { end: 6000 });\nstateTrack(below, steps, { end: 6000 });   // the message line, one [data-in] span per state\n// the check draws on one dash: <path pathLength=\"1\" stroke-dasharray=\"1\" d=\"M4 12.8 9.4 18 20 6.6\"/>\ntick.animate([{ strokeDashoffset: 1 }, { strokeDashoffset: 0 }], { duration: 420, delay: 4330, fill: 'both' });\nfield.animate([0, -1.4, 1.1, -0.8, 0.4, -0.2, 0].map((x) => ({ transform: `translateX(${x}vh)` })), { duration: 400, delay: 2150, easing: 'linear' });",
+   "eases": [
+    {
+     "name": "landSoft",
+     "out": {
+      "influence": 20,
+      "speed": 2.5
+     },
+     "into": {
+      "influence": 75,
+      "speed": 0
+     }
+    }
+   ],
+   "published": "2026-12-31",
+   "modified": "2026-12-31",
+   "clipDate": "2026-12-30",
+   "clipHash": "3dda80e8ca85",
+   "theme": "dark",
+   "variant": null,
+   "variantHash": null,
+   "duration": 6,
+   "useHtml": "<p><strong>Use when</strong> a form field is the story: the value is typed, refused with a reason, fixed and accepted. One field goes through empty, focus, typing, invalid with its message, valid and disabled. The message grows out from under the field, and the rest of the form moves down to make room.</p>",
+   "codeHtml": "<div class=\"mv-code\"><div class=\"mv-code-bar\"><span>js</span><button type=\"button\" class=\"mv-copy\" data-copy>Copy</button></div><pre><code><span class=\"tk-k\">import</span> { stateTrack } <span class=\"tk-k\">from</span> <span class=\"tk-s\">'../../core/motion/states.js'</span>;\n<span class=\"tk-c\">// #field[data-state=&quot;bad&quot;] { border-color: accent }  #below[data-state=&quot;bad&quot;] { height: 11u }</span>\n<span class=\"tk-k\">const</span> steps = [[<span class=\"tk-n\">0</span>, <span class=\"tk-s\">'empty'</span>], [<span class=\"tk-n\">800</span>, <span class=\"tk-s\">'focus'</span>, <span class=\"tk-n\">160</span>], [<span class=\"tk-n\">1150</span>, <span class=\"tk-s\">'typing'</span>, <span class=\"tk-n\">120</span>], [<span class=\"tk-n\">2050</span>, <span class=\"tk-s\">'bad'</span>, <span class=\"tk-n\">280</span>], [<span class=\"tk-n\">3200</span>, <span class=\"tk-s\">'fix'</span>, <span class=\"tk-n\">160</span>], [<span class=\"tk-n\">4200</span>, <span class=\"tk-s\">'good'</span>, <span class=\"tk-n\">280</span>], [<span class=\"tk-n\">5050</span>, <span class=\"tk-s\">'locked'</span>, <span class=\"tk-n\">340</span>]];\n<span class=\"tk-f\">stateTrack</span>(field, steps, { end: <span class=\"tk-n\">6000</span> });\n<span class=\"tk-f\">stateTrack</span>(below, steps, { end: <span class=\"tk-n\">6000</span> });   <span class=\"tk-c\">// the message line, one [data-in] span per state</span>\n<span class=\"tk-c\">// the check draws on one dash: &lt;path pathLength=&quot;1&quot; stroke-dasharray=&quot;1&quot; d=&quot;M4 12.8 9.4 18 20 6.6&quot;/&gt;</span>\ntick.<span class=\"tk-f\">animate</span>([{ strokeDashoffset: <span class=\"tk-n\">1</span> }, { strokeDashoffset: <span class=\"tk-n\">0</span> }], { duration: <span class=\"tk-n\">420</span>, delay: <span class=\"tk-n\">4330</span>, fill: <span class=\"tk-s\">'both'</span> });\nfield.<span class=\"tk-f\">animate</span>([<span class=\"tk-n\">0</span>, -<span class=\"tk-n\">1.4</span>, <span class=\"tk-n\">1.1</span>, -<span class=\"tk-n\">0.8</span>, <span class=\"tk-n\">0.4</span>, -<span class=\"tk-n\">0.2</span>, <span class=\"tk-n\">0</span>].<span class=\"tk-f\">map</span>((x) =&gt; ({ transform: <span class=\"tk-s\">`translateX(${x}vh)`</span> })), { duration: <span class=\"tk-n\">400</span>, delay: <span class=\"tk-n\">2150</span>, easing: <span class=\"tk-s\">'linear'</span> });</code></pre></div>",
+   "soundHtml": "<p class=\"mv-sound\">Sound: no sound in the demo. In a film, key taps while the name is typed and one dull knock at 2.05 s.</p>",
+   "notesHtml": "<p>The error names the fix (<code>Try maren-holt</code>), and the next thing the viewer sees is that fix being typed. Keep the letters that were right: only <code>-holt</code> is new. The outline changes colour and weight with each state, so the state reads without the message.</p>\n<p>Looks (ground, type, radius, accent) live in <code>demo/demo.css</code>; this snippet keeps neutral tokens.</p>"
+  },
+  {
+   "name": "upload-states",
+   "title": "Upload states",
+   "group": "ui-states",
+   "look": "vawe",
+   "use": "a photo is dragged in, uploads, fails at 62 percent, is retried and grows into the finished picture",
+   "useWhen": "a file goes into a product: it is dragged in, uploads, fails, is retried and lands. The drop zone and the file are two elements for the whole clip. The dragged photo shrinks into the row's thumbnail, and at the end it grows into the finished picture.",
+   "jobs": [
+    "show-a-ui-changing-state"
+   ],
+   "sound": "no sound in the demo. In a film, one soft drop at 1.4 s and one chime at 4.4 s.",
+   "snippet": "import { stateTrack } from '../../core/motion/states.js';\n// state rules move the SAME file element: [data-state=\"send\"] #file { left: 3.5u; top: 3.5u; width: 26u; height: 17u }\n// <div id=\"up\"><div id=\"zone\" data-morph></div><div id=\"file\" data-morph><img></div><i id=\"bar\" data-morph></i></div>\nconst steps = [[0, 'empty'], [500, 'over', 750], [1400, 'send', 500], [2450, 'fail', 300], [3450, 'retry', 650], [4400, 'done', 600]];\nstateTrack(up, steps, { end: 6000 });\n// the number follows the same ease as the bar it names: 3 to 62, then 62 to 100\nconst land = easeFn('land');\nconst run = (ms, from, to, at, dur) => from + (to - from) * land(Math.min(1, Math.max(0, (ms - at) / dur)));\nvawe.onFrame((s) => {\n  const ms = s * 1000;\n  pct.textContent = `${Math.round(ms < 3450 ? run(ms, 3, 62, 1400, 500) : run(ms, 62, 100, 3450, 650))}%`;\n});",
+   "eases": [
+    {
+     "name": "land",
+     "out": {
+      "influence": 12,
+      "speed": 4.8
+     },
+     "into": {
+      "influence": 75,
+      "speed": 0
+     }
+    }
+   ],
+   "published": "2026-12-31",
+   "modified": "2026-12-31",
+   "clipDate": "2026-12-30",
+   "clipHash": "4b5ef308e29e",
+   "theme": "dark",
+   "variant": null,
+   "variantHash": null,
+   "duration": 6,
+   "useHtml": "<p><strong>Use when</strong> a file goes into a product: it is dragged in, uploads, fails, is retried and lands. The drop zone and the file are two elements for the whole clip. The dragged photo shrinks into the row's thumbnail, and at the end it grows into the finished picture.</p>",
+   "codeHtml": "<div class=\"mv-code\"><div class=\"mv-code-bar\"><span>js</span><button type=\"button\" class=\"mv-copy\" data-copy>Copy</button></div><pre><code><span class=\"tk-k\">import</span> { stateTrack } <span class=\"tk-k\">from</span> <span class=\"tk-s\">'../../core/motion/states.js'</span>;\n<span class=\"tk-c\">// state rules move the SAME file element: [data-state=&quot;send&quot;] #file { left: 3.5u; top: 3.5u; width: 26u; height: 17u }</span>\n<span class=\"tk-c\">// &lt;div id=&quot;up&quot;&gt;&lt;div id=&quot;zone&quot; data-morph&gt;&lt;/div&gt;&lt;div id=&quot;file&quot; data-morph&gt;&lt;img&gt;&lt;/div&gt;&lt;i id=&quot;bar&quot; data-morph&gt;&lt;/i&gt;&lt;/div&gt;</span>\n<span class=\"tk-k\">const</span> steps = [[<span class=\"tk-n\">0</span>, <span class=\"tk-s\">'empty'</span>], [<span class=\"tk-n\">500</span>, <span class=\"tk-s\">'over'</span>, <span class=\"tk-n\">750</span>], [<span class=\"tk-n\">1400</span>, <span class=\"tk-s\">'send'</span>, <span class=\"tk-n\">500</span>], [<span class=\"tk-n\">2450</span>, <span class=\"tk-s\">'fail'</span>, <span class=\"tk-n\">300</span>], [<span class=\"tk-n\">3450</span>, <span class=\"tk-s\">'retry'</span>, <span class=\"tk-n\">650</span>], [<span class=\"tk-n\">4400</span>, <span class=\"tk-s\">'done'</span>, <span class=\"tk-n\">600</span>]];\n<span class=\"tk-f\">stateTrack</span>(up, steps, { end: <span class=\"tk-n\">6000</span> });\n<span class=\"tk-c\">// the number follows the same ease as the bar it names: 3 to 62, then 62 to 100</span>\n<span class=\"tk-k\">const</span> land = <span class=\"tk-f\">easeFn</span>(<span class=\"tk-s\">'land'</span>);\n<span class=\"tk-k\">const</span> run = (ms, <span class=\"tk-k\">from</span>, to, at, dur) =&gt; <span class=\"tk-k\">from</span> + (to - <span class=\"tk-k\">from</span>) * <span class=\"tk-f\">land</span>(Math.<span class=\"tk-f\">min</span>(<span class=\"tk-n\">1</span>, Math.<span class=\"tk-f\">max</span>(<span class=\"tk-n\">0</span>, (ms - at) / dur)));\nvawe.<span class=\"tk-f\">onFrame</span>((s) =&gt; {\n  <span class=\"tk-k\">const</span> ms = s * <span class=\"tk-n\">1000</span>;\n  pct.textContent = <span class=\"tk-s\">`${Math.round(ms &lt; 3450 ? run(ms, 3, 62, 1400, 500) : run(ms, 62, 100, 3450, 650))}%`</span>;\n});</code></pre></div>",
+   "soundHtml": "<p class=\"mv-sound\">Sound: no sound in the demo. In a film, one soft drop at 1.4 s and one chime at 4.4 s.</p>",
+   "notesHtml": "<p>The failure keeps the bar where it stopped (62 percent) and Retry goes on from there, so the viewer sees that nothing was lost. The pointer carries the file in: give it the same easing as the file for that leg (<code>pointer()</code> takes one in <code>demo/assets/stage.js</code>).</p>\n<p>Looks (ground, type, radius, accent) live in <code>demo/demo.css</code>; this snippet keeps neutral tokens.</p>"
+  },
+  {
+   "name": "list-states",
+   "title": "List states",
+   "group": "ui-states",
+   "look": "daylight",
+   "use": "one list loads, is empty, fills, gains a row, loses a row and fails to refresh",
+   "useWhen": "a list has to show its whole life: loading, empty, filled, a row added, a row removed and a failed refresh. Each row is one element from the skeleton to the end. A new row opens its own height and pushes the others down. A removed row first steps aside and says why, then the gap closes.",
+   "jobs": [
+    "show-a-ui-changing-state"
+   ],
+   "sound": "no sound in the demo.",
+   "snippet": "import { stateTrack } from '../../core/motion/states.js';\n// .new is height 0 until \"added\"; .gone steps aside in \"cancel\" and is height 0 from \"removed\"\n// [data-state=\"cancel\"] .gone { translate: 9u 0 }   [data-state=\"removed\"] .gone { height: 0; opacity: 0 }\nconst steps = [\n  [0, 'loading'], [1100, 'empty', 300], [2000, 'filled', 420], [2900, 'added', 420],\n  [3650, 'cancel', 300], [4200, 'removed', 380], [4850, 'error', 340],\n];\nstateTrack(list, steps, { end: 6000 });    // rows carry data-morph; bones and text carry data-in\nstateTrack(count, steps, { end: 6000 });   // \"3 of 8 wheels\" changes with the rows\n// the skeleton breathes, each bone a little later than the one above it\ndocument.querySelectorAll('.bone').forEach((b, i) => b.animate([{ opacity: 1 }, { opacity: 0.45 }, { opacity: 1 }], { duration: 900, delay: i * 60 - 900, iterations: 3 }));",
+   "eases": [],
+   "published": "2026-12-31",
+   "modified": "2026-12-31",
+   "clipDate": "2026-12-30",
+   "clipHash": "2096d693b5eb",
+   "theme": "dark",
+   "variant": null,
+   "variantHash": null,
+   "duration": 6,
+   "useHtml": "<p><strong>Use when</strong> a list has to show its whole life: loading, empty, filled, a row added, a row removed and a failed refresh. Each row is one element from the skeleton to the end. A new row opens its own height and pushes the others down. A removed row first steps aside and says why, then the gap closes.</p>",
+   "codeHtml": "<div class=\"mv-code\"><div class=\"mv-code-bar\"><span>js</span><button type=\"button\" class=\"mv-copy\" data-copy>Copy</button></div><pre><code><span class=\"tk-k\">import</span> { stateTrack } <span class=\"tk-k\">from</span> <span class=\"tk-s\">'../../core/motion/states.js'</span>;\n<span class=\"tk-c\">// .new is height 0 until &quot;added&quot;; .gone steps aside in &quot;cancel&quot; and is height 0 from &quot;removed&quot;</span>\n<span class=\"tk-c\">// [data-state=&quot;cancel&quot;] .gone { translate: 9u 0 }   [data-state=&quot;removed&quot;] .gone { height: 0; opacity: 0 }</span>\n<span class=\"tk-k\">const</span> steps = [\n  [<span class=\"tk-n\">0</span>, <span class=\"tk-s\">'loading'</span>], [<span class=\"tk-n\">1100</span>, <span class=\"tk-s\">'empty'</span>, <span class=\"tk-n\">300</span>], [<span class=\"tk-n\">2000</span>, <span class=\"tk-s\">'filled'</span>, <span class=\"tk-n\">420</span>], [<span class=\"tk-n\">2900</span>, <span class=\"tk-s\">'added'</span>, <span class=\"tk-n\">420</span>],\n  [<span class=\"tk-n\">3650</span>, <span class=\"tk-s\">'cancel'</span>, <span class=\"tk-n\">300</span>], [<span class=\"tk-n\">4200</span>, <span class=\"tk-s\">'removed'</span>, <span class=\"tk-n\">380</span>], [<span class=\"tk-n\">4850</span>, <span class=\"tk-s\">'error'</span>, <span class=\"tk-n\">340</span>],\n];\n<span class=\"tk-f\">stateTrack</span>(list, steps, { end: <span class=\"tk-n\">6000</span> });    <span class=\"tk-c\">// rows carry data-morph; bones and text carry data-in</span>\n<span class=\"tk-f\">stateTrack</span>(count, steps, { end: <span class=\"tk-n\">6000</span> });   <span class=\"tk-c\">// &quot;3 of 8 wheels&quot; changes with the rows</span>\n<span class=\"tk-c\">// the skeleton breathes, each bone a little later than the one above it</span>\ndocument.<span class=\"tk-f\">querySelectorAll</span>(<span class=\"tk-s\">'.bone'</span>).<span class=\"tk-f\">forEach</span>((b, i) =&gt; b.<span class=\"tk-f\">animate</span>([{ opacity: <span class=\"tk-n\">1</span> }, { opacity: <span class=\"tk-n\">0.45</span> }, { opacity: <span class=\"tk-n\">1</span> }], { duration: <span class=\"tk-n\">900</span>, delay: i * <span class=\"tk-n\">60</span> - <span class=\"tk-n\">900</span>, iterations: <span class=\"tk-n\">3</span> }));</code></pre></div>",
+   "soundHtml": "<p class=\"mv-sound\">Sound: no sound in the demo.</p>",
+   "notesHtml": "<p>The skeleton bones sit where the text will be, in the same row boxes, so loading turns into content with no jump. The error keeps the old rows under its banner and says how old they are.</p>\n<p>Looks (ground, type, radius, accent) live in <code>demo/demo.css</code>; this snippet keeps neutral tokens.</p>"
+  },
+  {
+   "name": "paste-in",
+   "title": "Paste in",
+   "group": "ui-states",
+   "look": "soft",
+   "use": "a link, a picture and code are pasted into a chat box, each shrinks to a chip, then they are sent",
+   "useWhen": "a chat or composer takes mixed content: a link, a picture and code are pasted, then sent together. Each paste arrives as a large preview, so the viewer sees what it is. Then the same element shrinks to a chip and makes room for the next. On send the three chips fly up into the thread as one message.",
+   "jobs": [
+    "show-a-ui-changing-state"
+   ],
+   "sound": "no sound in the demo. In a film, one soft pop on each paste.",
+   "snippet": "import { stateTrack } from '../../core/motion/states.js';\n// three items, one composer box, one bubble, each data-morph; every state gives each its left, top, width, height\n// [data-state=\"link\"] #l { opacity: 1 }   [data-state=\"link-chip\"] #l { left: 7u; top: 59u; width: 36u; height: 9u }\nconst steps = [\n  [0, 'empty'], [550, 'link', 380], [1350, 'link-chip', 420], [1850, 'img', 420], [2600, 'img-chip', 420],\n  [3100, 'code', 420], [3850, 'code-chip', 420], [4550, 'sent', 560],\n];\nstateTrack(chat, steps, { end: 6000 });\n// inside an item: <div class=\"big\" data-in=\"link\">preview</div><div class=\"pchip\" data-in=\"link-chip sent\">name</div>\nsend.animate([{ scale: 1 }, { scale: 0.86, offset: 0.35 }, { scale: 1 }], { duration: 280, delay: 4480 });",
+   "eases": [
+    {
+     "name": "landSoft",
+     "out": {
+      "influence": 20,
+      "speed": 2.5
+     },
+     "into": {
+      "influence": 75,
+      "speed": 0
+     }
+    }
+   ],
+   "published": "2026-12-31",
+   "modified": "2026-12-31",
+   "clipDate": "2026-12-30",
+   "clipHash": "d06433b90502",
+   "theme": "light",
+   "variant": null,
+   "variantHash": null,
+   "duration": 6,
+   "useHtml": "<p><strong>Use when</strong> a chat or composer takes mixed content: a link, a picture and code are pasted, then sent together. Each paste arrives as a large preview, so the viewer sees what it is. Then the same element shrinks to a chip and makes room for the next. On send the three chips fly up into the thread as one message.</p>",
+   "codeHtml": "<div class=\"mv-code\"><div class=\"mv-code-bar\"><span>js</span><button type=\"button\" class=\"mv-copy\" data-copy>Copy</button></div><pre><code><span class=\"tk-k\">import</span> { stateTrack } <span class=\"tk-k\">from</span> <span class=\"tk-s\">'../../core/motion/states.js'</span>;\n<span class=\"tk-c\">// three items, one composer box, one bubble, each data-morph; every state gives each its left, top, width, height</span>\n<span class=\"tk-c\">// [data-state=&quot;link&quot;] #l { opacity: 1 }   [data-state=&quot;link-chip&quot;] #l { left: 7u; top: 59u; width: 36u; height: 9u }</span>\n<span class=\"tk-k\">const</span> steps = [\n  [<span class=\"tk-n\">0</span>, <span class=\"tk-s\">'empty'</span>], [<span class=\"tk-n\">550</span>, <span class=\"tk-s\">'link'</span>, <span class=\"tk-n\">380</span>], [<span class=\"tk-n\">1350</span>, <span class=\"tk-s\">'link-chip'</span>, <span class=\"tk-n\">420</span>], [<span class=\"tk-n\">1850</span>, <span class=\"tk-s\">'img'</span>, <span class=\"tk-n\">420</span>], [<span class=\"tk-n\">2600</span>, <span class=\"tk-s\">'img-chip'</span>, <span class=\"tk-n\">420</span>],\n  [<span class=\"tk-n\">3100</span>, <span class=\"tk-s\">'code'</span>, <span class=\"tk-n\">420</span>], [<span class=\"tk-n\">3850</span>, <span class=\"tk-s\">'code-chip'</span>, <span class=\"tk-n\">420</span>], [<span class=\"tk-n\">4550</span>, <span class=\"tk-s\">'sent'</span>, <span class=\"tk-n\">560</span>],\n];\n<span class=\"tk-f\">stateTrack</span>(chat, steps, { end: <span class=\"tk-n\">6000</span> });\n<span class=\"tk-c\">// inside an item: &lt;div class=&quot;big&quot; data-in=&quot;link&quot;&gt;preview&lt;/div&gt;&lt;div class=&quot;pchip&quot; data-in=&quot;link-chip sent&quot;&gt;name&lt;/div&gt;</span>\nsend.<span class=\"tk-f\">animate</span>([{ scale: <span class=\"tk-n\">1</span> }, { scale: <span class=\"tk-n\">0.86</span>, offset: <span class=\"tk-n\">0.35</span> }, { scale: <span class=\"tk-n\">1</span> }], { duration: <span class=\"tk-n\">280</span>, delay: <span class=\"tk-n\">4480</span> });</code></pre></div>",
+   "soundHtml": "<p class=\"mv-sound\">Sound: no sound in the demo. In a film, one soft pop on each paste.</p>",
+   "notesHtml": "<p>A paste key (<code>⌘ V</code>) shows only while a preview is large, so the cause is on screen. The composer grows from its bottom edge: the send button and the typing line do not move.</p>\n<p>Looks (ground, type, radius, accent) live in <code>demo/demo.css</code>; this snippet keeps neutral tokens.</p>"
+  },
+  {
+   "name": "icon-states",
+   "title": "Icon states",
+   "group": "ui-states",
+   "look": "field",
+   "use": "line icons draw on and change into each other, in loop, toggle and once modes",
+   "useWhen": "a control's meaning changes on screen: menu to close, play to pause, a reminder that rings, a download that finishes. Line icons draw themselves on, then change into each other stroke by stroke, so no icon is swapped. The demo shows the three modes: toggle, loop and once.",
+   "jobs": [
+    "show-a-ui-changing-state"
+   ],
+   "sound": "no sound in the demo. In a film, one small bell at 2.0 s and one click when the check lands at 3.6 s.",
+   "snippet": "import { ICONS, iconStates, ringAngle } from '../../core/motion/icons.js';\n// <svg id=\"nav\" viewBox=\"0 0 24 24\"></svg>  stroke: currentColor; round caps and joins\niconStates(nav, { from: ICONS.menu, to: ICONS.close, mode: 'toggle', at: [1500, 3900], dur: 420 });\niconStates(play, { from: ICONS.play, to: ICONS.pause, closed: true, mode: 'loop', at: [1200], period: 2400 });\niconStates(save, { from: ICONS.download, to: ICONS.done, at: [3200], dur: 460 });   // mode 'once'\n// draw on: pathLength=\"1\", stroke-dasharray 1.01, one stroke 55 ms after the other\npath.animate([{ strokeDashoffset: 1.01 }, { strokeDashoffset: 0 }], { duration: 560, delay: 250 + i * 55, fill: 'both' });\n// the bell swings from its top; the clapper is 70 ms late\nvawe.onFrame((s) => {\n  const ms = s * 1000, swing = (late) => ringAngle(ms - late, { at: 2000 }) + ringAngle(ms - late, { at: 4200, amp: 16 });\n  body.setAttribute('transform', `rotate(${swing(0)} 12 4.2)`);\n  clapper.setAttribute('transform', `rotate(${swing(70) * 1.2} 12 4.2)`);\n});",
+   "eases": [
+    {
+     "name": "landSoft",
+     "out": {
+      "influence": 20,
+      "speed": 2.5
+     },
+     "into": {
+      "influence": 75,
+      "speed": 0
+     }
+    },
+    {
+     "name": "pop",
+     "out": {
+      "influence": 12,
+      "speed": 4.8
+     },
+     "into": {
+      "influence": 35,
+      "speed": -1.5
+     }
+    }
+   ],
+   "published": "2026-12-31",
+   "modified": "2026-12-31",
+   "clipDate": "2026-12-30",
+   "clipHash": "c774f84b59ae",
+   "theme": "dark",
+   "variant": null,
+   "variantHash": null,
+   "duration": 6,
+   "useHtml": "<p><strong>Use when</strong> a control's meaning changes on screen: menu to close, play to pause, a reminder that rings, a download that finishes. Line icons draw themselves on, then change into each other stroke by stroke, so no icon is swapped. The demo shows the three modes: toggle, loop and once.</p>",
+   "codeHtml": "<div class=\"mv-code\"><div class=\"mv-code-bar\"><span>js</span><button type=\"button\" class=\"mv-copy\" data-copy>Copy</button></div><pre><code><span class=\"tk-k\">import</span> { ICONS, iconStates, ringAngle } <span class=\"tk-k\">from</span> <span class=\"tk-s\">'../../core/motion/icons.js'</span>;\n<span class=\"tk-c\">// &lt;svg id=&quot;nav&quot; viewBox=&quot;0 0 24 24&quot;&gt;&lt;/svg&gt;  stroke: currentColor; round caps and joins</span>\n<span class=\"tk-f\">iconStates</span>(nav, { <span class=\"tk-k\">from</span>: ICONS.menu, to: ICONS.close, mode: <span class=\"tk-s\">'toggle'</span>, at: [<span class=\"tk-n\">1500</span>, <span class=\"tk-n\">3900</span>], dur: <span class=\"tk-n\">420</span> });\n<span class=\"tk-f\">iconStates</span>(play, { <span class=\"tk-k\">from</span>: ICONS.play, to: ICONS.pause, closed: <span class=\"tk-k\">true</span>, mode: <span class=\"tk-s\">'loop'</span>, at: [<span class=\"tk-n\">1200</span>], period: <span class=\"tk-n\">2400</span> });\n<span class=\"tk-f\">iconStates</span>(save, { <span class=\"tk-k\">from</span>: ICONS.download, to: ICONS.done, at: [<span class=\"tk-n\">3200</span>], dur: <span class=\"tk-n\">460</span> });   <span class=\"tk-c\">// mode 'once'</span>\n<span class=\"tk-c\">// draw on: pathLength=&quot;1&quot;, stroke-dasharray 1.01, one stroke 55 ms after the other</span>\npath.<span class=\"tk-f\">animate</span>([{ strokeDashoffset: <span class=\"tk-n\">1.01</span> }, { strokeDashoffset: <span class=\"tk-n\">0</span> }], { duration: <span class=\"tk-n\">560</span>, delay: <span class=\"tk-n\">250</span> + i * <span class=\"tk-n\">55</span>, fill: <span class=\"tk-s\">'both'</span> });\n<span class=\"tk-c\">// the bell swings from its top; the clapper is 70 ms late</span>\nvawe.<span class=\"tk-f\">onFrame</span>((s) =&gt; {\n  <span class=\"tk-k\">const</span> ms = s * <span class=\"tk-n\">1000</span>, swing = (late) =&gt; <span class=\"tk-f\">ringAngle</span>(ms - late, { at: <span class=\"tk-n\">2000</span> }) + <span class=\"tk-f\">ringAngle</span>(ms - late, { at: <span class=\"tk-n\">4200</span>, amp: <span class=\"tk-n\">16</span> });\n  body.<span class=\"tk-f\">setAttribute</span>(<span class=\"tk-s\">'transform'</span>, <span class=\"tk-s\">`rotate(${swing(0)} 12 4.2)`</span>);\n  clapper.<span class=\"tk-f\">setAttribute</span>(<span class=\"tk-s\">'transform'</span>, <span class=\"tk-s\">`rotate(${swing(70) * 1.2} 12 4.2)`</span>);\n});</code></pre></div>",
+   "soundHtml": "<p class=\"mv-sound\">Sound: no sound in the demo. In a film, one small bell at 2.0 s and one click when the check lands at 3.6 s.</p>",
+   "notesHtml": "<p>Two icons can change into each other only if they have the same strokes and points; to add a pair, add two entries to <code>ICONS</code>. A stroke that is not needed closes to one point under another stroke.</p>\n<p>Looks (ground, type, radius, accent) live in <code>demo/demo.css</code>; this snippet keeps neutral tokens.</p>"
+  },
+  {
    "name": "aurora-drift",
    "title": "Aurora drift",
    "group": "grounds",
@@ -6427,6 +6765,53 @@
    "codeHtml": "<div class=\"mv-code\"><div class=\"mv-code-bar\"><span>js</span><button type=\"button\" class=\"mv-copy\" data-copy>Copy</button></div><pre><code><span class=\"tk-k\">const</span> OPEN = { k: <span class=\"tk-n\">532.6</span>, d: <span class=\"tk-n\">46.15</span> }, CLOSE_S = <span class=\"tk-n\">0.3</span>, HOVERS = [[<span class=\"tk-n\">0.55</span>, <span class=\"tk-n\">1.95</span>], [<span class=\"tk-n\">2.8</span>, <span class=\"tk-n\">3.75</span>]];   <span class=\"tk-c\">// [enter, leave] in seconds</span>\n<span class=\"tk-k\">const</span> widthAt = (t) =&gt; {\n  <span class=\"tk-k\">for</span> (<span class=\"tk-k\">let</span> i = HOVERS.length - <span class=\"tk-n\">1</span>; i &gt;= <span class=\"tk-n\">0</span>; i--) {\n    <span class=\"tk-k\">const</span> [enter, out] = HOVERS[i];\n    <span class=\"tk-k\">if</span> (t &gt;= out) <span class=\"tk-k\">return</span> WIDTH * (<span class=\"tk-n\">1</span> - <span class=\"tk-f\">easeFn</span>(<span class=\"tk-s\">'land'</span>)(Math.<span class=\"tk-f\">min</span>((t - out) / CLOSE_S, <span class=\"tk-n\">1</span>)));\n    <span class=\"tk-k\">if</span> (t &gt;= enter) <span class=\"tk-k\">return</span> WIDTH * <span class=\"tk-f\">spring</span>(t - enter, OPEN.k, OPEN.d);   <span class=\"tk-c\">// spring from core/motion/springs.js</span>\n  }\n  <span class=\"tk-k\">return</span> <span class=\"tk-n\">0</span>;\n};\nwindow.seek = (t) =&gt; { media.style.width = <span class=\"tk-s\">`${widthAt(t)}px`</span>; };       <span class=\"tk-c\">// media: overflow hidden, the img inside keeps its own width</span></code></pre></div>",
    "soundHtml": "<p class=\"mv-sound\">Sound: none.</p>",
    "notesHtml": "<p>Common mistake: a photo smaller than the text. It reads as a speck, and the line wraps while the gap opens. Make the photo taller than the cap height, keep the line on one row, and open the width, not the height.</p>\n<p>Looks (ground, type, radius, accent) live in <code>demo/demo.css</code>; this snippet keeps neutral tokens.</p>"
+  },
+  {
+   "name": "pattern-field",
+   "title": "Pattern field",
+   "group": "grounds",
+   "look": "signal",
+   "use": "a moving ground from a seed: contour lines, low-poly triangles or tiles that turn in waves",
+   "useWhen": "a title or a product shot needs a ground that moves and has no photo: contour lines, low-poly triangles or turning tiles. Each ground comes from a seed, so the same page gives the same film. The demo wipes from one kind to the next.",
+   "jobs": [],
+   "sound": "no sound.",
+   "snippet": "import { contourLines, lowPoly, turningTiles } from '../../core/surfaces/pattern.js';\n// <canvas width=\"1920\" height=\"1080\">, one per ground\nvawe.onFrame((t) => {\n  contourLines(a, t, { ground: '#122029', ink: '#f2b35b', seed: 7, drift: 0.22 });\n  lowPoly(b, t, { colors: ['#14213d', '#27496d', '#3f7d8c', '#9fc9b4', '#f3e3c3'], seed: 12, size: 200 });\n  turningTiles(c, t - 3.7, { ground: '#e9e2d0', ink: '#1d2b53', accent: '#d9481c', seed: 4, size: 180, every: 0.9, spread: 0.04, turnSeconds: 0.5 });\n});\n// the next ground opens over the last one from the left\nb.animate([{ clipPath: 'inset(0 100% 0 0)' }, { clipPath: 'inset(0 0% 0 0)' }], { duration: 520, delay: 1740, fill: 'both' });",
+   "eases": [
+    {
+     "name": "carry",
+     "out": {
+      "influence": 33,
+      "speed": 0
+     },
+     "into": {
+      "influence": 12,
+      "speed": 4.8
+     }
+    },
+    {
+     "name": "launch",
+     "out": {
+      "influence": 33,
+      "speed": 0
+     },
+     "into": {
+      "influence": 25,
+      "speed": 3
+     }
+    }
+   ],
+   "published": "2026-12-31",
+   "modified": "2026-12-31",
+   "clipDate": "2026-12-30",
+   "clipHash": "01ffec983591",
+   "theme": "dark",
+   "variant": null,
+   "variantHash": null,
+   "duration": 6,
+   "useHtml": "<p><strong>Use when</strong> a title or a product shot needs a ground that moves and has no photo: contour lines, low-poly triangles or turning tiles. Each ground comes from a seed, so the same page gives the same film. The demo wipes from one kind to the next.</p>",
+   "codeHtml": "<div class=\"mv-code\"><div class=\"mv-code-bar\"><span>js</span><button type=\"button\" class=\"mv-copy\" data-copy>Copy</button></div><pre><code><span class=\"tk-k\">import</span> { contourLines, lowPoly, turningTiles } <span class=\"tk-k\">from</span> <span class=\"tk-s\">'../../core/surfaces/pattern.js'</span>;\n<span class=\"tk-c\">// &lt;canvas width=&quot;1920&quot; height=&quot;1080&quot;&gt;, one per ground</span>\nvawe.<span class=\"tk-f\">onFrame</span>((t) =&gt; {\n  <span class=\"tk-f\">contourLines</span>(a, t, { ground: <span class=\"tk-s\">'#122029'</span>, ink: <span class=\"tk-s\">'#f2b35b'</span>, seed: <span class=\"tk-n\">7</span>, drift: <span class=\"tk-n\">0.22</span> });\n  <span class=\"tk-f\">lowPoly</span>(b, t, { colors: [<span class=\"tk-s\">'#14213d'</span>, <span class=\"tk-s\">'#27496d'</span>, <span class=\"tk-s\">'#3f7d8c'</span>, <span class=\"tk-s\">'#9fc9b4'</span>, <span class=\"tk-s\">'#f3e3c3'</span>], seed: <span class=\"tk-n\">12</span>, size: <span class=\"tk-n\">200</span> });\n  <span class=\"tk-f\">turningTiles</span>(c, t - <span class=\"tk-n\">3.7</span>, { ground: <span class=\"tk-s\">'#e9e2d0'</span>, ink: <span class=\"tk-s\">'#1d2b53'</span>, accent: <span class=\"tk-s\">'#d9481c'</span>, seed: <span class=\"tk-n\">4</span>, size: <span class=\"tk-n\">180</span>, every: <span class=\"tk-n\">0.9</span>, spread: <span class=\"tk-n\">0.04</span>, turnSeconds: <span class=\"tk-n\">0.5</span> });\n});\n<span class=\"tk-c\">// the next ground opens over the last one from the left</span>\nb.<span class=\"tk-f\">animate</span>([{ clipPath: <span class=\"tk-s\">'inset(0 100% 0 0)'</span> }, { clipPath: <span class=\"tk-s\">'inset(0 0% 0 0)'</span> }], { duration: <span class=\"tk-n\">520</span>, delay: <span class=\"tk-n\">1740</span>, fill: <span class=\"tk-s\">'both'</span> });</code></pre></div>",
+   "soundHtml": "<p class=\"mv-sound\">Sound: no sound.</p>",
+   "notesHtml": "<p>Use one kind as a ground for the whole film. Put type on its own solid block: lines and triangles under letters lower the contrast. <code>colors</code> in <code>lowPoly</code> runs from the shaded face to the lit one.</p>\n<p>Looks (ground, type, radius, accent) live in <code>demo/demo.css</code>; this snippet keeps neutral tokens.</p>"
   }
  ]
 }

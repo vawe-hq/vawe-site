@@ -208,6 +208,37 @@ const PAGES: GroupPage[] = [
     ],
   },
   {
+    id: "ui-states",
+    h1: "UI state animations in CSS.",
+    titleLead: "UI state animation in CSS",
+    descriptionLead: "UI state animations in CSS for video: a button, a field, an upload and a list go through loading, error, retry and success.",
+    intro: [
+      `Most product films show only the happy path. These ${count("ui-states")} components show one part of a UI giving each answer it can give: it waits, it fails with a reason, it is tried again, it succeeds.`,
+      "Nothing is swapped. Each part is one element from the first state to the last, so a button shrinks into its own spinner and an uploaded photo grows out of its own thumbnail. You write one CSS rule per state, and stateTrack measures the rules and moves between them.",
+    ],
+    pickLead: "Pick by the part of the UI the beat is about.",
+    picks: [
+      { name: "button-states", when: "One press has to wait, fail, be tried again and succeed." },
+      { name: "input-states", when: "A value is typed, refused with a reason, fixed and accepted." },
+      { name: "upload-states", when: "A file is dragged in, fails part way and is sent again." },
+      { name: "list-states", when: "A list loads, is empty, fills, gains a row and loses one." },
+      { name: "paste-in", when: "A link, a picture and code go into a chat box and are sent together." },
+      { name: "icon-states", when: "A control changes its meaning, such as play to pause." },
+    ],
+    rules: [
+      "An error names the fix. In input-states the message suggests a name, and the next thing typed is that name.",
+      "A retry goes on from where it stopped. upload-states fails at 62 percent and starts again from there.",
+      "Skeleton bones sit where the text will be, in the same row boxes, so list-states loads with no jump.",
+      "Two icons can change into each other only when they have the same strokes and points.",
+    ],
+    more: [
+      { href: "/video-components/group/product-moments", label: "Product UI animations" },
+      { href: "/docs/product-ui", label: "Product UI in a film" },
+      { href: "/docs/ui-demo", label: "The UI demo guide" },
+      { href: "/inspiration/product-ui", label: "Product UI video examples made with AI" },
+    ],
+  },
+  {
     id: "grounds",
     h1: "Animated backgrounds in CSS and shaders.",
     titleLead: "Animated background in CSS",

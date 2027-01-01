@@ -8,6 +8,7 @@ export const GROUP_NOUN: Record<string, string> = {
   "move-the-camera": "camera move",
   "end-a-film": "end card",
   "product-moments": "product UI",
+  "ui-states": "UI state",
   grounds: "background",
 };
 
