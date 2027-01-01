@@ -1,14 +1,14 @@
 import { notFound } from "next/navigation";
 import { Header } from "../../components/Header";
 import { Footer } from "../../components/Footer";
-import { Icon } from "../../components/Icon";
 import { pageMetadata } from "../../components/seo";
 import { PageTop } from "../../components/Xp";
 import { jsonLdScript, breadcrumbSchema } from "../../../lib/schema";
 import { linkListSchema } from "../../../lib/schema-content";
-import { CHECKED, TOPICS, ownLinks, topicById, topicPath } from "../../../lib/content/resource-topics";
-import { domainOf, facts, marks } from "../../../lib/resource-links";
+import { CHECKED, GUIDE_LABELS, TOPICS, linkGroups, ownLinks, topicById, topicPath, type Guide } from "../../../lib/content/resource-topics";
+import { domainOf } from "../../../lib/resource-links";
 import { RESOURCES } from "../../../lib/content/resources";
+import { LinkRow } from "../LinkRow";
 import "../../components/study.css";
 import "../../components/intent.css";
 import "../resources.css";
@@ -26,6 +26,28 @@ export async function generateMetadata({ params }: Props) {
   return t ? pageMetadata({ title: `${t.seoTitle} | vawe`, description: t.description, path: topicPath(t.id) }) : {};
 }
 
+function GuideCard({ g }: { g: Guide }) {
+  return (
+    <section className="rs-group rs-guide">
+      <div>
+        <h2>{g.title}</h2>
+        <p>{g.what}</p>
+        <p>
+          <a href={g.url}>Open {domainOf(g.url)}</a>
+        </p>
+      </div>
+      <div>
+        <h3>{GUIDE_LABELS.use}</h3>
+        <ul>{g.use.map((u) => <li key={u}>{u}</li>)}</ul>
+        <h3>{GUIDE_LABELS.licence}</h3>
+        <p>
+          {g.licence} <a href={g.source}>{GUIDE_LABELS.source}</a>
+        </p>
+      </div>
+    </section>
+  );
+}
+
 export default async function ResourceTopic({ params }: Props) {
   const t = topicById((await params).topic);
   if (!t) notFound();
@@ -38,7 +60,7 @@ export default async function ResourceTopic({ params }: Props) {
     <div className="shell">
       <Header active="resources" />
       <script type="application/ld+json" dangerouslySetInnerHTML={jsonLdScript(breadcrumbSchema(crumbs))} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={jsonLdScript(linkListSchema(t.title, t.links))} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={jsonLdScript(linkListSchema(t.title, [...(t.guides ?? []), ...t.links]))} />
       <div className="wrap">
         <main id="content" className="ipage xp" tabIndex={-1}>
           <section className="phead">
@@ -48,28 +70,14 @@ export default async function ResourceTopic({ params }: Props) {
             <p className="rs-meta rs-checked">Links checked {CHECKED}</p>
           </section>
 
-          <section className="rs-group">
-            <h2>{t.links.length} links</h2>
-            <ul className="rs-list">
-              {t.links.map((l) => (
-                <li key={l.url}>
-                  <a className="rs-row rs-out" href={l.url}>
-                    <span className="rs-body">
-                      <span className="rs-title">{l.title}</span>
-                      <span className="rs-line">{l.line}</span>
-                      <span className="rs-source">
-                        <b>{domainOf(l.url)}</b> · {facts(l)}
-                      </span>
-                      {l.inVideo ? <span className="rs-marks">{marks(l).map((m) => <span key={m}>{m}</span>)}</span> : null}
-                    </span>
-                    <span className="arw" aria-hidden="true">
-                      <Icon name="external" size={16} />
-                    </span>
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </section>
+          {t.guides?.map((g) => <GuideCard key={g.url} g={g} />)}
+
+          {linkGroups(t).map((g) => (
+            <section className="rs-group" key={g.title}>
+              <h2>{g.title}</h2>
+              <ul className="rs-list">{g.links.map((l) => <LinkRow key={l.url} l={l} />)}</ul>
+            </section>
+          ))}
 
           <nav className="rs-group" aria-label="Related">
             <h2>On vawe.dev</h2>

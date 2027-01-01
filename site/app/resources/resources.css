@@ -89,3 +89,10 @@
 .rs-none{margin-top:var(--sp-6)}
 .rs-marks{display:flex;flex-wrap:wrap;gap:var(--sp-1) var(--sp-4);font-size:var(--fs-label);color:var(--ink-2)}
 @media (max-width:640px){.rs-tools{position:static} .rs-tools input{max-width:none;flex-basis:100%}}
+.rs-guide{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--sp-5) var(--sp-7)}
+.rs-guide h3:first-child{margin-top:0}
+.rs-guide p,.rs-guide li{margin-top:var(--sp-2);color:var(--ink-2);max-width:var(--measure)}
+.rs-guide ul{padding-left:var(--sp-5)}
+.rs-guide p a{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+.rs-guide p a:focus-visible{outline:var(--focus-ring);outline-offset:2px}
+@media (max-width:760px){.rs-guide{grid-template-columns:minmax(0,1fr)}}

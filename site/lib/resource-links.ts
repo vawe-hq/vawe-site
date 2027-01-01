@@ -1,5 +1,5 @@
 type Mark = "yes" | "no" | "check";
-export type ResourceLink = { title: string; url: string; line: string; kind: string; cost: string; licence: string | null; inVideo?: Mark; shareFile?: Mark };
+export type ResourceLink = { title: string; url: string; line: string; kind: string; cost: string; licence: string | null; inVideo?: Mark; shareFile?: Mark; group?: string };
 
 export const domainOf = (url: string) => new URL(url).hostname.replace(/^www\./, "");
 

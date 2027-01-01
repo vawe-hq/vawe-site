@@ -5,7 +5,7 @@
 import fs from 'node:fs';
 
 const { topics } = JSON.parse(fs.readFileSync(new URL('../../site/lib/resources.json', import.meta.url), 'utf8'));
-const urls = [...new Set(topics.flatMap((t) => t.links.map((l) => l.url)))];
+const urls = [...new Set(topics.flatMap((t) => [...t.links.map((l) => l.url), ...(t.guides ?? []).flatMap((g) => [g.url, g.source])]))];
 const TIMEOUT_MS = 20_000;
 const AT_ONCE = 8;
 

@@ -16,7 +16,7 @@ import { EXPLAINER, PRODUCT_SHOWCASE, type VideoTypePage } from "../content/vide
 import { OPEN, PROBLEMS_PAGE, SOLVED, STATUS_LABEL, type Problem } from "../content/problems";
 import { REMOTION_ALTERNATIVES } from "../content/remotion-alternatives";
 import { RESOURCES, resourceGroups } from "../content/resources";
-import { CHECKED, TOPICS, ownLinks, topicById, topicPath } from "../content/resource-topics";
+import { CHECKED, GUIDE_LABELS, TOPICS, linkGroups, ownLinks, topicById, topicPath } from "../content/resource-topics";
 import { domainOf, facts, marks } from "../resource-links";
 import { ROADMAP } from "../content/roadmap";
 import { COMPARE_REMOTION_HYPERFRAMES as COMPARE } from "../content/compare";
@@ -150,8 +150,20 @@ const resourceTopic: Renderer = {
       updated: CHECKED,
       body: join([
         t.intro,
-        heading(2, `${t.links.length} links, checked ${CHECKED}`),
-        t.links.map((l) => `- [${l.title}](${l.url}): ${l.line} (${[domainOf(l.url), facts(l), ...marks(l)].join("; ")})`).join("\n"),
+        `Links checked ${CHECKED}.`,
+        ...(t.guides ?? []).map((g) =>
+          join([
+            heading(2, `[${g.title}](${g.url})`),
+            g.what,
+            heading(3, GUIDE_LABELS.use),
+            g.use.map((u) => `- ${u}`).join("\n"),
+            heading(3, GUIDE_LABELS.licence),
+            `${g.licence} [${GUIDE_LABELS.source}](${g.source})`,
+          ]),
+        ),
+        ...linkGroups(t).map((g) =>
+          join([heading(2, g.title), g.links.map((l) => `- [${l.title}](${l.url}): ${l.line} (${[domainOf(l.url), facts(l), ...marks(l)].join("; ")})`).join("\n")]),
+        ),
         heading(2, "On vawe.dev"),
         ownLinks(t.id).map((l) => item(l.title, l.href)).join("\n"),
       ]),

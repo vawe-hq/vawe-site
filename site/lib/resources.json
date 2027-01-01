@@ -2,6 +2,365 @@
  "checked": "2027-01-01",
  "topics": [
   {
+   "id": "cool-websites",
+   "title": "Cool websites for motion and creative work",
+   "seoTitle": "Cool websites for motion design and creative work",
+   "description": "Five creative sites explained, with what you may use in a video, plus 32 galleries, browser tools, studios and places to learn.",
+   "intro": "Open these when you need an idea, a pose, a light or a font. The first five have a short guide: what the site does, how it helps a film, and what its licence lets you use. The rest is a list to browse.",
+   "guides": [
+    {
+     "title": "Mixamo",
+     "url": "https://www.mixamo.com/",
+     "what": "Upload a two-legged 3D character and Adobe builds the skeleton for you. Then you pick a walk, a dance or a gesture from the library. It is free with an Adobe ID.",
+     "use": [
+      "Put the character in a three.js scene and set the animation to the second of the film, so each frame comes out the same every time. No vawe template does this yet.",
+      "Fill the character with one flat colour and let it walk behind big type.",
+      "Use it for a crowd: one figure, many moves, different start times."
+     ],
+     "licence": "Free to use in a finished video, paid work included. Do not share the character or the move as a file, and do not train AI on it.",
+     "source": "https://helpx.adobe.com/creative-cloud/faq/mixamo-faq.html"
+    },
+    {
+     "title": "Light Dropper",
+     "url": "https://lightdropper.com/",
+     "what": "A 3D figure and a set of lamps in your browser. Move a lamp and watch the shadow change. It is free.",
+     "use": [
+      "Find the light first, then copy the angle and colour of each lamp into your 3D scene by hand.",
+      "Turn on the grey bands to see if a shot still reads with only light and dark.",
+      "Upload your own model to test its light before you write the scene."
+     ],
+     "licence": "For looking only. The light you copy is yours. Their models may not go in your video or your files.",
+     "source": "https://lightdropper.com/terms-of-service.html"
+    },
+    {
+     "title": "PoseMy.Art",
+     "url": "https://posemy.art/",
+     "what": "Pose a 3D person with the mouse, or start from a ready pose. Save a picture, a depth map or a stick figure map. There is a free plan.",
+     "use": [
+      "Block a shot: set the pose and the camera here before you build the scene.",
+      "Draw over the picture to make a cut-out figure for a collage film.",
+      "Give the depth map or the stick figure to an image model, so the person it draws holds your pose."
+     ],
+     "licence": "The pictures are fine in paid work. The 3D models may not go in an app or other software. A company needs the right plan.",
+     "source": "https://posemy.art/terms-of-service/"
+    },
+    {
+     "title": "Fontjoy",
+     "url": "https://fontjoy.com/",
+     "what": "Press one button and get three fonts that fit together: a title, a subtitle and body text. Lock the one you like and press again. It is free.",
+     "use": [
+      "Lock the font of your brand and let it find two partners.",
+      "Try the pair at film size. A font that looks good on a page can be too thin on a phone screen.",
+      "Put the font file in the film folder, so the film does not need the network."
+     ],
+     "licence": "The fonts come from Google Fonts. Most may be used in a video and shared, but read the licence of each one.",
+     "source": "https://fonts.google.com/faq"
+    },
+    {
+     "title": "Eyecandy",
+     "url": "https://eyecannndy.com/",
+     "what": "A dictionary of film tricks, each with moving examples from real films, ads and music videos. Note the three n in the address. It is free to look.",
+     "use": [
+      "Learn the name of a move, then write it in your plan: \"match cut here\", \"dolly zoom on the product\".",
+      "Step through one example, write down its timing, and build it again with your own pictures.",
+      "Check your plan against the list when three shots in a row use the same move."
+     ],
+     "licence": "The clips belong to other people. Look and learn, but never put one in your video.",
+     "source": "https://eyecannndy.com/terms-of-use/"
+    }
+   ],
+   "links": [
+    {
+     "title": "Awwwards",
+     "url": "https://www.awwwards.com/",
+     "line": "Daily and yearly awards for websites. Open it to see which sites judges rate high and how they move.",
+     "kind": "gallery",
+     "cost": "unknown",
+     "licence": null,
+     "group": "Galleries"
+    },
+    {
+     "title": "Recent (was Godly)",
+     "url": "https://recent.design/",
+     "line": "Gallery with sections for web, motion, posters and launch videos. The old Godly address now leads here.",
+     "kind": "gallery",
+     "cost": "unknown",
+     "licence": null,
+     "group": "Galleries"
+    },
+    {
+     "title": "Siteinspire",
+     "url": "https://www.siteinspire.com/",
+     "line": "Thousands of well designed websites you can filter by style and type, with new ones added often.",
+     "kind": "gallery",
+     "cost": "unknown",
+     "licence": null,
+     "group": "Galleries"
+    },
+    {
+     "title": "Httpster",
+     "url": "https://httpster.net/",
+     "line": "Hand picked websites sorted by style, such as minimal, brutalist and dark. Good for a fast mood check.",
+     "kind": "gallery",
+     "cost": "unknown",
+     "licence": null,
+     "group": "Galleries"
+    },
+    {
+     "title": "Stash",
+     "url": "https://www.stashmedia.tv/",
+     "line": "A large library of animation, VFX and motion design films, with news and yearly best-of picks.",
+     "kind": "gallery",
+     "cost": "unknown",
+     "licence": null,
+     "group": "Galleries"
+    },
+    {
+     "title": "It's Nice That",
+     "url": "https://www.itsnicethat.com/",
+     "line": "Daily stories on design, illustration and film. A good place to find artists and styles you do not know yet.",
+     "kind": "gallery",
+     "cost": "unknown",
+     "licence": null,
+     "group": "Galleries"
+    },
+    {
+     "title": "Brand New",
+     "url": "https://www.underconsideration.com/brandnew/",
+     "line": "Reviews of new logos and brand identities. Useful to study before you animate a brand.",
+     "kind": "gallery",
+     "cost": "paid",
+     "licence": null,
+     "group": "Galleries"
+    },
+    {
+     "title": "Fonts In Use",
+     "url": "https://fontsinuse.com/",
+     "line": "An archive of real design work tagged by typeface. Look up a font and see how others have used it.",
+     "kind": "gallery",
+     "cost": "unknown",
+     "licence": null,
+     "group": "Galleries"
+    },
+    {
+     "title": "Spline",
+     "url": "https://spline.design/",
+     "line": "Make 3D scenes in the browser, animate them and put them on a website.",
+     "kind": "tool",
+     "cost": "freemium",
+     "licence": null,
+     "group": "Tools to play with"
+    },
+    {
+     "title": "Unicorn Studio",
+     "url": "https://www.unicorn.studio/",
+     "line": "Stack visual effects in layers to build moving WebGL graphics for websites, with no code needed.",
+     "kind": "tool",
+     "cost": "freemium",
+     "licence": null,
+     "group": "Tools to play with"
+    },
+    {
+     "title": "Hydra",
+     "url": "https://hydra.ojack.xyz/",
+     "line": "Type short lines of code and get live video visuals in the browser. Open source and fun to play with.",
+     "kind": "tool",
+     "cost": "free",
+     "licence": null,
+     "group": "Tools to play with"
+    },
+    {
+     "title": "cables.gl",
+     "url": "https://cables.gl/",
+     "line": "Connect boxes with cables to build real-time visuals and interactive scenes. Runs in the browser.",
+     "kind": "tool",
+     "cost": "free",
+     "licence": null,
+     "group": "Tools to play with"
+    },
+    {
+     "title": "p5.js Web Editor",
+     "url": "https://editor.p5js.org/",
+     "line": "Write a few lines of JavaScript and watch your sketch move. An easy start for creative code.",
+     "kind": "tool",
+     "cost": "unknown",
+     "licence": null,
+     "group": "Tools to play with"
+    },
+    {
+     "title": "Space Type Generator",
+     "url": "https://spacetypegenerator.com/",
+     "line": "Bend, stack and spin your own words into moving type with sliders.",
+     "kind": "tool",
+     "cost": "unknown",
+     "licence": null,
+     "group": "Tools to play with"
+    },
+    {
+     "title": "Tooooools",
+     "url": "https://tooooools.app/",
+     "line": "Drop in an image or video and add dither, halftone dots, ASCII or CRT effects, then export.",
+     "kind": "tool",
+     "cost": "free",
+     "licence": null,
+     "group": "Tools to play with"
+    },
+    {
+     "title": "Patatap",
+     "url": "https://patatap.com/",
+     "line": "Press any key to play a sound with a moving shape. A quick lesson in matching motion to sound.",
+     "kind": "tool",
+     "cost": "unknown",
+     "licence": null,
+     "group": "Tools to play with"
+    },
+    {
+     "title": "BUCK",
+     "url": "https://buck.co/",
+     "line": "Large creative studio for animation, design and brand work. Study how one team switches between many styles.",
+     "kind": "studio",
+     "cost": "unknown",
+     "licence": null,
+     "group": "Studios"
+    },
+    {
+     "title": "Ordinary Folk",
+     "url": "https://www.ordinaryfolk.co/",
+     "line": "Motion design and animation studio in Vancouver. Open its films to study timing and shape.",
+     "kind": "studio",
+     "cost": "unknown",
+     "licence": null,
+     "group": "Studios"
+    },
+    {
+     "title": "Giant Ant",
+     "url": "https://www.giantant.ca/",
+     "line": "Animation and design studio in Vancouver, with work for Duolingo, Microsoft and OpenTable.",
+     "kind": "studio",
+     "cost": "unknown",
+     "licence": null,
+     "group": "Studios"
+    },
+    {
+     "title": "Oddfellows",
+     "url": "https://oddfellows.tv/",
+     "line": "Portland studio that makes brand and launch films, with work for Figma, Replit and Harvey.",
+     "kind": "studio",
+     "cost": "unknown",
+     "licence": null,
+     "group": "Studios"
+    },
+    {
+     "title": "ManvsMachine",
+     "url": "https://mvsm.com/",
+     "line": "Studio in London and Los Angeles for design, film and visual art, working with major brands.",
+     "kind": "studio",
+     "cost": "unknown",
+     "licence": null,
+     "group": "Studios"
+    },
+    {
+     "title": "Lusion",
+     "url": "https://lusion.co/",
+     "line": "Web studio in Bristol that mixes 3D, motion and code. Its own site and lab are worth a visit.",
+     "kind": "studio",
+     "cost": "unknown",
+     "licence": null,
+     "group": "Studios"
+    },
+    {
+     "title": "basement.studio",
+     "url": "https://basement.studio/",
+     "line": "Design and code studio that builds lively websites and brands for tech firms such as Vercel and Linear.",
+     "kind": "studio",
+     "cost": "unknown",
+     "licence": null,
+     "group": "Studios"
+    },
+    {
+     "title": "Bruno Simon",
+     "url": "https://bruno-simon.com/",
+     "line": "A portfolio you explore by driving a small car through a 3D world. The source code is open.",
+     "kind": "studio",
+     "cost": "unknown",
+     "licence": null,
+     "group": "Studios"
+    },
+    {
+     "title": "School of Motion",
+     "url": "https://www.schoolofmotion.com/",
+     "line": "Online courses in After Effects, Cinema 4D, Blender and Rive, with feedback from working artists.",
+     "kind": "learning",
+     "cost": "paid",
+     "licence": null,
+     "group": "Places to learn"
+    },
+    {
+     "title": "Ben Marriott",
+     "url": "https://www.benmarriott.com/",
+     "line": "Motion designer who teaches design and animation. The site sells courses, his YouTube channel is free.",
+     "kind": "learning",
+     "cost": "paid",
+     "licence": null,
+     "group": "Places to learn"
+    },
+    {
+     "title": "Motion Design School",
+     "url": "https://motiondesign.school/",
+     "line": "Courses on After Effects, Cinema 4D, Blender, Rive and character animation.",
+     "kind": "learning",
+     "cost": "paid",
+     "licence": null,
+     "group": "Places to learn"
+    },
+    {
+     "title": "Josh W. Comeau",
+     "url": "https://www.joshwcomeau.com/",
+     "line": "Clear, friendly articles on CSS, React and animation, plus paid courses.",
+     "kind": "learning",
+     "cost": "freemium",
+     "licence": null,
+     "group": "Places to learn"
+    },
+    {
+     "title": "Emil Kowalski",
+     "url": "https://emilkowal.ski/",
+     "line": "Short essays on what makes interface animation feel right: speed, purpose and when to skip it.",
+     "kind": "learning",
+     "cost": "unknown",
+     "licence": null,
+     "group": "Places to learn"
+    },
+    {
+     "title": "Maxime Heckel",
+     "url": "https://blog.maximeheckel.com/",
+     "line": "Long articles on shaders, lighting and real-time 3D on the web, with a visual bent.",
+     "kind": "learning",
+     "cost": "unknown",
+     "licence": null,
+     "group": "Places to learn"
+    },
+    {
+     "title": "Every Frame a Painting",
+     "url": "https://www.youtube.com/user/everyframeapainting",
+     "line": "Video essays on editing and framing in film. Useful for anyone who cuts and times shots.",
+     "kind": "learning",
+     "cost": "unknown",
+     "licence": null,
+     "group": "Places to learn"
+    },
+    {
+     "title": "Codrops",
+     "url": "https://tympanus.net/codrops/",
+     "line": "Tutorials and demos on how to build web motion effects, plus case studies.",
+     "kind": "learning",
+     "cost": "unknown",
+     "licence": null,
+     "group": "Places to learn"
+    }
+   ]
+  },
+  {
    "id": "footage-and-photos",
    "title": "Footage and photos",
    "seoTitle": "Free stock footage and photos for video",

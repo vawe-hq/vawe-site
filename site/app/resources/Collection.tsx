@@ -1,8 +1,8 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import { Icon } from "../components/Icon";
-import { domainOf, facts, marks, type ResourceLink } from "../../lib/resource-links";
+import { domainOf, type ResourceLink } from "../../lib/resource-links";
+import { LinkRow } from "./LinkRow";
 
 type Group = { id: string; title: string; path: string; description: string; links: ResourceLink[] };
 
@@ -24,26 +24,6 @@ function remember(query: string, filter: string) {
   if (filter) params.set("show", filter);
   const search = params.toString();
   window.history.replaceState(null, "", search ? `?${search}` : window.location.pathname);
-}
-
-function LinkRow({ l }: { l: ResourceLink }) {
-  return (
-    <li>
-      <a className="rs-row rs-out" href={l.url}>
-        <span className="rs-body">
-          <span className="rs-title">{l.title}</span>
-          <span className="rs-line">{l.line}</span>
-          <span className="rs-source">
-            <b>{domainOf(l.url)}</b> · {facts(l)}
-          </span>
-          {l.inVideo ? <span className="rs-marks">{marks(l).map((m) => <span key={m}>{m}</span>)}</span> : null}
-        </span>
-        <span className="arw" aria-hidden="true">
-          <Icon name="external" size={16} />
-        </span>
-      </a>
-    </li>
-  );
 }
 
 export function Collection({ groups }: { groups: Group[] }) {

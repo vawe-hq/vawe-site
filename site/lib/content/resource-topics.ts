@@ -3,12 +3,21 @@ import data from "../resources.json";
 import { postBySlug } from "../blog";
 import type { ResourceLink } from "../resource-links";
 
-export type Topic = { id: string; title: string; seoTitle: string; description: string; intro: string; links: ResourceLink[] };
+export type Guide = { title: string; url: string; what: string; use: string[]; licence: string; source: string };
+export type Topic = { id: string; title: string; seoTitle: string; description: string; intro: string; guides?: Guide[]; links: ResourceLink[] };
 export type OwnLink = { href: string; title: string };
 
 export const CHECKED: string = data.checked;
 export const TOPICS = data.topics as Topic[];
 export const topicById = (id: string) => TOPICS.find((t) => t.id === id);
+export const GUIDE_LABELS = { use: "How to use it for a film", licence: "What you may use", source: "Read the terms" };
+
+export function linkGroups(t: Topic) {
+  const named = [...new Set(t.links.flatMap((l) => l.group ?? []))];
+  if (!named.length) return [{ title: `${t.links.length} links`, links: t.links }];
+  return named.map((title) => ({ title, links: t.links.filter((l) => l.group === title) }));
+}
+
 export const topicPath = (id: string) => `/resources/${id}`;
 
 const page = (href: string, title: string): OwnLink => ({ href, title });
@@ -16,6 +25,7 @@ const TEMPLATES = page("/templates", "Video templates");
 const COMPONENTS = page("/video-components", "Video components");
 
 const PAGES: Record<string, OwnLink[]> = {
+  "cool-websites": [page("/inspiration", "Motion video inspiration"), TEMPLATES, COMPONENTS],
   "easing-and-springs": [page("/easing", "Easing curves"), page("/springs", "Spring presets"), COMPONENTS],
   "web-animation": [COMPONENTS, TEMPLATES, page("/docs", "Docs")],
   "video-from-code": [page("/programmatic-video-editing", "Edit video with code"), page("/remotion-alternatives", "Remotion alternatives"), TEMPLATES],
@@ -36,6 +46,7 @@ const PAGES: Record<string, OwnLink[]> = {
 };
 
 const POSTS: Record<string, string[]> = {
+  "cool-websites": ["transitions", "real-lens"],
   "easing-and-springs": ["easing", "seekable-css"],
   "web-animation": ["css-animation-to-video", "svg-animation-to-mp4", "canvas-to-video"],
   "video-from-code": ["programmatic-video-javascript", "html-over-json"],
