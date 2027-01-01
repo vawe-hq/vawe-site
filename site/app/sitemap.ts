@@ -2,7 +2,8 @@ import type { MetadataRoute } from "next";
 import pages from "../lib/site-pages.json";
 import lastmod from "../lib/lastmod.json";
 import { MOVES, clip, type Move } from "../lib/moves";
-import { TEMPLATES } from "../lib/templates";
+import { TEMPLATES, templateFiles } from "../lib/templates";
+import { pageFilm } from "../lib/page-film";
 import { CHECKED, TOPICS, topicPath } from "../lib/content/resource-topics";
 import { EASES } from "../lib/easing";
 import { SPRINGS } from "../lib/springs";
@@ -17,7 +18,7 @@ import { SITE_URL } from "../lib/site";
  * routes, scripts/site/moves.mjs for moves). A post's is its `updated` date (else its date), and /blog's is the
  * newest post's. A route with no known date gets none: Google ignores a lastmod that is always "now",
  * so a missing one is better than a made-up one. Google ignores changefreq and priority, so they are
- * not emitted. A move with a clip also carries a <video:video> entry (Next's `videos` field), so there is
+ * not emitted. A move with a clip, a template and a page that shows one of our own films also carry a <video:video> entry (Next's `videos` field), so there is
  * no second sitemap.
  */
 
@@ -29,26 +30,36 @@ const dates = lastmod as Record<string, string>;
 export const revalidate = 3600;
 
 // The same plain URLs the page's VideoObject names (no ?v= hash), whole seconds as the sitemap wants.
-function moveVideos(m: Move) {
-  if (!m.clipHash) return undefined;
-  const files = clip(m);
+function video(v: { title: string; description: string; poster: string; mp4: string; seconds?: number | null }) {
   return [
     {
-      title: m.title,
-      description: m.use,
-      thumbnail_loc: `${SITE_URL}${files.posterHd.split("?")[0]}`,
-      content_loc: `${SITE_URL}${files.mp4.split("?")[0]}`,
-      ...(m.duration ? { duration: Math.max(1, Math.round(m.duration)) } : {}),
+      title: v.title,
+      description: v.description,
+      thumbnail_loc: `${SITE_URL}${v.poster.split("?")[0]}`,
+      content_loc: `${SITE_URL}${v.mp4.split("?")[0]}`,
+      ...(v.seconds ? { duration: Math.max(1, Math.round(v.seconds)) } : {}),
       family_friendly: "yes" as const,
     },
   ];
 }
 
+function moveVideos(m: Move) {
+  if (!m.clipHash) return undefined;
+  const files = clip(m);
+  return video({ title: m.title, description: m.use, poster: files.posterHd, mp4: files.mp4, seconds: m.duration });
+}
+
+// A template's film belongs to its own page, so a text page that shows one adds no entry.
+function routeVideos(path: string) {
+  const film = pageFilm(path);
+  return film?.own ? video({ title: film.title, description: film.line, poster: film.poster, mp4: film.mp4, seconds: film.own.length }) : undefined;
+}
+
 function entries(): Entry[] {
   return [
-    ...[...pages.routes, ...pages.docs].map((r) => ({ path: r.path, lastmod: r.path === "/blog" ? latestDate() : dates[r.path] })),
+    ...[...pages.routes, ...pages.docs].map((r) => ({ path: r.path, lastmod: r.path === "/blog" ? latestDate() : dates[r.path], videos: routeVideos(r.path) })),
     ...MOVES.map((m) => ({ path: `/video-components/${m.name}`, lastmod: m.modified, videos: moveVideos(m) })),
-    ...TEMPLATES.map((t) => ({ path: `/templates/${t.id}`, lastmod: dates["/templates"] })),
+    ...TEMPLATES.map((t) => ({ path: `/templates/${t.id}`, lastmod: t.modified ?? dates["/templates"], videos: video({ title: t.title, description: t.summary, ...templateFiles(t), seconds: t.length }) })),
     ...TOPICS.map((t) => ({ path: topicPath(t.id), lastmod: CHECKED })),
     ...EASES.map((e) => ({ path: `/easing/${e.slug}`, lastmod: dates["/easing"] })),
     ...SPRINGS.map((s) => ({ path: `/springs/${s.slug}`, lastmod: dates["/springs"] })),

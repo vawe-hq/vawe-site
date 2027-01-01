@@ -11,6 +11,7 @@ import { fileURLToPath } from 'node:url';
 import { clipHash } from '../../vendor/vawe/harness/lib/clip-hash.mjs';
 import { slotListProblem } from '../../vendor/vawe/harness/lib/template-slots.mjs';
 import { templateImportProblems } from '../../vendor/vawe/harness/lib/template-imports.mjs';
+import { firstCommitDate, lastCommitDate } from './last-commit.mjs';
 import { vaweDirIfPresent } from './vawe-dir.mjs';
 import { zip } from './zip.mjs';
 
@@ -82,6 +83,14 @@ function writeIfChanged(file, data) {
   fs.writeFileSync(file, data);
 }
 
+// A date already in templates.json stays: `published` for good, `modified` until the preview or the zip changes.
+function datesOf(folder, card, before) {
+  const same = before?.hash === card.hash && before?.zip?.hash === card.zip.hash;
+  const published = before?.published ?? firstCommitDate(path.join(folder, 'preview.mp4'));
+  const modified = (same && before.modified) || lastCommitDate(folder);
+  return { ...(published ? { published } : {}), ...(modified ? { modified } : {}) };
+}
+
 // Listed ids first, in the list's order; the rest keep their order (free by name, then Pro).
 function inOrder(cards, order) {
   const rank = (c) => (order.includes(c.id) ? order.indexOf(c.id) : order.length);
@@ -105,6 +114,8 @@ export function buildTemplates({ root, vaweDir = root }) {
     : [];
   const pro = fs.existsSync(proFile) ? readJson(proFile) : [];
 
+  const before = new Map((fs.existsSync(dataFile) ? readJson(dataFile).templates : []).map((t) => [t.id, t]));
+
   const cards = [];
   fs.mkdirSync(outDir, { recursive: true });
   for (const dir of free) {
@@ -124,14 +135,15 @@ export function buildTemplates({ root, vaweDir = root }) {
     writeIfChanged(path.join(outDir, `${card.id}.zip`), archive);
     const briefFile = path.join(folder, 'brief.md');
     const style = fs.existsSync(briefFile) ? styleOf(fs.readFileSync(briefFile, 'utf8')) : null;
-    cards.push({
+    const built = {
       ...pick(card),
       ...(style ? { style } : {}),
       hash: clipHash(path.join(folder, 'preview.mp4')),
       hasSource: true,
       previewBytes: fs.statSync(path.join(folder, 'preview.mp4')).size,
       zip: { bytes: archive.length, hash: createHash('sha256').update(archive).digest('hex').slice(0, 8) },
-    });
+    };
+    cards.push({ ...built, ...datesOf(folder, built, before.get(card.id)) });
   }
   for (const card of pro) {
     check(card, `site/lib/templates-pro.json (${card.id})`);

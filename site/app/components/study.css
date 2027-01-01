@@ -52,6 +52,8 @@
 .tfacts{margin-top:var(--sp-3);padding:var(--sp-panel);background:var(--surface);border-radius:var(--r);box-shadow:var(--ring)}
 .tfacts > h2{font-size:var(--fs-panel);font-weight:var(--fw-head);letter-spacing:var(--track-head);line-height:var(--lh-head)}
 .tfacts ul{margin-top:var(--sp-4);padding-left:1.1em;color:var(--ink-2);line-height:var(--lh-body);display:grid;gap:var(--sp-2);max-width:var(--measure)}
+.tfacts > div{margin-top:var(--sp-5)}
+.tfacts li a{color:var(--ink);text-decoration:underline;text-underline-offset:2px;text-decoration-skip-ink:auto}
 .tfacts > p{color:var(--ink-2);margin-top:var(--sp-3);max-width:var(--measure);line-height:var(--lh-body)}
 .srcs{margin-top:var(--sp-3);display:flex;flex-wrap:wrap;gap:0 var(--sp-5);font-family:var(--font-mono),monospace;font-size:var(--fs-code)}
 .srcs a{display:inline-flex;align-items:center;min-height:var(--hit);color:var(--muted);text-decoration:underline;text-underline-offset:3px;text-decoration-skip-ink:auto;overflow-wrap:anywhere;transition:color var(--dur-hover) var(--ease-out)}

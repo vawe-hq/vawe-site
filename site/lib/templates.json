@@ -296,7 +296,9 @@
    "zip": {
     "bytes": 2410283,
     "hash": "89b344e6"
-   }
+   },
+   "published": "2026-12-29",
+   "modified": "2026-12-30"
   },
   {
    "id": "domino-run",
@@ -380,7 +382,9 @@
    "zip": {
     "bytes": 63457,
     "hash": "84ef97e4"
-   }
+   },
+   "published": "2026-12-29",
+   "modified": "2026-12-29"
   },
   {
    "id": "patent-drawing",
@@ -482,7 +486,9 @@
    "zip": {
     "bytes": 172376,
     "hash": "21062e48"
-   }
+   },
+   "published": "2026-12-28",
+   "modified": "2026-12-30"
   },
   {
    "id": "late-night-ident",
@@ -573,7 +579,9 @@
    "zip": {
     "bytes": 118299,
     "hash": "92cf596d"
-   }
+   },
+   "published": "2026-12-28",
+   "modified": "2026-12-29"
   },
   {
    "id": "cut-paper-titles",
@@ -669,7 +677,9 @@
    "zip": {
     "bytes": 108588,
     "hash": "6a62d695"
-   }
+   },
+   "published": "2026-12-28",
+   "modified": "2026-12-29"
   },
   {
    "id": "kintsugi-mark",
@@ -753,7 +763,9 @@
    "zip": {
     "bytes": 214541,
     "hash": "2d68e690"
-   }
+   },
+   "published": "2026-12-29",
+   "modified": "2026-12-29"
   },
   {
    "id": "tracking-hud",
@@ -884,7 +896,9 @@
    "zip": {
     "bytes": 117812,
     "hash": "86f52430"
-   }
+   },
+   "published": "2026-12-30",
+   "modified": "2026-12-30"
   },
   {
    "id": "transit-roadmap",
@@ -998,7 +1012,9 @@
    "zip": {
     "bytes": 130912,
     "hash": "cba39e96"
-   }
+   },
+   "published": "2026-12-28",
+   "modified": "2026-12-29"
   },
   {
    "id": "overprint-gig",
@@ -1093,7 +1109,9 @@
    "zip": {
     "bytes": 132238,
     "hash": "66fe4c71"
-   }
+   },
+   "published": "2026-12-28",
+   "modified": "2026-12-29"
   },
   {
    "id": "one-bit-desktop",
@@ -1213,7 +1231,9 @@
    "zip": {
     "bytes": 94455,
     "hash": "827e4cd6"
-   }
+   },
+   "published": "2026-12-28",
+   "modified": "2026-12-29"
   },
   {
    "id": "flap-board",
@@ -1333,7 +1353,9 @@
    "zip": {
     "bytes": 137863,
     "hash": "7bad1691"
-   }
+   },
+   "published": "2026-12-28",
+   "modified": "2026-12-29"
   },
   {
    "id": "torn-paper-story",
@@ -1454,7 +1476,9 @@
    "zip": {
     "bytes": 235182,
     "hash": "5eca5abf"
-   }
+   },
+   "published": "2026-12-28",
+   "modified": "2026-12-29"
   },
   {
    "id": "radiant-lines",
@@ -1513,7 +1537,9 @@
    "zip": {
     "bytes": 90684,
     "hash": "0c1feaca"
-   }
+   },
+   "published": "2026-12-29",
+   "modified": "2026-12-29"
   },
   {
    "id": "matchbox-mark",
@@ -1601,7 +1627,9 @@
    "zip": {
     "bytes": 142156,
     "hash": "af9cf278"
-   }
+   },
+   "published": "2026-12-28",
+   "modified": "2026-12-29"
   },
   {
    "id": "colour-sting",
@@ -1696,7 +1724,9 @@
    "zip": {
     "bytes": 282084,
     "hash": "f98d4e12"
-   }
+   },
+   "published": "2026-12-30",
+   "modified": "2026-12-30"
   },
   {
    "id": "swiss-concert",
@@ -1792,7 +1822,9 @@
    "zip": {
     "bytes": 82117,
     "hash": "a86d03c5"
-   }
+   },
+   "published": "2026-12-28",
+   "modified": "2026-12-29"
   },
   {
    "id": "till-receipt",
@@ -1912,7 +1944,9 @@
    "zip": {
     "bytes": 125204,
     "hash": "66d1d12c"
-   }
+   },
+   "published": "2026-12-28",
+   "modified": "2026-12-29"
   },
   {
    "id": "moth-photogram",
@@ -1996,7 +2030,9 @@
    "zip": {
     "bytes": 230119,
     "hash": "38292eea"
-   }
+   },
+   "published": "2026-12-30",
+   "modified": "2026-12-30"
   },
   {
    "id": "sliced-type",
@@ -2075,7 +2111,9 @@
    "zip": {
     "bytes": 84876,
     "hash": "5dff8ee9"
-   }
+   },
+   "published": "2026-12-28",
+   "modified": "2026-12-29"
   },
   {
    "id": "build-times",
@@ -2207,7 +2245,9 @@
    "zip": {
     "bytes": 159337,
     "hash": "410c9595"
-   }
+   },
+   "published": "2026-12-27",
+   "modified": "2026-12-29"
   },
   {
    "id": "release-notes",
@@ -2489,7 +2529,9 @@
    "zip": {
     "bytes": 155432,
     "hash": "6a4d077b"
-   }
+   },
+   "published": "2026-12-27",
+   "modified": "2026-12-29"
   },
   {
    "id": "terminal-demo",
@@ -2719,7 +2761,9 @@
    "zip": {
     "bytes": 142490,
     "hash": "5f51661f"
-   }
+   },
+   "published": "2026-11-21",
+   "modified": "2026-12-30"
   },
   {
    "id": "one-inbox",
@@ -3008,7 +3052,9 @@
    "zip": {
     "bytes": 217491,
     "hash": "55cd0996"
-   }
+   },
+   "published": "2026-12-27",
+   "modified": "2026-12-29"
   },
   {
    "id": "stat-poster",
@@ -3135,7 +3181,9 @@
    "zip": {
     "bytes": 907201,
     "hash": "0d1688f5"
-   }
+   },
+   "published": "2026-11-29",
+   "modified": "2026-12-30"
   }
  ]
 }

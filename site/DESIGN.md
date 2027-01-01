@@ -650,3 +650,12 @@ Used: `jakubkrehel/better-ui` (image outlines in pure white at 10%, shadow over 
 Desengs: limit details (cards at rest hold clip, number, duration, title and one icon), Jakob (the reference component-index layout), Hick (the filter panel stays
 folded), von Restorff (the accent marks only the playhead, the current frame and the progress), Fitts (the whole card is the link). Rejected:
 "you don't need animations" for the hero, because the playhead is the signal that this page is about video; it is off under reduced motion.
+
+### Changelog and page films (2026-12-31 to 2027-01-01)
+
+`/changelog` (`app/changelog/`, words in `lib/content/changelog.ts`) is on the `.xp` layer: title, one-line lede, a jump link per release, the film of the newest
+release, then one `.tfacts` panel per release with the kinds from keepachangelog.com and the known limits. It has an RSS feed. Footer group Project, not in the header.
+
+`PageFilm` (`.pfilm` in `intent.css`) shows one film on a content page at the panel width. It sits under the page head where the film explains the page, and after the
+table on a comparison page, because the reader came for the table. `lib/films.ts` owns which film goes where; no film is on two pages. Rejected: a tall 9:16 film in
+a wide well, and a film above a comparison table.

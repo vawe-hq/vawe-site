@@ -1,6 +1,7 @@
 import { Header } from "../components/Header";
 import { jsonLdScript, breadcrumbSchema } from "../../lib/schema";
 import { Footer } from "../components/Footer";
+import { PageFilm } from "../components/PageFilm";
 import { pageMetadata } from "../components/seo";
 import { PageTop, Toc } from "../components/Xp";
 import { NextView, SectionView, TableView } from "../components/RichText";
@@ -30,6 +31,8 @@ export default function ShotstackAlternatives() {
             <p className="lead">{C.table.lead}</p>
             <TableView t={C.table.data} />
           </section>
+
+          <PageFilm path={C.path} />
 
           <SectionView s={C.shapes} />
           <SectionView s={C.creatomate} />

@@ -9,7 +9,7 @@ import { pageMetadata } from "../../components/seo";
 import { TEMPLATES, categoryLabel, checkoutUrl, downloadsOf, frameSize, megabytes, newCommand, relatedTemplates, startCommands, slotCommand, templateById, templateFiles, templateSource } from "../../../lib/templates";
 import { templatePrompt } from "../../../lib/prompts";
 import { jsonLdScript } from "../../../lib/schema";
-import { templateBreadcrumbSchema, templateSchema } from "../../../lib/schema-content";
+import { templateBreadcrumbSchema, templateSchema, templateVideoSchema } from "../../../lib/schema-content";
 import { MiscSvg } from "../../video-components/icons";
 import { CopyCommand } from "../CopyCommand";
 import "../../video-components/moves.css";
@@ -40,6 +40,7 @@ export default async function TemplatePage({ params }: Params) {
   const files = templateFiles(t);
   const pro = t.tier === "pro";
   const size = frameSize(t.aspect);
+  const video = templateVideoSchema(t);
   const downloads = [
     ...(pro ? [] : [{ label: "Preview video (mp4)", url: files.mp4, bytes: t.previewBytes, name: `${t.id}.mp4` }]),
     ...(t.zip ? [{ label: "Template folder (zip): page, assets and brief", url: `/templates/${t.id}.zip?v=${t.zip.hash}`, bytes: t.zip.bytes, name: `${t.id}.zip` }] : []),
@@ -49,6 +50,7 @@ export default async function TemplatePage({ params }: Params) {
   return (
     <div className="shell">
       <script type="application/ld+json" dangerouslySetInnerHTML={jsonLdScript(templateSchema(t))} />
+      {video ? <script type="application/ld+json" dangerouslySetInnerHTML={jsonLdScript(video)} /> : null}
       <script type="application/ld+json" dangerouslySetInnerHTML={jsonLdScript(templateBreadcrumbSchema(t))} />
       <Header active="templates" />
       <main className="wrap" id="content" tabIndex={-1}>

@@ -4,6 +4,7 @@ import { Icon } from "../../components/Icon";
 import { PageTop, Sources, Toc } from "../../components/Xp";
 import { NextView } from "../../components/RichText";
 import { Footer } from "../../components/Footer";
+import { PageFilm } from "../../components/PageFilm";
 import { pageMetadata } from "../../components/seo";
 import { jsonLdScript, breadcrumbSchema } from "../../../lib/schema";
 import { MARK_LABEL } from "../../../lib/content/vs";
@@ -99,6 +100,8 @@ export default async function RemotionVsHyperframes({ params }: { params: Promis
               </table>
             </div>
           </section>
+
+          <PageFilm path={C.path} />
 
           <section className="tfacts" id="time">
             <h2>How each one handles time.</h2>

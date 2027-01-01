@@ -131,7 +131,7 @@ const templateItem: Renderer = {
     return {
       title: t.title,
       description: t.summary,
-      updated: dates["/templates"],
+      updated: t.modified ?? dates["/templates"],
       body: [
         table(["Measure", "Value"], [["Tier", t.tier === "pro" ? "Pro" : "Free"], ["Category", categoryLabel(t.category)], ["Length", `${t.length} s`], ["Aspect", t.aspect]]),
         heading(2, "What happens"),

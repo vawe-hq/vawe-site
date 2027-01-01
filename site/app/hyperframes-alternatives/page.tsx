@@ -1,6 +1,7 @@
 import { Header } from "../components/Header";
 import { jsonLdScript, breadcrumbSchema } from "../../lib/schema";
 import { Footer } from "../components/Footer";
+import { PageFilm } from "../components/PageFilm";
 import { pageMetadata } from "../components/seo";
 import { PageTop, Toc } from "../components/Xp";
 import { NextView, TableView } from "../components/RichText";
@@ -37,6 +38,8 @@ export default function HyperframesAlternatives() {
             <h2 className="h2">{C.table.title}</h2>
             <TableView t={C.table.data} scope />
           </section>
+
+          <PageFilm path={C.path} />
 
           <ul className="xp-alts" id="alternatives">
             {C.alternatives.map((a) => (

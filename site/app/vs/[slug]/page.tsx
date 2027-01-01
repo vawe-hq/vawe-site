@@ -5,6 +5,7 @@ import { ChooseLists, RivalTable } from "../../components/HeadToHead";
 import { PageTop, Sources, Toc } from "../../components/Xp";
 import { NextView } from "../../components/RichText";
 import { Footer } from "../../components/Footer";
+import { PageFilm } from "../../components/PageFilm";
 import { pageMetadata } from "../../components/seo";
 import { jsonLdScript, breadcrumbSchema } from "../../../lib/schema";
 import { RIVALS, RIVAL_BY_SLUG, VAWE_SOURCES, vsPage } from "../../../lib/content/vs";
@@ -66,6 +67,8 @@ export default async function Vs({ params }: { params: Promise<{ slug: string }>
             <h2 className="h2" id="table">{c.table.title}</h2>
             <RivalTable r={r} />
           </section>
+
+          <PageFilm path={c.path} />
 
           <section className="tfacts" id="stronger">
             <h2>{c.stronger}</h2>

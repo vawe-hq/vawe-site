@@ -14,6 +14,7 @@ export const RENDERED = [
   "/templates",
   "/templates/[id]",
   "/engine",
+  "/changelog",
   "/easing",
   "/easing/[slug]",
   "/easing/for/[job]",
@@ -57,7 +58,7 @@ export const SKIPPED = [];
 
 // Paths the middleware never rewrites: real files (the move .md files live in public/moves), the
 // docs app and the site-level data files.
-export const MD_EXCLUDED = ["/moves/", "/docs", "/docs-static/", "/api/", "/_next/", "/.well-known/", "/llms.txt", "/llms-full.txt", "/ai.txt", "/robots.txt", "/sitemap.xml", "/rss.xml", "/blog/rss.xml"];
+export const MD_EXCLUDED = ["/moves/", "/docs", "/docs-static/", "/api/", "/_next/", "/.well-known/", "/llms.txt", "/llms-full.txt", "/ai.txt", "/robots.txt", "/sitemap.xml", "/rss.xml", "/blog/rss.xml", "/changelog/rss.xml"];
 
 // "/blog/[slug]" against "/blog/my-post": the params, or null.
 export function matchPattern(pattern, path) {

@@ -27,6 +27,8 @@ export type Template = {
   hasSource: boolean;
   previewBytes?: number;
   zip?: { bytes: number; hash: string };
+  published?: string;
+  modified?: string;
 };
 export type TemplateCard = Pick<Template, "id" | "title" | "summary" | "category" | "tier" | "length" | "aspect" | "hash">;
 export type Category = { id: string; label: string };

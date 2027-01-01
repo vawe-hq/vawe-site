@@ -86,6 +86,7 @@ npx vawe ship films/my-film/page.html`,
     related: [
       { href: "/determinism", label: "Why the same page gives the same frames" },
       { href: "/ai-agents", label: "Let an agent write the page" },
+      { href: "/changelog", label: "What is new in each release" },
     ],
   } as NextBlock,
 };

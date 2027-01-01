@@ -7,6 +7,8 @@ import { moveSeoDescription } from "./move-seo";
 import { groupPath } from "./content/move-groups";
 import { FAQ, faqText, type FaqItem } from "./faq";
 import { ORG_REF, breadcrumbSchema } from "./schema";
+import type { Film } from "./films";
+import { filmFiles } from "./page-film";
 import { INSPIRATION, INSPIRATION_PATH } from "./inspiration";
 
 const SITE_URL = "https://vawe.dev";
@@ -89,21 +91,43 @@ export function templateBreadcrumbSchema(t: Template) {
   ]);
 }
 
-export function videoObjectSchema(m: Move) {
-  const files = clip(m);
+type VideoFacts = { name: string; description: string; poster: string; mp4: string; published: string; seconds?: number | null };
+
+function videoSchema(v: VideoFacts) {
   return {
     "@context": "https://schema.org",
     "@type": "VideoObject",
-    name: `${m.title}: motion graphics video component`,
-    description: moveSeoDescription(m),
-    thumbnailUrl: [absolute(files.posterHd)],
-    contentUrl: absolute(files.mp4),
-    uploadDate: isoDateTime(m.clipDate ?? m.published),
-    ...(m.duration ? { duration: isoDuration(m.duration) } : {}),
+    name: v.name,
+    description: v.description,
+    thumbnailUrl: [absolute(v.poster)],
+    contentUrl: absolute(v.mp4),
+    uploadDate: isoDateTime(v.published),
+    ...(v.seconds ? { duration: isoDuration(v.seconds) } : {}),
     isFamilyFriendly: true,
     inLanguage: "en",
     publisher,
   };
+}
+
+export function videoObjectSchema(m: Move) {
+  const files = clip(m);
+  return videoSchema({
+    name: `${m.title}: motion graphics video component`,
+    description: moveSeoDescription(m),
+    poster: files.posterHd,
+    mp4: files.mp4,
+    published: m.clipDate ?? m.published,
+    seconds: m.duration,
+  });
+}
+
+export const filmVideoSchema = (f: Film) => videoSchema({ name: f.title, description: f.line, ...filmFiles(f), published: f.published, seconds: f.length });
+
+// Google requires uploadDate, so a template with no known date gets no VideoObject.
+export function templateVideoSchema(t: Template) {
+  if (!t.published) return null;
+  const { poster, mp4 } = templateFiles(t);
+  return videoSchema({ name: `${t.title}: video template`, description: t.summary, poster, mp4, published: t.published, seconds: t.length });
 }
 
 export function techArticleSchema(m: Move) {

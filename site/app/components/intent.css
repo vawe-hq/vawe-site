@@ -39,6 +39,13 @@
 .isec-cols .xp-list li:last-child{border-bottom:0}
 @media (max-width:640px){ .isec-cols .xp-list{grid-template-columns:minmax(0,1fr)} }
 
+/* One film on a content page: under the page head, or after the table on a comparison page. */
+.pfilm{margin:var(--sp-6) 0}
+.pfilm-stage{background:var(--surface);border-radius:var(--r);box-shadow:var(--ring);overflow:hidden}
+.pfilm video{display:block;width:100%;aspect-ratio:var(--frame)}
+.pfilm figcaption{margin-top:var(--sp-3);color:var(--muted);font-size:var(--fs-ui);line-height:var(--lh-ui)}
+.pfilm figcaption a{color:var(--accent)}
+
 /* The page's own next step, and the cross-links between the content pages. */
 .iend{margin-top:var(--sp-3);padding:var(--sp-panel);background:var(--surface);border-radius:var(--r);box-shadow:var(--ring)}
 .iend .h2{max-width:24ch}

@@ -372,6 +372,13 @@
       "label": "Blog"
     },
     {
+      "path": "/changelog",
+      "priority": 0.7,
+      "changeFrequency": "weekly",
+      "group": "project",
+      "label": "Changelog"
+    },
+    {
       "path": "/about",
       "priority": 0.6,
       "changeFrequency": "monthly",

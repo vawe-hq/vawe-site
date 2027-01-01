@@ -1,6 +1,7 @@
 import { Header } from "../components/Header";
 import { jsonLdScript, breadcrumbSchema } from "../../lib/schema";
 import { Footer } from "../components/Footer";
+import { PageFilm } from "../components/PageFilm";
 import { pageMetadata } from "../components/seo";
 import { PageTop, Toc } from "../components/Xp";
 import { NextView, SectionView } from "../components/RichText";
@@ -22,6 +23,8 @@ export default function Engine() {
             <p>{C.lede}</p>
             <Toc items={C.toc} />
           </section>
+
+          <PageFilm path={C.path} />
 
           {C.sections.map((s) => (
             <SectionView key={s.id} s={s} />

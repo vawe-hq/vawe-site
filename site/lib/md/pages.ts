@@ -2,6 +2,7 @@ import lastmod from "../lastmod.json";
 import { ABOUT } from "../content/about";
 import { ALT_EVIDENCE } from "../content/alt-evidence";
 import { DETERMINISM } from "../content/determinism";
+import { CHANGELOG, RELEASES, releaseName, releaseUrl, type Release } from "../content/changelog";
 import { ENGINE } from "../content/engine";
 import { FEATURES, FEATURES_BARS, FEATURES_SESSION } from "../content/features";
 import { HOME } from "../content/home";
@@ -27,6 +28,7 @@ import { HOW_TOS, HOW_TO_BY_SLUG, HOW_TO_HUB, howToPath, type HowTo } from "../c
 import type { Block, NextBlock, Para, Section, Table } from "../content/types";
 import { FAQ } from "../faq";
 import { PAGE_PROMPTS } from "../prompts";
+import { pageFilm } from "../page-film";
 import { bareTitle, codeBlock, heading, item, link, table } from "./format";
 import type { Doc, Entry, Renderer } from "./registry";
 
@@ -48,7 +50,7 @@ function inline(p: Para): string {
 
 const block = (b: Block) => ("p" in b ? inline(b.p) : b.ol.map((x, i) => `${i + 1}. ${inline(x)}`).join("\n"));
 const cite = (c?: string) => (c ? `Source: ${c}` : "");
-const join = (parts: (string | undefined | false)[]) => parts.filter(Boolean).join("\n\n");
+const join = (parts: (string | undefined | null | false)[]) => parts.filter(Boolean).join("\n\n");
 
 function section(s: { title: string; blocks: Block[]; cite?: string; code?: { label: string; text: string } }, level: 2 | 3 = 2) {
   return join([heading(level, s.title), ...s.blocks.map(block), s.code && `${s.code.label}:\n\n${codeBlock(s.code.text)}`, cite(s.cite)]);
@@ -68,10 +70,15 @@ function nextOf(n: NextBlock) {
 
 const qa = (items: { q: string; a: Para | string }[]) => items.map((x) => `${heading(3, x.q)}\n\n${typeof x.a === "string" ? x.a : inline(x.a)}`).join("\n\n");
 
+function watch(path: string) {
+  const f = pageFilm(path);
+  return f && `Watch: ${link(f.title, f.mp4.split("?")[0])}. ${f.line} ${link(f.link.label, f.link.href)}.`;
+}
+
 function doc(path: string, title: string, meta: { description: string }, body: (string | undefined | false)[], next?: NextBlock): Doc {
   const n = next && nextOf(next);
   const prompt = PAGE_PROMPTS[path] && join([heading(2, "Copy this prompt into your agent"), codeBlock(PAGE_PROMPTS[path])]);
-  return { title, description: meta.description, updated: dates[path], body: join([body[0], prompt, ...body.slice(1), n?.body]), related: n?.related };
+  return { title, description: meta.description, updated: dates[path], body: join([body[0], watch(path), prompt, ...body.slice(1), n?.body]), related: n?.related };
 }
 
 const entry = (path: string, meta: { title: string; description: string }, kind: Entry["kind"] = "page"): Entry => ({ path, title: bareTitle(meta.title), description: meta.description, kind, full: true });
@@ -153,6 +160,19 @@ const resourceTopic: Renderer = {
 
 const engine = single(ENGINE.path, ENGINE.meta, () =>
   doc(ENGINE.path, ENGINE.h1, ENGINE.meta, [ENGINE.lede, ...ENGINE.sections.map((s) => section(s))], ENGINE.next),
+);
+
+const release = (r: Release) =>
+  join([
+    heading(2, `${releaseName(r)}, ${r.date}`),
+    r.summary,
+    ...r.changes.map((c) => join([heading(3, c.kind), c.items.map((i) => `- ${inline(i)}`).join("\n")])),
+    codeBlock(r.install, "sh"),
+    link(`${r.version} on GitHub`, releaseUrl(r)),
+  ]);
+
+const changelog = single(CHANGELOG.path, CHANGELOG.meta, () =>
+  doc(CHANGELOG.path, CHANGELOG.h1, CHANGELOG.meta, [CHANGELOG.lede, ...RELEASES.map(release)], CHANGELOG.next),
 );
 
 const about = single(ABOUT.path, ABOUT.meta, () =>
@@ -346,6 +366,7 @@ function vsDoc(r: Rival): Doc {
     body: join([
       r.intro,
       v.note,
+      watch(v.path),
       join([heading(2, v.what), r.what]),
       join([heading(2, v.chooseLabel), heading(3, v.chooseThem), bullets(r.chooseThem), heading(3, v.choosevawe), bullets(r.choosevawe)]),
       join([heading(2, v.table.title.replace(/\.$/, "")), table([v.table.feature, r.name, "vawe"], r.rows.map((x) => [x.feature, x.them, x.vawe]))]),
@@ -377,6 +398,7 @@ function compareDoc(): Doc {
     body: join([
       c.intro,
       c.note,
+      watch(c.path),
       join([heading(2, "Which one to choose"), ...c.choose.map((x) => join([heading(3, `Choose ${x.name} when`), bullets(x.items)]))]),
       join([heading(2, "Side by side"), table(["feature", "Remotion", "HyperFrames", "vawe"], c.rows.map((x) => [x.feature, cell(x.remotion), cell(x.hyperframes), cell(x.vawe)]))]),
       join([heading(2, "How each one handles time"), ...c.time.map((t) => `**${t.name}.** ${t.text}`)]),
@@ -468,6 +490,7 @@ export const CONTENT_RENDERERS: Record<string, Renderer> = {
   "/resources": resources,
   "/resources/[topic]": resourceTopic,
   "/engine": engine,
+  "/changelog": changelog,
   "/about": about,
   "/determinism": determinism,
   "/problems": problems,
