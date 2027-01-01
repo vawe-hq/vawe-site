@@ -1,20 +1,15 @@
 // The outbound link topics of /resources. The links are data (lib/resources.json); the pages of ours that help with a topic are chosen here.
 import data from "../resources.json";
 import { postBySlug } from "../blog";
+import type { ResourceLink } from "../resource-links";
 
-export type ResourceLink = { title: string; url: string; line: string; kind: string; cost: string; licence: string | null };
 export type Topic = { id: string; title: string; seoTitle: string; description: string; intro: string; links: ResourceLink[] };
 export type OwnLink = { href: string; title: string };
 
 export const CHECKED: string = data.checked;
-export const TOPICS: Topic[] = data.topics;
+export const TOPICS = data.topics as Topic[];
 export const topicById = (id: string) => TOPICS.find((t) => t.id === id);
 export const topicPath = (id: string) => `/resources/${id}`;
-
-export const domainOf = (url: string) => new URL(url).hostname.replace(/^www\./, "");
-
-// "unknown" means nobody found a price, so the page says nothing.
-export const facts = (l: ResourceLink) => [l.kind, l.cost === "unknown" ? null : l.cost, l.licence].filter(Boolean).join(" · ");
 
 const page = (href: string, title: string): OwnLink => ({ href, title });
 const TEMPLATES = page("/templates", "Video templates");
@@ -30,6 +25,13 @@ const PAGES: Record<string, OwnLink[]> = {
   "colour-and-gradients": [TEMPLATES, page("/features", "Features")],
   "shaders-and-webgl": [page("/engine", "Native engine"), COMPONENTS],
   "3d-assets-and-textures": [TEMPLATES],
+  "footage-and-photos": [TEMPLATES, page("/edit-video-with-claude-code", "Edit video with Claude Code")],
+  "illustrations-and-icons": [COMPONENTS, TEMPLATES],
+  "characters-and-motion-capture": [TEMPLATES, page("/engine", "Native engine")],
+  "effects-and-transitions": [COMPONENTS, TEMPLATES],
+  "camera-light-and-film-references": [page("/inspiration", "Motion video inspiration"), page("/launch-video", "Launch videos"), TEMPLATES],
+  "ai-images-video-and-speech": [page("/agentic-video-editing", "Agentic video editing"), TEMPLATES],
+  "video-editors": [page("/how-to", "How-to guides"), page("/programmatic-video-editing", "Edit video with code")],
   "motion-design-principles-and-inspiration": [page("/inspiration", "Motion video inspiration"), page("/launch-video", "Launch videos"), TEMPLATES],
 };
 
@@ -43,6 +45,9 @@ const POSTS: Record<string, string[]> = {
   "colour-and-gradients": [],
   "shaders-and-webgl": ["threejs-to-mp4"],
   "3d-assets-and-textures": ["threejs-to-mp4", "real-lens"],
+  "characters-and-motion-capture": ["threejs-to-mp4"],
+  "effects-and-transitions": ["transitions"],
+  "camera-light-and-film-references": ["real-lens"],
   "motion-design-principles-and-inspiration": ["transitions", "motion-blur"],
 };
 

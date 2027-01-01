@@ -16,7 +16,8 @@ import { EXPLAINER, PRODUCT_SHOWCASE, type VideoTypePage } from "../content/vide
 import { OPEN, PROBLEMS_PAGE, SOLVED, STATUS_LABEL, type Problem } from "../content/problems";
 import { REMOTION_ALTERNATIVES } from "../content/remotion-alternatives";
 import { RESOURCES, resourceGroups } from "../content/resources";
-import { CHECKED, TOPICS, domainOf, facts, ownLinks, topicById, topicPath } from "../content/resource-topics";
+import { CHECKED, TOPICS, ownLinks, topicById, topicPath } from "../content/resource-topics";
+import { domainOf, facts, marks } from "../resource-links";
 import { ROADMAP } from "../content/roadmap";
 import { COMPARE_REMOTION_HYPERFRAMES as COMPARE } from "../content/compare";
 import { GROUP_PAGES, groupFacts, groupMetaDescription, groupMetaTitle, groupPage, groupPath } from "../content/move-groups";
@@ -150,7 +151,7 @@ const resourceTopic: Renderer = {
       body: join([
         t.intro,
         heading(2, `${t.links.length} links, checked ${CHECKED}`),
-        t.links.map((l) => `- [${l.title}](${l.url}): ${l.line} (${domainOf(l.url)}; ${facts(l)})`).join("\n"),
+        t.links.map((l) => `- [${l.title}](${l.url}): ${l.line} (${[domainOf(l.url), facts(l), ...marks(l)].join("; ")})`).join("\n"),
         heading(2, "On vawe.dev"),
         ownLinks(t.id).map((l) => item(l.title, l.href)).join("\n"),
       ]),

@@ -1,8 +1,10 @@
 {
   "order": [
-    "studio-reel", "domino-run", "patent-drawing", "late-night-ident", "cut-paper-titles", "kintsugi-mark", "tracking-hud", "transit-roadmap",
-    "overprint-gig", "one-bit-desktop", "flap-board", "torn-paper-story", "radiant-lines", "matchbox-mark", "colour-sting",
-    "swiss-concert", "till-receipt", "moth-photogram", "sliced-type", "build-times", "release-notes",
+    "pink-desktop", "open-museum", "field-recorder", "studio-reel", "domino-run", "patent-drawing", "late-night-ident", "swap-field",
+    "cut-paper-titles", "kintsugi-mark", "tracking-hud", "bottle-wheel", "transit-roadmap", "washing-line-lyrics",
+    "overprint-gig", "one-bit-desktop", "crowd-word", "flap-board", "torn-paper-story", "one-line-route", "radiant-lines", "matchbox-mark",
+    "track-card", "colour-sting", "swiss-concert", "shopfront-repaint", "till-receipt", "key-letters", "moth-photogram", "read-along",
+    "sliced-type", "tile-steps", "build-times", "fruit-sticker-sale", "release-notes",
     "terminal-demo", "one-inbox", "stat-poster"
   ],
   "hidden": {}

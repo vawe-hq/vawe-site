@@ -1,6 +1,1205 @@
 {
- "checked": "2026-12-29",
+ "checked": "2027-01-01",
  "topics": [
+  {
+   "id": "footage-and-photos",
+   "title": "Footage and photos",
+   "seoTitle": "Free stock footage and photos for video",
+   "description": "Free clips, photos and museum art, with what each licence lets you do in a video and in a template.",
+   "intro": "Look for the real thing first: the real place, the real object, the real hand. One true clip does more for a film than ten stock smiles. Most of these sites let you use a clip inside your video but not hand the file on, so read the two marks before you put a clip in a template or a public repo. CC0 and public domain files are the only ones you can treat as your own.",
+   "links": [
+    {
+     "title": "Pexels videos",
+     "url": "https://www.pexels.com/videos/",
+     "line": "A large free library of clips and photos, good for a first search.",
+     "kind": "assets",
+     "cost": "free",
+     "licence": "Pexels License (no resale of unaltered files)",
+     "inVideo": "yes",
+     "shareFile": "no"
+    },
+    {
+     "title": "Pixabay videos",
+     "url": "https://pixabay.com/videos/",
+     "line": "Free clips, photos and vectors from many makers.",
+     "kind": "assets",
+     "cost": "free",
+     "licence": "Pixabay Content License (no resale of unaltered files)",
+     "inVideo": "yes",
+     "shareFile": "no"
+    },
+    {
+     "title": "Coverr",
+     "url": "https://coverr.co/",
+     "line": "Short calm clips that work as a background. Downloads from the site need no credit.",
+     "kind": "assets",
+     "cost": "freemium",
+     "licence": "Coverr licence",
+     "inVideo": "yes",
+     "shareFile": "no"
+    },
+    {
+     "title": "Unsplash",
+     "url": "https://unsplash.com/",
+     "line": "Strong single photos for stills, cut-outs and textures.",
+     "kind": "assets",
+     "cost": "freemium",
+     "licence": "Unsplash License",
+     "inVideo": "yes",
+     "shareFile": "no"
+    },
+    {
+     "title": "Mixkit stock video",
+     "url": "https://mixkit.co/free-stock-video/",
+     "line": "Free clips by subject. Some are marked Restricted, which rules out commercial use.",
+     "kind": "assets",
+     "cost": "free",
+     "licence": "Mixkit Free or Restricted licence, set per clip",
+     "inVideo": "check",
+     "shareFile": "no"
+    },
+    {
+     "title": "The Met Open Access",
+     "url": "https://www.metmuseum.org/hubs/open-access",
+     "line": "More than 492,000 images of art you can crop, cut out and animate.",
+     "kind": "assets",
+     "cost": "free",
+     "licence": "CC0 for works marked Open Access",
+     "inVideo": "yes",
+     "shareFile": "yes"
+    },
+    {
+     "title": "StockSnap",
+     "url": "https://stocksnap.io/",
+     "line": "General stock photos with no strings.",
+     "kind": "assets",
+     "cost": "free",
+     "licence": "CC0",
+     "inVideo": "yes",
+     "shareFile": "yes"
+    },
+    {
+     "title": "Wikimedia Commons",
+     "url": "https://commons.wikimedia.org/",
+     "line": "The place for one exact subject: a machine, a bird, a street in 1950.",
+     "kind": "assets",
+     "cost": "free",
+     "licence": "Set per file; CC0 and public domain need no credit",
+     "inVideo": "check",
+     "shareFile": "check"
+    },
+    {
+     "title": "Openverse",
+     "url": "https://openverse.org/",
+     "line": "One search over 800 million open images and sounds.",
+     "kind": "assets",
+     "cost": "free",
+     "licence": "Set per item; check it at the source",
+     "inVideo": "check",
+     "shareFile": "check"
+    },
+    {
+     "title": "ESO videos",
+     "url": "https://www.eso.org/public/videos/",
+     "line": "Real night skies and telescopes in high resolution.",
+     "kind": "assets",
+     "cost": "free",
+     "licence": "CC BY 4.0, with the credit visible in the video",
+     "inVideo": "yes",
+     "shareFile": "yes"
+    },
+    {
+     "title": "Prelinger collection",
+     "url": "https://archive.org/details/prelinger",
+     "line": "Old adverts, school films and home movies from the last century.",
+     "kind": "assets",
+     "cost": "free",
+     "licence": "Set per film",
+     "inVideo": "check",
+     "shareFile": "check"
+    }
+   ]
+  },
+  {
+   "id": "sound-and-music",
+   "title": "Sound effects and music",
+   "seoTitle": "Free sound effects and music with clear licences",
+   "description": "Where to get clicks, whooshes and music for your video, and what each licence allows.",
+   "intro": "Read the licence on the file, not the badge on the site. CC0 needs no credit. CC BY needs a credit you can actually show. NC terms rule out most product and launch videos. Libraries that mix user uploads can differ from track to track, so save a note of the page and licence next to each file. Then use fewer sounds than you want: one soft click on a key moment reads better than a whoosh on every move.",
+   "links": [
+    {
+     "title": "vawe sounds",
+     "url": "https://github.com/vawe-hq/vawe/tree/main/sounds",
+     "line": "The effects vawe uses by name: the Wyzowl kit and more, in one folder to download.",
+     "kind": "assets",
+     "cost": "free",
+     "licence": "CC0",
+     "inVideo": "yes",
+     "shareFile": "yes"
+    },
+    {
+     "title": "SFX Kit by Wyzowl",
+     "url": "https://github.com/wyzowl/sfx-kit",
+     "line": "320 sound effects named by what they do. They come with vawe.",
+     "kind": "assets",
+     "cost": "free",
+     "licence": "CC0",
+     "inVideo": "yes",
+     "shareFile": "yes"
+    },
+    {
+     "title": "Kenney Interface Sounds",
+     "url": "https://kenney.nl/assets/interface-sounds",
+     "line": "A small CC0 pack of clicks and confirms that suits UI demos.",
+     "kind": "assets",
+     "cost": "free",
+     "licence": "CC0",
+     "inVideo": "yes",
+     "shareFile": "yes"
+    },
+    {
+     "title": "Freesound",
+     "url": "https://freesound.org/help/faq/",
+     "line": "A huge library with three licences; filter to CC0 to skip credits.",
+     "kind": "assets",
+     "cost": "free",
+     "licence": "CC0, CC BY 4.0 or CC BY-NC 4.0, chosen per sound",
+     "inVideo": "check",
+     "shareFile": "check"
+    },
+    {
+     "title": "Mixkit sound effects",
+     "url": "https://mixkit.co/free-sound-effects/",
+     "line": "Ready whooshes, hits and ambience, sorted by category.",
+     "kind": "assets",
+     "cost": "free",
+     "licence": "Mixkit Sound Effects Free License (commercial and personal projects, no attribution)",
+     "inVideo": "yes",
+     "shareFile": "no"
+    },
+    {
+     "title": "Mixkit stock music",
+     "url": "https://mixkit.co/free-stock-music/",
+     "line": "Background tracks by mood for a quick first cut.",
+     "kind": "assets",
+     "cost": "free",
+     "licence": "Mixkit Stock Music Free License (royalty free, no attribution)",
+     "inVideo": "check",
+     "shareFile": "no"
+    },
+    {
+     "title": "Sonniss GameAudioGDC",
+     "url": "https://sonniss.com/gameaudiogdc/",
+     "line": "Large yearly bundles of professionally recorded effects.",
+     "kind": "assets",
+     "cost": "free",
+     "licence": "Royalty free and commercially usable; no attribution required",
+     "inVideo": "yes",
+     "shareFile": "no"
+    },
+    {
+     "title": "Incompetech music FAQ",
+     "url": "https://incompetech.com/music/royalty-free/faq.html",
+     "line": "Kevin MacLeod's catalogue, with plain answers on how to credit it in a video.",
+     "kind": "assets",
+     "cost": "freemium",
+     "licence": "Creative Commons: By Attribution 4.0 (paid licence without credit)",
+     "inVideo": "yes",
+     "shareFile": "yes"
+    },
+    {
+     "title": "jsfxr",
+     "url": "https://sfxr.me/",
+     "line": "Generate retro blips and coins and export them as WAV.",
+     "kind": "tool",
+     "cost": "freemium",
+     "licence": null,
+     "inVideo": "yes",
+     "shareFile": "yes"
+    },
+    {
+     "title": "Cuelume",
+     "url": "https://cuelume.dev/",
+     "line": "Interaction sounds synthesised with Web Audio, so there are no files to ship.",
+     "kind": "library",
+     "cost": "free",
+     "licence": "MIT licensed"
+    },
+    {
+     "title": "Legal Music For Videos (Creative Commons)",
+     "url": "https://creativecommons.org/legalmusicforvideos/",
+     "line": "Explains which CC licences let you put a song under your video.",
+     "kind": "article",
+     "cost": "free",
+     "licence": null
+    },
+    {
+     "title": "BBC Sound Effects licensing",
+     "url": "https://sound-effects.bbcrewind.co.uk/licensing",
+     "line": "Archive recordings from the BBC. Commercial use needs permission.",
+     "kind": "reference",
+     "cost": "freemium",
+     "licence": "Free for non-commercial, personal or research purposes",
+     "inVideo": "no",
+     "shareFile": "no"
+    },
+    {
+     "title": "ZzFX",
+     "url": "https://github.com/KilledByAPixel/ZzFX",
+     "line": "Tiny blips and hits made by code, with no sound files.",
+     "kind": "library",
+     "cost": "free",
+     "licence": "MIT",
+     "inVideo": "yes",
+     "shareFile": "yes"
+    }
+   ]
+  },
+  {
+   "id": "fonts",
+   "title": "Fonts for video",
+   "seoTitle": "Free fonts for video and motion graphics",
+   "description": "Open source and free-for-commercial-use fonts, variable font guides and the licences behind them.",
+   "intro": "Video is read once, at speed, often on a phone. Choose a face with a large x-height and open shapes for body text, and save the unusual display face for a few large words. A variable font lets you animate weight and width without swapping files. Download the files and load them locally so every render looks the same, and keep the licence file next to them in your project.",
+   "links": [
+    {
+     "title": "Google Fonts FAQ",
+     "url": "https://fonts.google.com/faq",
+     "line": "Confirms the whole library is open source and usable in commercial work.",
+     "kind": "assets",
+     "cost": "free",
+     "licence": "Most common is the SIL Open Font License; some use Apache or Ubuntu"
+    },
+    {
+     "title": "Fontshare licences",
+     "url": "https://www.fontshare.com/licenses/itf-ffl",
+     "line": "Polished free families; check whether yours is closed source or open source.",
+     "kind": "assets",
+     "cost": "free",
+     "licence": "100% free for personal and commercial use (ITF FFL or SIL OFL)",
+     "inVideo": "yes",
+     "shareFile": "no"
+    },
+    {
+     "title": "Fontsource",
+     "url": "https://fontsource.org/",
+     "line": "Install open source fonts from npm and self-host them for repeatable renders.",
+     "kind": "library",
+     "cost": "free",
+     "licence": null,
+     "inVideo": "yes",
+     "shareFile": "yes"
+    },
+    {
+     "title": "Using OFL fonts",
+     "url": "https://openfontlicense.org/how-to-use-ofl-fonts/",
+     "line": "Plain answers on what the most common open font licence lets you do.",
+     "kind": "reference",
+     "cost": "free",
+     "licence": "SIL Open Font License"
+    },
+    {
+     "title": "The League of Moveable Type",
+     "url": "https://www.theleagueofmoveabletype.com/",
+     "line": "An early open source foundry with strong display faces for titles.",
+     "kind": "assets",
+     "cost": "free",
+     "licence": "Open Font License",
+     "inVideo": "yes",
+     "shareFile": "yes"
+    },
+    {
+     "title": "Collletttivo",
+     "url": "https://www.collletttivo.it/",
+     "line": "Open source faces with character, good when a title must not look default.",
+     "kind": "assets",
+     "cost": "unknown",
+     "licence": "Open-Source"
+    },
+    {
+     "title": "UNCUT.wtf",
+     "url": "https://uncut.wtf/",
+     "line": "A catalogue of contemporary typefaces that are free for commercial use.",
+     "kind": "gallery",
+     "cost": "free",
+     "licence": "Free for commercial use"
+    },
+    {
+     "title": "Variable Fonts (v-fonts)",
+     "url": "https://v-fonts.com/",
+     "line": "Try each axis in the browser before you animate it.",
+     "kind": "gallery",
+     "cost": "unknown",
+     "licence": null
+    },
+    {
+     "title": "Variable fonts guide (MDN)",
+     "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_fonts/Variable_fonts_guide",
+     "line": "The CSS needed to drive weight, width, slant and custom axes.",
+     "kind": "reference",
+     "cost": "free",
+     "licence": null
+    },
+    {
+     "title": "Geist",
+     "url": "https://vercel.com/font",
+     "line": "Sans, mono and pixel faces that work well for product and code shots.",
+     "kind": "assets",
+     "cost": "free",
+     "licence": "OFL"
+    },
+    {
+     "title": "Fontjoy",
+     "url": "https://fontjoy.com/",
+     "line": "Press a key and get three fonts that fit together. Lock the one you like.",
+     "kind": "tool",
+     "cost": "free",
+     "licence": "Code MIT; each font has its own licence"
+    }
+   ]
+  },
+  {
+   "id": "colour-and-gradients",
+   "title": "Colour and gradients",
+   "seoTitle": "OKLCH colour and CSS gradient tools for developers",
+   "description": "OKLCH pickers, palette builders and gradient tools that keep colour even and readable on screen.",
+   "intro": "Build the palette in OKLCH: lightness then behaves as it looks, so you can change hue without one colour jumping forward. Keep one background, one text colour and one accent, and check their contrast. Blend gradients in oklab or oklch to avoid a grey middle. Video compression turns long dark gradients into bands, so add a little grain or shorten the range, then look at the encoded file.",
+   "links": [
+    {
+     "title": "OKLCH Color Picker",
+     "url": "https://oklch.com/",
+     "line": "Pick a colour and see at once whether it fits sRGB or needs a wider gamut.",
+     "kind": "tool",
+     "cost": "unknown",
+     "licence": null
+    },
+    {
+     "title": "oklch.fyi",
+     "url": "https://oklch.fyi/",
+     "line": "Builds shade scales with even lightness and converts between formats.",
+     "kind": "tool",
+     "cost": "unknown",
+     "licence": null
+    },
+    {
+     "title": "A perceptual color space (Oklab)",
+     "url": "https://bottosson.github.io/posts/oklab/",
+     "line": "The original write-up of Oklab, with code you can use in a shader.",
+     "kind": "article",
+     "cost": "free",
+     "licence": null
+    },
+    {
+     "title": "CSS HDR Gradients",
+     "url": "https://gradient.style/",
+     "line": "Compare the same gradient across colour spaces and copy the CSS.",
+     "kind": "tool",
+     "cost": "unknown",
+     "licence": null
+    },
+    {
+     "title": "Make Beautiful Gradients in CSS",
+     "url": "https://www.joshwcomeau.com/css/make-beautiful-gradients/",
+     "line": "Shows why gradients go grey in the middle and how to fix it.",
+     "kind": "article",
+     "cost": "unknown",
+     "licence": null
+    },
+    {
+     "title": "Easing Gradients",
+     "url": "https://larsenwork.com/easing-gradients/",
+     "line": "Makes scrims behind titles fade without a visible hard edge.",
+     "kind": "tool",
+     "cost": "unknown",
+     "licence": null
+    },
+    {
+     "title": "Color spaces in CSS (Chrome)",
+     "url": "https://developer.chrome.com/docs/css-ui/access-colors-spaces",
+     "line": "What oklch, P3 and color-mix() give you in the browser that renders your frames.",
+     "kind": "article",
+     "cost": "free",
+     "licence": "Creative Commons Attribution 4.0 (content), Apache 2.0 (code samples)"
+    },
+    {
+     "title": "Leonardo",
+     "url": "https://leonardocolor.io/",
+     "line": "Generates colours from the contrast ratio you need against a background.",
+     "kind": "tool",
+     "cost": "unknown",
+     "licence": null
+    },
+    {
+     "title": "WebAIM Contrast Checker",
+     "url": "https://webaim.org/resources/contrastchecker/",
+     "line": "Check that small on-screen text stays readable against its background.",
+     "kind": "tool",
+     "cost": "unknown",
+     "licence": null
+    },
+    {
+     "title": "Color.js",
+     "url": "https://colorjs.io/",
+     "line": "Convert and interpolate colour in any space when you compute frames in script.",
+     "kind": "library",
+     "cost": "free",
+     "licence": null
+    },
+    {
+     "title": "ColorBrewer",
+     "url": "https://colorbrewer2.org/",
+     "line": "Chart colours that stay readable, also for colour-blind viewers.",
+     "kind": "tool",
+     "cost": "free",
+     "licence": "Apache style, with a credit"
+    },
+    {
+     "title": "Lospec palettes",
+     "url": "https://lospec.com/palette-list",
+     "line": "Small fixed palettes for a pixel or print look.",
+     "kind": "gallery",
+     "cost": "free",
+     "licence": null
+    }
+   ]
+  },
+  {
+   "id": "illustrations-and-icons",
+   "title": "Illustrations and icons",
+   "seoTitle": "Free illustrations and icons to animate",
+   "description": "Drawings, people and icons as SVG or sprites, ready to cut apart and animate in code.",
+   "intro": "An SVG is the easiest thing to animate by code, because every line is an element you can move. Pick one family and stay in it: two icon sets in one film always look like a mistake. Draw the stroke on, move one part, and let the rest hold still.",
+   "links": [
+    {
+     "title": "Lucide",
+     "url": "https://lucide.dev/",
+     "line": "Clean line icons. The strokes draw on well.",
+     "kind": "assets",
+     "cost": "free",
+     "licence": "ISC and MIT",
+     "inVideo": "yes",
+     "shareFile": "yes"
+    },
+    {
+     "title": "Phosphor",
+     "url": "https://phosphoricons.com/",
+     "line": "One icon set in six weights, so an icon can match your type.",
+     "kind": "assets",
+     "cost": "free",
+     "licence": "MIT",
+     "inVideo": "yes",
+     "shareFile": "yes"
+    },
+    {
+     "title": "Open Peeps",
+     "url": "https://openpeeps.com/",
+     "line": "Hand-drawn people in parts: mix heads, bodies and poses.",
+     "kind": "assets",
+     "cost": "free",
+     "licence": "CC0",
+     "inVideo": "yes",
+     "shareFile": "yes"
+    },
+    {
+     "title": "unDraw",
+     "url": "https://undraw.co/",
+     "line": "Flat scenes you can tint to one brand colour.",
+     "kind": "assets",
+     "cost": "free",
+     "licence": "unDraw licence (no packs, no AI training)",
+     "inVideo": "yes",
+     "shareFile": "no"
+    },
+    {
+     "title": "LottieFiles",
+     "url": "https://lottiefiles.com/",
+     "line": "Ready Lottie animations and icons.",
+     "kind": "assets",
+     "cost": "freemium",
+     "licence": null,
+     "inVideo": "check",
+     "shareFile": "check"
+    },
+    {
+     "title": "OpenGameArt",
+     "url": "https://opengameart.org/",
+     "line": "Sprites, tiles and textures for a game look.",
+     "kind": "assets",
+     "cost": "free",
+     "licence": "Set per item: CC0, CC BY, CC BY-SA or GPL",
+     "inVideo": "check",
+     "shareFile": "check"
+    }
+   ]
+  },
+  {
+   "id": "3d-assets-and-textures",
+   "title": "3D models, HDRIs and textures",
+   "seoTitle": "Free CC0 3D models, HDRIs and textures",
+   "description": "Models, lighting environments and textures with clear licences, plus tools to slim them for the web.",
+   "intro": "Light does most of the work: a good HDRI makes a plain object look finished, so start there. Take glTF or GLB files for three.js, and prefer CC0 sources when you cannot show credits. Download the smallest texture size that survives your closest shot, then compress meshes and textures before loading them. A render waits for every asset, and a heavy scene slows every single frame of the export.",
+   "links": [
+    {
+     "title": "Poly Haven",
+     "url": "https://polyhaven.com/license",
+     "line": "HDRIs, textures and models, all free to use for anything.",
+     "kind": "assets",
+     "cost": "free",
+     "licence": "CC0",
+     "inVideo": "yes",
+     "shareFile": "yes"
+    },
+    {
+     "title": "ambientCG",
+     "url": "https://docs.ambientcg.com/license/",
+     "line": "Thousands of PBR materials and environments without attribution.",
+     "kind": "assets",
+     "cost": "free",
+     "licence": "Creative Commons CC0 1.0",
+     "inVideo": "yes",
+     "shareFile": "yes"
+    },
+    {
+     "title": "Quaternius",
+     "url": "https://quaternius.com/faq.html",
+     "line": "Hand-made low poly characters and scenery for stylised scenes.",
+     "kind": "assets",
+     "cost": "free",
+     "licence": "CC0 (each kit lists its licence)",
+     "inVideo": "yes",
+     "shareFile": "check"
+    },
+    {
+     "title": "Kenney 3D assets",
+     "url": "https://kenney.nl/support",
+     "line": "Consistent game kits that make quick isometric scenes.",
+     "kind": "assets",
+     "cost": "free",
+     "licence": "CC0",
+     "inVideo": "yes",
+     "shareFile": "yes"
+    },
+    {
+     "title": "Poly Pizza",
+     "url": "https://poly.pizza/",
+     "line": "Search thousands of low poly models when you need one specific prop.",
+     "kind": "assets",
+     "cost": "free",
+     "licence": null,
+     "inVideo": "check",
+     "shareFile": "check"
+    },
+    {
+     "title": "Texturelabs",
+     "url": "https://texturelabs.org/terms/",
+     "line": "Grain, paper, dust and grunge overlays that take the flatness off a frame.",
+     "kind": "assets",
+     "cost": "free",
+     "licence": "Free for any purpose including commercial work; no redistribution or resale",
+     "inVideo": "yes",
+     "shareFile": "no"
+    },
+    {
+     "title": "NASA 3D Resources",
+     "url": "https://science.nasa.gov/3d-resources/",
+     "line": "Spacecraft and planetary models from the agency itself.",
+     "kind": "assets",
+     "cost": "free",
+     "licence": null,
+     "inVideo": "check",
+     "shareFile": "check"
+    },
+    {
+     "title": "glTF Sample Assets",
+     "url": "https://github.com/KhronosGroup/glTF-Sample-Assets",
+     "line": "Test models that show whether your renderer handles each material feature.",
+     "kind": "assets",
+     "cost": "free",
+     "licence": "Varies per model, including CC0 and CC BY 4.0",
+     "inVideo": "check",
+     "shareFile": "check"
+    },
+    {
+     "title": "glTF Transform",
+     "url": "https://gltf-transform.dev/",
+     "line": "Compress, resize and clean models from the command line or script.",
+     "kind": "tool",
+     "cost": "free",
+     "licence": "MIT License"
+    }
+   ]
+  },
+  {
+   "id": "characters-and-motion-capture",
+   "title": "Characters and motion capture",
+   "seoTitle": "Free character animation and motion capture",
+   "description": "Walks, runs, poses and rigged characters for 3D scenes, and which ones you can ship in a template.",
+   "intro": "A walking person makes a 3D scene feel alive at once, and nobody keys a walk by hand any more. The trap is the licence. Mixamo is fine inside a finished video, but its files cannot sit in a public repo or a template. Use the CC0 packs when other people will copy your project.",
+   "links": [
+    {
+     "title": "Mixamo",
+     "url": "https://www.mixamo.com/",
+     "line": "Upload a character, get a rig, then pick from a big library of moves. Needs a free Adobe ID.",
+     "kind": "assets",
+     "cost": "free",
+     "licence": "Royalty free in your work; no standalone files, no AI training",
+     "inVideo": "yes",
+     "shareFile": "no"
+    },
+    {
+     "title": "Quaternius Universal Animation Library",
+     "url": "https://quaternius.com/packs/universalanimationlibrary.html",
+     "line": "More than 120 human moves in GLB. The safe choice for a template.",
+     "kind": "assets",
+     "cost": "freemium",
+     "licence": "CC0",
+     "inVideo": "yes",
+     "shareFile": "yes"
+    },
+    {
+     "title": "KayKit Adventurers",
+     "url": "https://kaylousberg.itch.io/kaykit-adventurers",
+     "line": "Small stylised heroes, rigged and animated.",
+     "kind": "assets",
+     "cost": "freemium",
+     "licence": "CC0",
+     "inVideo": "yes",
+     "shareFile": "yes"
+    },
+    {
+     "title": "100STYLE",
+     "url": "https://www.ianxmason.com/100style/",
+     "line": "One hundred ways to walk and run, as raw motion capture.",
+     "kind": "assets",
+     "cost": "free",
+     "licence": "CC BY 4.0",
+     "inVideo": "yes",
+     "shareFile": "yes"
+    },
+    {
+     "title": "PoseMy.Art",
+     "url": "https://posemy.art/",
+     "line": "Pose a figure in the browser, then save a picture, a depth map or an OpenPose map.",
+     "kind": "tool",
+     "cost": "freemium",
+     "licence": "Images are fine in commercial work; exported 3D models may not go in apps or software",
+     "inVideo": "yes",
+     "shareFile": "no"
+    },
+    {
+     "title": "Bandai Namco motion dataset",
+     "url": "https://github.com/BandaiNamcoResearchInc/Bandai-Namco-Research-Motiondataset",
+     "line": "Very expressive styled motion, for study and private tests.",
+     "kind": "assets",
+     "cost": "free",
+     "licence": "CC BY-NC 4.0",
+     "inVideo": "no",
+     "shareFile": "no"
+    }
+   ]
+  },
+  {
+   "id": "effects-and-transitions",
+   "title": "Effects and transitions",
+   "seoTitle": "Shader effects and transitions for video",
+   "description": "Ready effects to drop over a scene: glow, grain, glitch, noise and animated grounds, with licences that let you ship them.",
+   "intro": "An effect earns its place when it explains the cut: a page turns because the story does. Pick one for the whole film and use it on the biggest moment. Everything here runs in a page, so you can drive it with the film's own time and get the same frame on every render.",
+   "links": [
+    {
+     "title": "Paper Shaders",
+     "url": "https://github.com/paper-design/shaders",
+     "line": "Polished moving grounds and image filters: mesh, dither, halftone, water.",
+     "kind": "library",
+     "cost": "free",
+     "licence": "Apache 2.0",
+     "inVideo": "yes",
+     "shareFile": "yes"
+    },
+    {
+     "title": "postprocessing",
+     "url": "https://github.com/pmndrs/postprocessing",
+     "line": "Bloom, depth of field, glitch and god rays for three.js.",
+     "kind": "library",
+     "cost": "free",
+     "licence": "Zlib",
+     "inVideo": "yes",
+     "shareFile": "yes"
+    },
+    {
+     "title": "Radiant",
+     "url": "https://github.com/pbakaus/radiant",
+     "line": "A hundred small GLSL pieces: light rays, caustics, auroras.",
+     "kind": "library",
+     "cost": "free",
+     "licence": "MIT",
+     "inVideo": "yes",
+     "shareFile": "yes"
+    },
+    {
+     "title": "FastNoiseLite",
+     "url": "https://github.com/Auburn/FastNoiseLite",
+     "line": "One noise file for many languages. Seeded, so the same frame comes back.",
+     "kind": "library",
+     "cost": "free",
+     "licence": "MIT",
+     "inVideo": "yes",
+     "shareFile": "yes"
+    },
+    {
+     "title": "glsl-noise",
+     "url": "https://github.com/hughsk/glsl-noise",
+     "line": "Simplex and Perlin noise to paste into a shader.",
+     "kind": "library",
+     "cost": "free",
+     "licence": "MIT",
+     "inVideo": "yes",
+     "shareFile": "yes"
+    },
+    {
+     "title": "Theatre.js",
+     "url": "https://github.com/theatre-js/theatre",
+     "line": "A keyframe editor for three.js and DOM scenes.",
+     "kind": "library",
+     "cost": "free",
+     "licence": "Core Apache 2.0, studio AGPL 3.0",
+     "inVideo": "yes",
+     "shareFile": "check"
+    },
+    {
+     "title": "React Bits",
+     "url": "https://github.com/DavidHDev/react-bits",
+     "line": "Text and background effects to study for ideas.",
+     "kind": "library",
+     "cost": "free",
+     "licence": "MIT with the Commons Clause",
+     "inVideo": "yes",
+     "shareFile": "no"
+    }
+   ]
+  },
+  {
+   "id": "shaders-and-webgl",
+   "title": "Shaders and WebGL",
+   "seoTitle": "Learn shaders and WebGL: best resources",
+   "description": "Courses, references and shader collections for backgrounds, transitions and 3D scenes in the browser.",
+   "intro": "Learn fragment shaders first: they alone give you animated backgrounds, grain, distortion and transitions. Add three.js when you need cameras, lights and models. Feed time into the shader as a uniform from your own timeline, never from the clock, so a render can be repeated exactly. Borrowed snippets carry licences that differ widely, including non-commercial ones, so check each before it ships in a client video.",
+   "links": [
+    {
+     "title": "The Book of Shaders",
+     "url": "https://thebookofshaders.com/",
+     "line": "The gentlest start on fragment shaders, with editable examples.",
+     "kind": "course",
+     "cost": "free",
+     "licence": null
+    },
+    {
+     "title": "WebGL2 Fundamentals",
+     "url": "https://webgl2fundamentals.org/",
+     "line": "Explains what the GPU does from first principles, without a framework.",
+     "kind": "course",
+     "cost": "free",
+     "licence": null
+    },
+    {
+     "title": "Inigo Quilez articles",
+     "url": "https://iquilezles.org/articles/",
+     "line": "The maths behind distance fields, noise, smooth blends and procedural colour.",
+     "kind": "reference",
+     "cost": "free",
+     "licence": null
+    },
+    {
+     "title": "2D distance functions",
+     "url": "https://iquilezles.org/articles/distfunctions2d/",
+     "line": "Copy exact formulas to draw crisp shapes, outlines and glows.",
+     "kind": "reference",
+     "cost": "free",
+     "licence": null
+    },
+    {
+     "title": "Three.js Journey",
+     "url": "https://threejs-journey.com/",
+     "line": "A long video course from a first cube to custom shaders.",
+     "kind": "course",
+     "cost": "paid",
+     "licence": null
+    },
+    {
+     "title": "three.js examples",
+     "url": "https://threejs.org/examples/",
+     "line": "Working scenes for most effects, each with source you can read.",
+     "kind": "gallery",
+     "cost": "free",
+     "licence": null
+    },
+    {
+     "title": "The Study of Shaders with React Three Fiber",
+     "url": "https://blog.maximeheckel.com/posts/the-study-of-shaders-with-react-three-fiber/",
+     "line": "Interactive walkthrough of uniforms and varyings in React.",
+     "kind": "article",
+     "cost": "free",
+     "licence": null
+    },
+    {
+     "title": "GL Transitions",
+     "url": "https://gl-transitions.com/",
+     "line": "Hundreds of GLSL scene transitions that all take a single progress value.",
+     "kind": "library",
+     "cost": "free",
+     "licence": "Free to use in your web page, your app or your video editor",
+     "inVideo": "yes",
+     "shareFile": "yes"
+    },
+    {
+     "title": "LYGIA",
+     "url": "https://github.com/patriciogonzalezvivo/lygia",
+     "line": "Reusable shader functions; commercial use needs a sponsor or paid licence.",
+     "kind": "library",
+     "cost": "freemium",
+     "licence": "Dual-licensed under the Prosperity License and the Patron License"
+    },
+    {
+     "title": "WebGPU Fundamentals",
+     "url": "https://webgpufundamentals.org/",
+     "line": "The next step if you need compute shaders or WebGPU rendering.",
+     "kind": "course",
+     "cost": "free",
+     "licence": null
+    }
+   ]
+  },
+  {
+   "id": "camera-light-and-film-references",
+   "title": "Camera, light and film references",
+   "seoTitle": "Cinematography and launch film references",
+   "description": "Libraries of camera moves, lighting, film frames and launch films to study before you plan a shot.",
+   "intro": "Study these, never copy them. Name the move you want before you build it: a dolly zoom, a whip pan, a match cut. A named move is easy to ask an agent for and easy to check. The pictures and clips belong to other people, so link to them and rebuild the idea with your own material.",
+   "links": [
+    {
+     "title": "Eyecandy",
+     "url": "https://eyecannndy.com/",
+     "line": "A visual dictionary of film techniques, each with moving examples from real ads and films.",
+     "kind": "gallery",
+     "cost": "free",
+     "licence": "Other people’s work, for study only",
+     "inVideo": "no",
+     "shareFile": "no"
+    },
+    {
+     "title": "Light Dropper",
+     "url": "https://lightdropper.com/",
+     "line": "Move lamps around a 3D figure in the browser, then copy the angles into your own scene.",
+     "kind": "tool",
+     "cost": "free",
+     "licence": "Visual reference only",
+     "inVideo": "check",
+     "shareFile": "no"
+    },
+    {
+     "title": "FILMGRAB",
+     "url": "https://film-grab.com/",
+     "line": "Still frames by film, for colour and framing.",
+     "kind": "gallery",
+     "cost": "free",
+     "licence": "Fair use only",
+     "inVideo": "no",
+     "shareFile": "no"
+    },
+    {
+     "title": "ShotDeck",
+     "url": "https://shotdeck.com/",
+     "line": "Search film shots by light, lens, colour and mood.",
+     "kind": "gallery",
+     "cost": "paid",
+     "licence": null,
+     "inVideo": "no",
+     "shareFile": "no"
+    },
+    {
+     "title": "posts.design launches",
+     "url": "https://posts.design/launches",
+     "line": "Launch films, each broken into its scenes.",
+     "kind": "gallery",
+     "cost": "unknown",
+     "licence": null
+    },
+    {
+     "title": "Launch Gallery",
+     "url": "https://launchgallery.video/",
+     "line": "Product launch films in one wall.",
+     "kind": "gallery",
+     "cost": "unknown",
+     "licence": null
+    },
+    {
+     "title": "Motionimo",
+     "url": "https://motionimo.xyz/motion-design-examples",
+     "line": "Motion design examples sorted by type.",
+     "kind": "gallery",
+     "cost": "unknown",
+     "licence": null
+    },
+    {
+     "title": "Jitter templates",
+     "url": "https://jitter.video/templates/",
+     "line": "Short designer pieces by job: titles, logos, devices, charts.",
+     "kind": "gallery",
+     "cost": "freemium",
+     "licence": null
+    }
+   ]
+  },
+  {
+   "id": "motion-design-principles-and-inspiration",
+   "title": "Motion design principles and inspiration",
+   "seoTitle": "Motion design principles and inspiration",
+   "description": "Learn timing and staging from trusted guides, then study title sequences and product motion.",
+   "intro": "Study principles and finished work together. Read one rule, then find it in a title sequence you like and count the frames. Note how long text stays still, what moves first and what never moves. Product interface guidance is written for people who are clicking, so a video can run slower and larger than it advises. The accessibility rules on flashing still apply to anything you publish.",
+   "links": [
+    {
+     "title": "12 Principles of Animation",
+     "url": "https://www.raphaelsalaja.com/library/12-principles-of-animation",
+     "line": "Disney's principles retold for interfaces, with live examples.",
+     "kind": "article",
+     "cost": "free",
+     "licence": null
+    },
+    {
+     "title": "Art of the Title",
+     "url": "https://www.artofthetitle.com/",
+     "line": "Title sequences with interviews on how and why they were made.",
+     "kind": "gallery",
+     "cost": "unknown",
+     "licence": null
+    },
+    {
+     "title": "Watch the Titles",
+     "url": "https://www.watchthetitles.com/",
+     "line": "Main titles and making-of pieces to study pacing and type.",
+     "kind": "gallery",
+     "cost": "unknown",
+     "licence": null
+    },
+    {
+     "title": "Motionographer",
+     "url": "https://motionographer.com/",
+     "line": "Long-running editorial picks of new motion and animation work.",
+     "kind": "gallery",
+     "cost": "unknown",
+     "licence": null
+    },
+    {
+     "title": "60fps",
+     "url": "https://60fps.design/",
+     "line": "Recorded app interactions, useful reference before you animate a product UI.",
+     "kind": "gallery",
+     "cost": "unknown",
+     "licence": null
+    },
+    {
+     "title": "Executing UX Animations (NN/g)",
+     "url": "https://www.nngroup.com/articles/animation-duration/",
+     "line": "Research-based advice on duration and easing you can start from.",
+     "kind": "article",
+     "cost": "free",
+     "licence": null
+    },
+    {
+     "title": "Motion (Apple Human Interface Guidelines)",
+     "url": "https://developer.apple.com/design/human-interface-guidelines/motion",
+     "line": "Sets the test every move should pass: it has a purpose and does not distract.",
+     "kind": "reference",
+     "cost": "free",
+     "licence": null
+    },
+    {
+     "title": "Carbon motion guidelines",
+     "url": "https://carbondesignsystem.com/elements/motion/overview/",
+     "line": "IBM's system for consistent timing, a model for your own video style guide.",
+     "kind": "reference",
+     "cost": "free",
+     "licence": null
+    },
+    {
+     "title": "Great Animations",
+     "url": "https://emilkowal.ski/ui/great-animations",
+     "line": "A short list of qualities to check your own draft against.",
+     "kind": "article",
+     "cost": "free",
+     "licence": null
+    },
+    {
+     "title": "animations.dev",
+     "url": "https://animations.dev/",
+     "line": "A course on easing and springs in code for people who build interfaces.",
+     "kind": "course",
+     "cost": "unknown",
+     "licence": null
+    },
+    {
+     "title": "Three flashes or below threshold (WCAG)",
+     "url": "https://www.w3.org/WAI/WCAG22/Understanding/three-flashes-or-below-threshold.html",
+     "line": "The limit on flashing, which matters for fast cuts and glitch effects.",
+     "kind": "reference",
+     "cost": "free",
+     "licence": null
+    }
+   ]
+  },
+  {
+   "id": "ai-images-video-and-speech",
+   "title": "AI images, video and speech",
+   "seoTitle": "Open AI models for images, video and captions",
+   "description": "Models you can run yourself for pictures, clips, cut-outs, upscaling and captions, with the licence limits that catch people.",
+   "intro": "Generate the thing you cannot find or film, then put it in a designed frame. A raw generated clip looks like every other one. A still picture with a good cut-out, real type and one camera move does not. Check the model licence and not only the code licence, because they are often different.",
+   "links": [
+    {
+     "title": "FLUX.1 schnell",
+     "url": "https://huggingface.co/black-forest-labs/FLUX.1-schnell",
+     "line": "Fast pictures on your own GPU.",
+     "kind": "library",
+     "cost": "free",
+     "licence": "Apache 2.0",
+     "inVideo": "yes",
+     "shareFile": "yes"
+    },
+    {
+     "title": "Wan 2.2",
+     "url": "https://github.com/Wan-Video/Wan2.2",
+     "line": "Short clips from text or a picture, on your own GPU.",
+     "kind": "library",
+     "cost": "free",
+     "licence": "Apache 2.0; claims no rights on your output",
+     "inVideo": "yes",
+     "shareFile": "yes"
+    },
+    {
+     "title": "LTX-2",
+     "url": "https://github.com/Lightricks/LTX-2",
+     "line": "Fast clips with sound.",
+     "kind": "library",
+     "cost": "free",
+     "licence": "Code Apache 2.0; the models have a community licence",
+     "inVideo": "check",
+     "shareFile": "check"
+    },
+    {
+     "title": "HunyuanVideo 1.5",
+     "url": "https://huggingface.co/tencent/HunyuanVideo-1.5",
+     "line": "Short clips. The licence does not cover the EU, the UK or South Korea.",
+     "kind": "library",
+     "cost": "free",
+     "licence": "Tencent community licence",
+     "inVideo": "check",
+     "shareFile": "no"
+    },
+    {
+     "title": "ComfyUI",
+     "url": "https://github.com/Comfy-Org/ComfyUI",
+     "line": "Join models into one graph you can run again.",
+     "kind": "tool",
+     "cost": "free",
+     "licence": "GPL 3.0"
+    },
+    {
+     "title": "rembg",
+     "url": "https://github.com/danielgatis/rembg",
+     "line": "Cuts the background out of a picture. Pick the model: the default one needs a paid licence for commercial work.",
+     "kind": "tool",
+     "cost": "free",
+     "licence": "Code MIT; models differ",
+     "inVideo": "check",
+     "shareFile": "check"
+    },
+    {
+     "title": "Real-ESRGAN",
+     "url": "https://github.com/xinntao/Real-ESRGAN",
+     "line": "Makes a small picture or clip larger and cleaner.",
+     "kind": "tool",
+     "cost": "free",
+     "licence": "BSD 3-Clause",
+     "inVideo": "yes",
+     "shareFile": "yes"
+    },
+    {
+     "title": "Practical-RIFE",
+     "url": "https://github.com/hzwer/Practical-RIFE",
+     "line": "Adds frames between frames for smooth slow motion.",
+     "kind": "tool",
+     "cost": "free",
+     "licence": "MIT",
+     "inVideo": "yes",
+     "shareFile": "yes"
+    },
+    {
+     "title": "Whisper",
+     "url": "https://github.com/openai/whisper",
+     "line": "Turns speech into text with times, for captions.",
+     "kind": "tool",
+     "cost": "free",
+     "licence": "MIT",
+     "inVideo": "yes",
+     "shareFile": "yes"
+    }
+   ]
+  },
+  {
+   "id": "video-editors",
+   "title": "Video editors",
+   "seoTitle": "Free video editors and audio editors",
+   "description": "Desktop editors for the last cut, the grade and the sound, and what each one costs.",
+   "intro": "Code is good at repeatable motion. A hand is still better at a long interview, a colour grade or a messy recording. These open an mp4 from any renderer, so you can build the titles in code and finish the cut here.",
+   "links": [
+    {
+     "title": "DaVinci Resolve",
+     "url": "https://www.blackmagicdesign.com/products/davinciresolve",
+     "line": "Cut, grade, mix and composite in one free app. Studio costs more once.",
+     "kind": "tool",
+     "cost": "freemium",
+     "licence": "Proprietary"
+    },
+    {
+     "title": "Blender",
+     "url": "https://www.blender.org/",
+     "line": "Full 3D, compositing and a video editor.",
+     "kind": "tool",
+     "cost": "free",
+     "licence": "GPL"
+    },
+    {
+     "title": "Kdenlive",
+     "url": "https://kdenlive.org/",
+     "line": "An open source editor with many tracks.",
+     "kind": "tool",
+     "cost": "free",
+     "licence": "GPL"
+    },
+    {
+     "title": "Shotcut",
+     "url": "https://shotcut.org/",
+     "line": "A simple open source editor for quick cuts.",
+     "kind": "tool",
+     "cost": "free",
+     "licence": "GPL"
+    },
+    {
+     "title": "Audacity",
+     "url": "https://github.com/audacity/audacity",
+     "line": "Clean, trim and level a recording.",
+     "kind": "tool",
+     "cost": "free",
+     "licence": "GPL"
+    },
+    {
+     "title": "CapCut",
+     "url": "https://www.capcut.com/",
+     "line": "Fast social edits. Read the terms: they take a wide licence on what you upload.",
+     "kind": "tool",
+     "cost": "freemium",
+     "licence": "Proprietary"
+    }
+   ]
+  },
   {
    "id": "easing-and-springs",
    "title": "Easing and springs",
@@ -351,540 +1550,6 @@
      "title": "WebCodecs API (MDN)",
      "url": "https://developer.mozilla.org/en-US/docs/Web/API/WebCodecs_API",
      "line": "Encode and decode single frames inside the browser, without a server.",
-     "kind": "reference",
-     "cost": "free",
-     "licence": null
-    }
-   ]
-  },
-  {
-   "id": "sound-and-music",
-   "title": "Sound effects and music",
-   "seoTitle": "Free sound effects and music with clear licences",
-   "description": "Where to get clicks, whooshes and music for your video, and what each licence allows.",
-   "intro": "Read the licence on the file, not the badge on the site. CC0 needs no credit. CC BY needs a credit you can actually show. NC terms rule out most product and launch videos. Libraries that mix user uploads can differ from track to track, so save a note of the page and licence next to each file. Then use fewer sounds than you want: one soft click on a key moment reads better than a whoosh on every move.",
-   "links": [
-    {
-     "title": "Kenney Interface Sounds",
-     "url": "https://kenney.nl/assets/interface-sounds",
-     "line": "A small CC0 pack of clicks and confirms that suits UI demos.",
-     "kind": "assets",
-     "cost": "free",
-     "licence": "CC0"
-    },
-    {
-     "title": "Freesound",
-     "url": "https://freesound.org/help/faq/",
-     "line": "A huge library with three licences; filter to CC0 to skip credits.",
-     "kind": "assets",
-     "cost": "free",
-     "licence": "CC0, CC BY 4.0 or CC BY-NC 4.0, chosen per sound"
-    },
-    {
-     "title": "Mixkit sound effects",
-     "url": "https://mixkit.co/free-sound-effects/",
-     "line": "Ready whooshes, hits and ambience, sorted by category.",
-     "kind": "assets",
-     "cost": "free",
-     "licence": "Mixkit Sound Effects Free License (commercial and personal projects, no attribution)"
-    },
-    {
-     "title": "Mixkit stock music",
-     "url": "https://mixkit.co/free-stock-music/",
-     "line": "Background tracks by mood for a quick first cut.",
-     "kind": "assets",
-     "cost": "free",
-     "licence": "Mixkit Stock Music Free License (royalty free, no attribution)"
-    },
-    {
-     "title": "Sonniss GameAudioGDC",
-     "url": "https://sonniss.com/gameaudiogdc/",
-     "line": "Large yearly bundles of professionally recorded effects.",
-     "kind": "assets",
-     "cost": "free",
-     "licence": "Royalty free and commercially usable; no attribution required"
-    },
-    {
-     "title": "Incompetech music FAQ",
-     "url": "https://incompetech.com/music/royalty-free/faq.html",
-     "line": "Kevin MacLeod's catalogue, with plain answers on how to credit it in a video.",
-     "kind": "assets",
-     "cost": "freemium",
-     "licence": "Creative Commons: By Attribution 4.0 (paid licence without credit)"
-    },
-    {
-     "title": "jsfxr",
-     "url": "https://sfxr.me/",
-     "line": "Generate retro blips and coins and export them as WAV.",
-     "kind": "tool",
-     "cost": "freemium",
-     "licence": null
-    },
-    {
-     "title": "Cuelume",
-     "url": "https://cuelume.dev/",
-     "line": "Interaction sounds synthesised with Web Audio, so there are no files to ship.",
-     "kind": "library",
-     "cost": "free",
-     "licence": "MIT licensed"
-    },
-    {
-     "title": "Legal Music For Videos (Creative Commons)",
-     "url": "https://creativecommons.org/legalmusicforvideos/",
-     "line": "Explains which CC licences let you put a song under your video.",
-     "kind": "article",
-     "cost": "free",
-     "licence": null
-    },
-    {
-     "title": "BBC Sound Effects licensing",
-     "url": "https://sound-effects.bbcrewind.co.uk/licensing",
-     "line": "Archive recordings from the BBC. Commercial use needs permission.",
-     "kind": "reference",
-     "cost": "freemium",
-     "licence": "Free for non-commercial, personal or research purposes"
-    }
-   ]
-  },
-  {
-   "id": "fonts",
-   "title": "Fonts for video",
-   "seoTitle": "Free fonts for video and motion graphics",
-   "description": "Open source and free-for-commercial-use fonts, variable font guides and the licences behind them.",
-   "intro": "Video is read once, at speed, often on a phone. Choose a face with a large x-height and open shapes for body text, and save the unusual display face for a few large words. A variable font lets you animate weight and width without swapping files. Download the files and load them locally so every render looks the same, and keep the licence file next to them in your project.",
-   "links": [
-    {
-     "title": "Google Fonts FAQ",
-     "url": "https://fonts.google.com/faq",
-     "line": "Confirms the whole library is open source and usable in commercial work.",
-     "kind": "assets",
-     "cost": "free",
-     "licence": "Most common is the SIL Open Font License; some use Apache or Ubuntu"
-    },
-    {
-     "title": "Fontshare licences",
-     "url": "https://www.fontshare.com/licenses/itf-ffl",
-     "line": "Polished free families; check whether yours is closed source or open source.",
-     "kind": "assets",
-     "cost": "free",
-     "licence": "100% free for personal and commercial use (ITF FFL or SIL OFL)"
-    },
-    {
-     "title": "Fontsource",
-     "url": "https://fontsource.org/",
-     "line": "Install open source fonts from npm and self-host them for repeatable renders.",
-     "kind": "library",
-     "cost": "free",
-     "licence": null
-    },
-    {
-     "title": "Using OFL fonts",
-     "url": "https://openfontlicense.org/how-to-use-ofl-fonts/",
-     "line": "Plain answers on what the most common open font licence lets you do.",
-     "kind": "reference",
-     "cost": "free",
-     "licence": "SIL Open Font License"
-    },
-    {
-     "title": "The League of Moveable Type",
-     "url": "https://www.theleagueofmoveabletype.com/",
-     "line": "An early open source foundry with strong display faces for titles.",
-     "kind": "assets",
-     "cost": "free",
-     "licence": "Open Font License"
-    },
-    {
-     "title": "Collletttivo",
-     "url": "https://www.collletttivo.it/",
-     "line": "Open source faces with character, good when a title must not look default.",
-     "kind": "assets",
-     "cost": "unknown",
-     "licence": "Open-Source"
-    },
-    {
-     "title": "UNCUT.wtf",
-     "url": "https://uncut.wtf/",
-     "line": "A catalogue of contemporary typefaces that are free for commercial use.",
-     "kind": "gallery",
-     "cost": "free",
-     "licence": "Free for commercial use"
-    },
-    {
-     "title": "Variable Fonts (v-fonts)",
-     "url": "https://v-fonts.com/",
-     "line": "Try each axis in the browser before you animate it.",
-     "kind": "gallery",
-     "cost": "unknown",
-     "licence": null
-    },
-    {
-     "title": "Variable fonts guide (MDN)",
-     "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_fonts/Variable_fonts_guide",
-     "line": "The CSS needed to drive weight, width, slant and custom axes.",
-     "kind": "reference",
-     "cost": "free",
-     "licence": null
-    },
-    {
-     "title": "Geist",
-     "url": "https://vercel.com/font",
-     "line": "Sans, mono and pixel faces that work well for product and code shots.",
-     "kind": "assets",
-     "cost": "free",
-     "licence": "OFL"
-    }
-   ]
-  },
-  {
-   "id": "colour-and-gradients",
-   "title": "Colour and gradients",
-   "seoTitle": "OKLCH colour and CSS gradient tools for developers",
-   "description": "OKLCH pickers, palette builders and gradient tools that keep colour even and readable on screen.",
-   "intro": "Build the palette in OKLCH: lightness then behaves as it looks, so you can change hue without one colour jumping forward. Keep one background, one text colour and one accent, and check their contrast. Blend gradients in oklab or oklch to avoid a grey middle. Video compression turns long dark gradients into bands, so add a little grain or shorten the range, then look at the encoded file.",
-   "links": [
-    {
-     "title": "OKLCH Color Picker",
-     "url": "https://oklch.com/",
-     "line": "Pick a colour and see at once whether it fits sRGB or needs a wider gamut.",
-     "kind": "tool",
-     "cost": "unknown",
-     "licence": null
-    },
-    {
-     "title": "oklch.fyi",
-     "url": "https://oklch.fyi/",
-     "line": "Builds shade scales with even lightness and converts between formats.",
-     "kind": "tool",
-     "cost": "unknown",
-     "licence": null
-    },
-    {
-     "title": "A perceptual color space (Oklab)",
-     "url": "https://bottosson.github.io/posts/oklab/",
-     "line": "The original write-up of Oklab, with code you can use in a shader.",
-     "kind": "article",
-     "cost": "free",
-     "licence": null
-    },
-    {
-     "title": "CSS HDR Gradients",
-     "url": "https://gradient.style/",
-     "line": "Compare the same gradient across colour spaces and copy the CSS.",
-     "kind": "tool",
-     "cost": "unknown",
-     "licence": null
-    },
-    {
-     "title": "Make Beautiful Gradients in CSS",
-     "url": "https://www.joshwcomeau.com/css/make-beautiful-gradients/",
-     "line": "Shows why gradients go grey in the middle and how to fix it.",
-     "kind": "article",
-     "cost": "unknown",
-     "licence": null
-    },
-    {
-     "title": "Easing Gradients",
-     "url": "https://larsenwork.com/easing-gradients/",
-     "line": "Makes scrims behind titles fade without a visible hard edge.",
-     "kind": "tool",
-     "cost": "unknown",
-     "licence": null
-    },
-    {
-     "title": "Color spaces in CSS (Chrome)",
-     "url": "https://developer.chrome.com/docs/css-ui/access-colors-spaces",
-     "line": "What oklch, P3 and color-mix() give you in the browser that renders your frames.",
-     "kind": "article",
-     "cost": "free",
-     "licence": "Creative Commons Attribution 4.0 (content), Apache 2.0 (code samples)"
-    },
-    {
-     "title": "Leonardo",
-     "url": "https://leonardocolor.io/",
-     "line": "Generates colours from the contrast ratio you need against a background.",
-     "kind": "tool",
-     "cost": "unknown",
-     "licence": null
-    },
-    {
-     "title": "WebAIM Contrast Checker",
-     "url": "https://webaim.org/resources/contrastchecker/",
-     "line": "Check that small on-screen text stays readable against its background.",
-     "kind": "tool",
-     "cost": "unknown",
-     "licence": null
-    },
-    {
-     "title": "Color.js",
-     "url": "https://colorjs.io/",
-     "line": "Convert and interpolate colour in any space when you compute frames in script.",
-     "kind": "library",
-     "cost": "free",
-     "licence": null
-    }
-   ]
-  },
-  {
-   "id": "shaders-and-webgl",
-   "title": "Shaders and WebGL",
-   "seoTitle": "Learn shaders and WebGL: best resources",
-   "description": "Courses, references and shader collections for backgrounds, transitions and 3D scenes in the browser.",
-   "intro": "Learn fragment shaders first: they alone give you animated backgrounds, grain, distortion and transitions. Add three.js when you need cameras, lights and models. Feed time into the shader as a uniform from your own timeline, never from the clock, so a render can be repeated exactly. Borrowed snippets carry licences that differ widely, including non-commercial ones, so check each before it ships in a client video.",
-   "links": [
-    {
-     "title": "The Book of Shaders",
-     "url": "https://thebookofshaders.com/",
-     "line": "The gentlest start on fragment shaders, with editable examples.",
-     "kind": "course",
-     "cost": "free",
-     "licence": null
-    },
-    {
-     "title": "WebGL2 Fundamentals",
-     "url": "https://webgl2fundamentals.org/",
-     "line": "Explains what the GPU does from first principles, without a framework.",
-     "kind": "course",
-     "cost": "free",
-     "licence": null
-    },
-    {
-     "title": "Inigo Quilez articles",
-     "url": "https://iquilezles.org/articles/",
-     "line": "The maths behind distance fields, noise, smooth blends and procedural colour.",
-     "kind": "reference",
-     "cost": "free",
-     "licence": null
-    },
-    {
-     "title": "2D distance functions",
-     "url": "https://iquilezles.org/articles/distfunctions2d/",
-     "line": "Copy exact formulas to draw crisp shapes, outlines and glows.",
-     "kind": "reference",
-     "cost": "free",
-     "licence": null
-    },
-    {
-     "title": "Three.js Journey",
-     "url": "https://threejs-journey.com/",
-     "line": "A long video course from a first cube to custom shaders.",
-     "kind": "course",
-     "cost": "paid",
-     "licence": null
-    },
-    {
-     "title": "three.js examples",
-     "url": "https://threejs.org/examples/",
-     "line": "Working scenes for most effects, each with source you can read.",
-     "kind": "gallery",
-     "cost": "free",
-     "licence": null
-    },
-    {
-     "title": "The Study of Shaders with React Three Fiber",
-     "url": "https://blog.maximeheckel.com/posts/the-study-of-shaders-with-react-three-fiber/",
-     "line": "Interactive walkthrough of uniforms and varyings in React.",
-     "kind": "article",
-     "cost": "free",
-     "licence": null
-    },
-    {
-     "title": "GL Transitions",
-     "url": "https://gl-transitions.com/",
-     "line": "Hundreds of GLSL scene transitions that all take a single progress value.",
-     "kind": "library",
-     "cost": "free",
-     "licence": "Free to use in your web page, your app or your video editor"
-    },
-    {
-     "title": "LYGIA",
-     "url": "https://github.com/patriciogonzalezvivo/lygia",
-     "line": "Reusable shader functions; commercial use needs a sponsor or paid licence.",
-     "kind": "library",
-     "cost": "freemium",
-     "licence": "Dual-licensed under the Prosperity License and the Patron License"
-    },
-    {
-     "title": "WebGPU Fundamentals",
-     "url": "https://webgpufundamentals.org/",
-     "line": "The next step if you need compute shaders or WebGPU rendering.",
-     "kind": "course",
-     "cost": "free",
-     "licence": null
-    }
-   ]
-  },
-  {
-   "id": "3d-assets-and-textures",
-   "title": "3D models, HDRIs and textures",
-   "seoTitle": "Free CC0 3D models, HDRIs and textures",
-   "description": "Models, lighting environments and textures with clear licences, plus tools to slim them for the web.",
-   "intro": "Light does most of the work: a good HDRI makes a plain object look finished, so start there. Take glTF or GLB files for three.js, and prefer CC0 sources when you cannot show credits. Download the smallest texture size that survives your closest shot, then compress meshes and textures before loading them. A render waits for every asset, and a heavy scene slows every single frame of the export.",
-   "links": [
-    {
-     "title": "Poly Haven",
-     "url": "https://polyhaven.com/license",
-     "line": "HDRIs, textures and models, all free to use for anything.",
-     "kind": "assets",
-     "cost": "free",
-     "licence": "CC0"
-    },
-    {
-     "title": "ambientCG",
-     "url": "https://docs.ambientcg.com/license/",
-     "line": "Thousands of PBR materials and environments without attribution.",
-     "kind": "assets",
-     "cost": "free",
-     "licence": "Creative Commons CC0 1.0"
-    },
-    {
-     "title": "Quaternius",
-     "url": "https://quaternius.com/faq.html",
-     "line": "Hand-made low poly characters and scenery for stylised scenes.",
-     "kind": "assets",
-     "cost": "free",
-     "licence": "CC0 (each kit lists its licence)"
-    },
-    {
-     "title": "Kenney 3D assets",
-     "url": "https://kenney.nl/support",
-     "line": "Consistent game kits that make quick isometric scenes.",
-     "kind": "assets",
-     "cost": "free",
-     "licence": "CC0"
-    },
-    {
-     "title": "Poly Pizza",
-     "url": "https://poly.pizza/",
-     "line": "Search thousands of low poly models when you need one specific prop.",
-     "kind": "assets",
-     "cost": "free",
-     "licence": null
-    },
-    {
-     "title": "Texturelabs",
-     "url": "https://texturelabs.org/terms/",
-     "line": "Grain, paper, dust and grunge overlays that take the flatness off a frame.",
-     "kind": "assets",
-     "cost": "free",
-     "licence": "Free for any purpose including commercial work; no redistribution or resale"
-    },
-    {
-     "title": "NASA 3D Resources",
-     "url": "https://science.nasa.gov/3d-resources/",
-     "line": "Spacecraft and planetary models from the agency itself.",
-     "kind": "assets",
-     "cost": "free",
-     "licence": null
-    },
-    {
-     "title": "glTF Sample Assets",
-     "url": "https://github.com/KhronosGroup/glTF-Sample-Assets",
-     "line": "Test models that show whether your renderer handles each material feature.",
-     "kind": "assets",
-     "cost": "free",
-     "licence": "Varies per model, including CC0 and CC BY 4.0"
-    },
-    {
-     "title": "glTF Transform",
-     "url": "https://gltf-transform.dev/",
-     "line": "Compress, resize and clean models from the command line or script.",
-     "kind": "tool",
-     "cost": "free",
-     "licence": "MIT License"
-    }
-   ]
-  },
-  {
-   "id": "motion-design-principles-and-inspiration",
-   "title": "Motion design principles and inspiration",
-   "seoTitle": "Motion design principles and inspiration",
-   "description": "Learn timing and staging from trusted guides, then study title sequences and product motion.",
-   "intro": "Study principles and finished work together. Read one rule, then find it in a title sequence you like and count the frames. Note how long text stays still, what moves first and what never moves. Product interface guidance is written for people who are clicking, so a video can run slower and larger than it advises. The accessibility rules on flashing still apply to anything you publish.",
-   "links": [
-    {
-     "title": "12 Principles of Animation",
-     "url": "https://www.raphaelsalaja.com/library/12-principles-of-animation",
-     "line": "Disney's principles retold for interfaces, with live examples.",
-     "kind": "article",
-     "cost": "free",
-     "licence": null
-    },
-    {
-     "title": "Art of the Title",
-     "url": "https://www.artofthetitle.com/",
-     "line": "Title sequences with interviews on how and why they were made.",
-     "kind": "gallery",
-     "cost": "unknown",
-     "licence": null
-    },
-    {
-     "title": "Watch the Titles",
-     "url": "https://www.watchthetitles.com/",
-     "line": "Main titles and making-of pieces to study pacing and type.",
-     "kind": "gallery",
-     "cost": "unknown",
-     "licence": null
-    },
-    {
-     "title": "Motionographer",
-     "url": "https://motionographer.com/",
-     "line": "Long-running editorial picks of new motion and animation work.",
-     "kind": "gallery",
-     "cost": "unknown",
-     "licence": null
-    },
-    {
-     "title": "60fps",
-     "url": "https://60fps.design/",
-     "line": "Recorded app interactions, useful reference before you animate a product UI.",
-     "kind": "gallery",
-     "cost": "unknown",
-     "licence": null
-    },
-    {
-     "title": "Executing UX Animations (NN/g)",
-     "url": "https://www.nngroup.com/articles/animation-duration/",
-     "line": "Research-based advice on duration and easing you can start from.",
-     "kind": "article",
-     "cost": "free",
-     "licence": null
-    },
-    {
-     "title": "Motion (Apple Human Interface Guidelines)",
-     "url": "https://developer.apple.com/design/human-interface-guidelines/motion",
-     "line": "Sets the test every move should pass: it has a purpose and does not distract.",
-     "kind": "reference",
-     "cost": "free",
-     "licence": null
-    },
-    {
-     "title": "Carbon motion guidelines",
-     "url": "https://carbondesignsystem.com/elements/motion/overview/",
-     "line": "IBM's system for consistent timing, a model for your own video style guide.",
-     "kind": "reference",
-     "cost": "free",
-     "licence": null
-    },
-    {
-     "title": "Great Animations",
-     "url": "https://emilkowal.ski/ui/great-animations",
-     "line": "A short list of qualities to check your own draft against.",
-     "kind": "article",
-     "cost": "free",
-     "licence": null
-    },
-    {
-     "title": "animations.dev",
-     "url": "https://animations.dev/",
-     "line": "A course on easing and springs in code for people who build interfaces.",
-     "kind": "course",
-     "cost": "unknown",
-     "licence": null
-    },
-    {
-     "title": "Three flashes or below threshold (WCAG)",
-     "url": "https://www.w3.org/WAI/WCAG22/Understanding/three-flashes-or-below-threshold.html",
-     "line": "The limit on flashing, which matters for fast cuts and glitch effects.",
      "kind": "reference",
      "cost": "free",
      "licence": null

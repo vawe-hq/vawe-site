@@ -35,6 +35,937 @@
  ],
  "templates": [
   {
+   "id": "pink-desktop",
+   "title": "Pink desktop",
+   "summary": "A 32 s Y2K reel cut to 157 bpm: a painted eye, a flower field drop, a 3D desk that blooms, a flip phone, a notebook.",
+   "category": "launch",
+   "tier": "free",
+   "length": 32.1,
+   "aspect": "16:9",
+   "structure": "eye, two hands, apology, ring of portholes, typed question, the drop into a flower field with 3D windows, pink tunnel, statue, two-line title, 3D desk in bloom, seven flashes, prompt bar, 3D flip phone, the film it sent, notebook, end card",
+   "inputs": [
+    {
+     "key": "bpm",
+     "label": "Tempo of your music; also change the duration meta",
+     "default": "157",
+     "where": "WORDS.bpm in page.html"
+    },
+    {
+     "key": "title1",
+     "label": "Big title, line 1, one short word",
+     "default": "vawe",
+     "where": "#w-title1, WORDS.title1 in page.html"
+    },
+    {
+     "key": "title2",
+     "label": "Big title, line 2, one short word",
+     "default": "demo",
+     "where": "#w-title2, WORDS.title2 in page.html"
+    },
+    {
+     "key": "name",
+     "label": "Name on the end card, labels and computer screen, under 14 characters",
+     "default": "vawe demo",
+     "where": "#w-name, WORDS.name in page.html"
+    },
+    {
+     "key": "tagline",
+     "label": "End card line, under 40 characters",
+     "default": "one web page, thirty-two seconds",
+     "where": "#w-tagline, WORDS.tagline in page.html"
+    },
+    {
+     "key": "credit",
+     "label": "End card small line",
+     "default": "html + three.js, rendered with vawe",
+     "where": "#w-credit, WORDS.credit in page.html"
+    },
+    {
+     "key": "caption",
+     "label": "Line under the two hands",
+     "default": "an incoming call",
+     "where": "#ht, WORDS.caption in page.html"
+    },
+    {
+     "key": "sorry",
+     "label": "Handwritten apology, no full stop: the dot is drawn, under 18 characters",
+     "default": "sorry i’m late",
+     "where": "WORDS.sorry in page.html"
+    },
+    {
+     "key": "loading",
+     "label": "Word inside the ring",
+     "default": "loading",
+     "where": "WORDS.loading in page.html"
+    },
+    {
+     "key": "row1",
+     "label": "Menu row 1",
+     "default": "a mixtape",
+     "where": "#w-row1, WORDS.row1 in page.html"
+    },
+    {
+     "key": "row2",
+     "label": "Menu row 2",
+     "default": "a moodboard",
+     "where": "#w-row2, WORDS.row2 in page.html"
+    },
+    {
+     "key": "question1",
+     "label": "Typed question, line 1, under 12 characters",
+     "default": "need a",
+     "where": "WORDS.question1 in page.html"
+    },
+    {
+     "key": "question2",
+     "label": "Typed question, line 2, under 12 characters",
+     "default": "soundtrack?",
+     "where": "WORDS.question2 in page.html"
+    },
+    {
+     "key": "row3",
+     "label": "Menu row 3",
+     "default": "a daydream",
+     "where": "#w-row3, WORDS.row3 in page.html"
+    },
+    {
+     "key": "row4",
+     "label": "Menu row 4",
+     "default": "an apology",
+     "where": "#w-row4, WORDS.row4 in page.html"
+    },
+    {
+     "key": "left",
+     "label": "Word at the drop, left, up to 6 letters",
+     "default": "press",
+     "where": "#w1, WORDS.left in page.html"
+    },
+    {
+     "key": "right",
+     "label": "Word at the drop, right, up to 6 letters",
+     "default": "play",
+     "where": "#w2, WORDS.right in page.html"
+    },
+    {
+     "key": "found",
+     "label": "Statue line, under 16 characters",
+     "default": "you found it.",
+     "where": "#w-found, WORDS.found in page.html"
+    },
+    {
+     "key": "typed",
+     "label": "Line typed in the prompt bar, under 20 characters",
+     "default": "making it pinker",
+     "where": "WORDS.typed in page.html"
+    },
+    {
+     "key": "chip",
+     "label": "Small chip in the prompt bar",
+     "default": "▶ soundtrack on",
+     "where": "#w-chip, WORDS.chip in page.html"
+    },
+    {
+     "key": "tile1",
+     "label": "Blue tile, up to 4 letters",
+     "default": "html",
+     "where": "#t1, WORDS.tile1 in page.html"
+    },
+    {
+     "key": "tile2",
+     "label": "Pink tile, up to 4 letters",
+     "default": "3js",
+     "where": "#t2, WORDS.tile2 in page.html"
+    },
+    {
+     "key": "chat1",
+     "label": "Phone chat 1, up to 9 letters",
+     "default": "you up?",
+     "where": "WORDS.chat1 in page.html"
+    },
+    {
+     "key": "chat2",
+     "label": "Phone chat 2, up to 9 letters",
+     "default": "rendering",
+     "where": "WORDS.chat2 in page.html"
+    },
+    {
+     "key": "chat3",
+     "label": "Phone chat 3, up to 9 letters",
+     "default": "and now?",
+     "where": "WORDS.chat3 in page.html"
+    },
+    {
+     "key": "chat4",
+     "label": "Phone chat 4, up to 7 letters",
+     "default": "done! ✿",
+     "where": "WORDS.chat4 in page.html"
+    },
+    {
+     "key": "ready1",
+     "label": "Message, line 1, under 12 characters",
+     "default": "your film",
+     "where": "#w-ready1, WORDS.ready1 in page.html"
+    },
+    {
+     "key": "ready2",
+     "label": "Message, line 2, under 12 characters",
+     "default": "is ready.",
+     "where": "#w-ready2, WORDS.ready2 in page.html"
+    },
+    {
+     "key": "button",
+     "label": "Message button",
+     "default": "▶ watch now",
+     "where": "#mbtn, WORDS.button in page.html"
+    },
+    {
+     "key": "cover",
+     "label": "Notebook cover, small line",
+     "default": "ideas, sketches, feelings",
+     "where": "WORDS.cover in page.html"
+    },
+    {
+     "key": "note1",
+     "label": "Left page, line 1, under 14 characters",
+     "default": "start before",
+     "where": "WORDS.note1 in page.html"
+    },
+    {
+     "key": "note2",
+     "label": "Left page, line 2, under 16 characters",
+     "default": "you feel ready.",
+     "where": "WORDS.note2 in page.html"
+    },
+    {
+     "key": "sign",
+     "label": "Left page, sign-off",
+     "default": "love, the page",
+     "where": "WORDS.sign in page.html"
+    },
+    {
+     "key": "ps",
+     "label": "Right page, opener",
+     "default": "P.S.",
+     "where": "WORDS.ps in page.html"
+    },
+    {
+     "key": "hand1",
+     "label": "Right page, big line 1, under 11 characters",
+     "default": "let’s make",
+     "where": "WORDS.hand1 in page.html"
+    },
+    {
+     "key": "hand2",
+     "label": "Right page, big line 2, under 11 characters",
+     "default": "something!",
+     "where": "WORDS.hand2 in page.html"
+    },
+    {
+     "key": "label1",
+     "label": "Corner label, top left of the title",
+     "default": "reel 01",
+     "where": "#w-label1, WORDS.label1 in page.html"
+    },
+    {
+     "key": "label2",
+     "label": "Corner label, bottom left of the title",
+     "default": "a study in motion",
+     "where": "#w-label2, WORDS.label2 in page.html"
+    },
+    {
+     "key": "label3",
+     "label": "Corner label, top right",
+     "default": "motion study",
+     "where": "#w-label3, WORDS.label3 in page.html"
+    },
+    {
+     "key": "label4",
+     "label": "Corner label, right of the title and bottom left",
+     "default": "side a",
+     "where": "#w-label4, WORDS.label4 in page.html"
+    }
+   ],
+   "slots": [
+    {
+     "key": "eye",
+     "label": "Eye close-up, looking at the camera, centred: the opening shot",
+     "kind": "image",
+     "size": "1792x1344",
+     "file": "assets/eye.jpg",
+     "where": "every eye.jpg in page.html and assets/film.js"
+    },
+    {
+     "key": "eye-neg",
+     "label": "The eye, blue negative version",
+     "kind": "image",
+     "size": "1792x1344",
+     "file": "assets/eye-neg.jpg",
+     "where": "every eye-neg.jpg in page.html and assets/film.js"
+    },
+    {
+     "key": "hands",
+     "label": "Two hands reaching, one holding a phone, on black; gap in the middle",
+     "kind": "image",
+     "size": "2000x951",
+     "file": "assets/hands.jpg",
+     "where": "every hands.jpg in page.html and assets/film.js"
+    },
+    {
+     "key": "hands-hot",
+     "label": "The hands, heat-map version",
+     "kind": "image",
+     "size": "2000x951",
+     "file": "assets/hands-hot.jpg",
+     "where": "every hands-hot.jpg in page.html and assets/film.js"
+    },
+    {
+     "key": "hands2",
+     "label": "Second pair of hands, on black",
+     "kind": "image",
+     "size": "1792x1344",
+     "file": "assets/hands2.jpg",
+     "where": "every hands2.jpg in page.html and assets/film.js"
+    },
+    {
+     "key": "hands2-neg",
+     "label": "Second hands, blue negative version",
+     "kind": "image",
+     "size": "1792x1344",
+     "file": "assets/hands2-neg.jpg",
+     "where": "every hands2-neg.jpg in page.html and assets/film.js"
+    },
+    {
+     "key": "dove",
+     "label": "Bird with open wings, on black",
+     "kind": "image",
+     "size": "1792x1344",
+     "file": "assets/dove.jpg",
+     "where": "every dove.jpg in page.html and assets/film.js"
+    },
+    {
+     "key": "dove-neg",
+     "label": "The bird, blue negative version",
+     "kind": "image",
+     "size": "1792x1344",
+     "file": "assets/dove-neg.jpg",
+     "where": "every dove-neg.jpg in page.html and assets/film.js"
+    },
+    {
+     "key": "dove-hot",
+     "label": "The bird, heat-map version",
+     "kind": "image",
+     "size": "1792x1344",
+     "file": "assets/dove-hot.jpg",
+     "where": "every dove-hot.jpg in page.html and assets/film.js"
+    },
+    {
+     "key": "garden",
+     "label": "Garden, wide",
+     "kind": "image",
+     "size": "1792x1344",
+     "file": "assets/garden.jpg",
+     "where": "every garden.jpg in page.html and assets/film.js"
+    },
+    {
+     "key": "garden2",
+     "label": "Second garden view",
+     "kind": "image",
+     "size": "1792x1344",
+     "file": "assets/garden2.jpg",
+     "where": "every garden2.jpg in page.html and assets/film.js"
+    },
+    {
+     "key": "garden-hot",
+     "label": "The garden, heat-map version",
+     "kind": "image",
+     "size": "1792x1344",
+     "file": "assets/garden-hot.jpg",
+     "where": "every garden-hot.jpg in page.html and assets/film.js"
+    },
+    {
+     "key": "field",
+     "label": "Flower field under a big sky: the drop",
+     "kind": "image",
+     "size": "1792x1344",
+     "file": "assets/field.jpg",
+     "where": "every field.jpg in page.html and assets/film.js"
+    },
+    {
+     "key": "y2k",
+     "label": "Flat lay of small objects",
+     "kind": "image",
+     "size": "1408x1760",
+     "file": "assets/y2k.jpg",
+     "where": "every y2k.jpg in page.html and assets/film.js"
+    },
+    {
+     "key": "y2k2",
+     "label": "Second flat lay",
+     "kind": "image",
+     "size": "1408x1760",
+     "file": "assets/y2k2.jpg",
+     "where": "every y2k2.jpg in page.html and assets/film.js"
+    },
+    {
+     "key": "desk",
+     "label": "Desk with an old computer",
+     "kind": "image",
+     "size": "1792x1344",
+     "file": "assets/desk.jpg",
+     "where": "every desk.jpg in page.html and assets/film.js"
+    },
+    {
+     "key": "desk2",
+     "label": "Second desk picture",
+     "kind": "image",
+     "size": "1408x1760",
+     "file": "assets/desk2.jpg",
+     "where": "every desk2.jpg in page.html and assets/film.js"
+    },
+    {
+     "key": "lily",
+     "label": "Potted flower",
+     "kind": "image",
+     "size": "1408x1760",
+     "file": "assets/lily.jpg",
+     "where": "every lily.jpg in page.html and assets/film.js"
+    },
+    {
+     "key": "lily2",
+     "label": "Flower close-up",
+     "kind": "image",
+     "size": "1408x1760",
+     "file": "assets/lily2.jpg",
+     "where": "every lily2.jpg in page.html and assets/film.js"
+    },
+    {
+     "key": "book",
+     "label": "Blank notebook on a desk, seen from above. The page overlay is placed for this picture: keep its layout",
+     "kind": "image",
+     "size": "1408x1760",
+     "file": "assets/book.jpg",
+     "where": "every book.jpg in page.html and assets/film.js"
+    },
+    {
+     "key": "thumb",
+     "label": "Small picture in the phone message",
+     "kind": "image",
+     "size": "560x324",
+     "file": "assets/thumb.jpg",
+     "where": "every thumb.jpg in page.html and assets/film.js"
+    },
+    {
+     "key": "statue",
+     "label": "Statue or person cut-out, clear background, head at the top",
+     "kind": "image",
+     "size": "1152x1664",
+     "file": "assets/statue.webp",
+     "where": "every statue.webp in page.html and assets/film.js"
+    },
+    {
+     "key": "dove2-cut",
+     "label": "Bird cut-out, clear background, facing right",
+     "kind": "image",
+     "size": "1129x1452",
+     "file": "assets/dove2-cut.webp",
+     "where": "every dove2-cut.webp in page.html and assets/film.js"
+    }
+   ],
+   "tags": [
+    "y2k",
+    "pink",
+    "reel",
+    "three.js",
+    "music",
+    "collage",
+    "retro computer",
+    "flip phone",
+    "pixel"
+   ],
+   "hash": "30e919576ce0",
+   "hasSource": true,
+   "previewBytes": 4610302,
+   "zip": {
+    "bytes": 7059767,
+    "hash": "4d4de688"
+   },
+   "published": "2027-01-01",
+   "modified": "2027-01-01"
+  },
+  {
+   "id": "open-museum",
+   "title": "Open museum",
+   "summary": "A 33 s launch film: a painted figure walks off the museum wall, a wave floods the frame, 190 works fly past.",
+   "category": "launch",
+   "tier": "free",
+   "length": 33.4,
+   "aspect": "16:9",
+   "structure": "hook with a cut-out lifting off its painting, promise, walk into a seascape, wave print flood, deep zoom to a brush stroke, 3D wall of works, painting into pieces into a new poster, end card",
+   "inputs": [
+    {
+     "key": "hook1",
+     "label": "Hook, first line",
+     "default": "JUST",
+     "where": "#hook .line:nth-child(1) span, WORDS.hook1 in page.html"
+    },
+    {
+     "key": "hook2",
+     "label": "Hook, second line",
+     "default": "HANGING",
+     "where": "#hook .line:nth-child(2) span, WORDS.hook2 in page.html"
+    },
+    {
+     "key": "hook3",
+     "label": "Hook, third line",
+     "default": "THERE?",
+     "where": "#hook .line:nth-child(3) span, WORDS.hook3 in page.html"
+    },
+    {
+     "key": "work",
+     "label": "Title of the first painting",
+     "default": "A Matador",
+     "where": "#w-work, WORDS.work in page.html"
+    },
+    {
+     "key": "workBy",
+     "label": "Artist and year of the first painting",
+     "default": "Édouard Manet, 1866–67. Public domain.",
+     "where": "#w-workBy, WORDS.workBy in page.html"
+    },
+    {
+     "key": "cut",
+     "label": "Cut-out button",
+     "default": "Cut out",
+     "where": "WORDS.cut in page.html"
+    },
+    {
+     "key": "scale",
+     "label": "Control bar: size label",
+     "default": "Scale",
+     "where": "WORDS.scale in page.html"
+    },
+    {
+     "key": "shadow",
+     "label": "Control bar: shadow label",
+     "default": "Shadow",
+     "where": "WORDS.shadow in page.html"
+    },
+    {
+     "key": "on",
+     "label": "Control bar: shadow state",
+     "default": "on",
+     "where": "WORDS.on in page.html"
+    },
+    {
+     "key": "exportAs",
+     "label": "Control bar: export button",
+     "default": "Export PNG",
+     "where": "WORDS.exportAs in page.html"
+    },
+    {
+     "key": "zoomLabel",
+     "label": "Zoom control label",
+     "default": "Zoom",
+     "where": "WORDS.zoomLabel in page.html"
+    },
+    {
+     "key": "download",
+     "label": "Small tag over the wall",
+     "default": "Public domain. Download any of it.",
+     "where": "WORDS.download in page.html"
+    },
+    {
+     "key": "promise1",
+     "label": "Promise, first line",
+     "default": "TAKE IT",
+     "where": "#promise .line:nth-child(1) span, WORDS.promise1 in page.html"
+    },
+    {
+     "key": "promise2",
+     "label": "Promise, second line",
+     "default": "OFF THE",
+     "where": "#promise .line:nth-child(2) span, WORDS.promise2 in page.html"
+    },
+    {
+     "key": "promise3",
+     "label": "Promise, third line",
+     "default": "WALL.",
+     "where": "#promise .line:nth-child(3) span, WORDS.promise3 in page.html"
+    },
+    {
+     "key": "place",
+     "label": "Move feature, first line",
+     "default": "PUT IT",
+     "where": "#place .line:nth-child(1) span, WORDS.place in page.html"
+    },
+    {
+     "key": "place2",
+     "label": "Move feature, second line",
+     "default": "ANYWHERE.",
+     "where": "#place .line:nth-child(2) span, WORDS.place2 in page.html"
+    },
+    {
+     "key": "sea",
+     "label": "Wave feature line",
+     "default": "BORROW THE SEA.",
+     "where": "WORDS.sea in page.html"
+    },
+    {
+     "key": "zoomWork",
+     "label": "Title of the zoomed painting",
+     "default": "Wheat Field",
+     "where": "#w-zoomWork, WORDS.zoomWork in page.html"
+    },
+    {
+     "key": "zoomBy",
+     "label": "Artist and year of the zoomed painting",
+     "default": "Van Gogh, 1889",
+     "where": "#w-zoomBy, WORDS.zoomBy in page.html"
+    },
+    {
+     "key": "zoom",
+     "label": "Zoom feature line",
+     "default": "EVERY BRUSH STROKE.",
+     "where": "WORDS.zoom in page.html"
+    },
+    {
+     "key": "all",
+     "label": "Wall of works line",
+     "default": "ALL OF IT.",
+     "where": "WORDS.all in page.html"
+    },
+    {
+     "key": "make1",
+     "label": "Poster moment, first line",
+     "default": "MAKE IT",
+     "where": "WORDS.make1 in page.html"
+    },
+    {
+     "key": "make2",
+     "label": "Poster moment, second line",
+     "default": "YOURS.",
+     "where": "WORDS.make2 in page.html"
+    },
+    {
+     "key": "name",
+     "label": "App name",
+     "default": "UNHANG",
+     "where": "WORDS.name in page.html"
+    },
+    {
+     "key": "line1",
+     "label": "End line, first half",
+     "default": "Cut out, zoom in and reuse",
+     "where": "WORDS.line1 in page.html"
+    },
+    {
+     "key": "line2",
+     "label": "End line, second half",
+     "default": "public domain art.",
+     "where": "WORDS.line2 in page.html"
+    },
+    {
+     "key": "free",
+     "label": "Price chip",
+     "default": "FREE.",
+     "where": "WORDS.free in page.html"
+    },
+    {
+     "key": "poster1",
+     "label": "Made poster, first word",
+     "default": "NIGHT",
+     "where": "WORDS.poster1 in page.html"
+    },
+    {
+     "key": "poster2",
+     "label": "Made poster, second word",
+     "default": "MARKET",
+     "where": "WORDS.poster2 in page.html"
+    },
+    {
+     "key": "posterLine",
+     "label": "Made poster, date line",
+     "default": "Saturday 9 June, Pier 4",
+     "where": "WORDS.posterLine in page.html"
+    }
+   ],
+   "slots": [
+    {
+     "key": "painting",
+     "label": "First figure: remake matador.jpg, -hole.jpg, -cut.webp, -outline.webp and -shadow.webp together. This one is the painting",
+     "kind": "image",
+     "size": "1052x1600",
+     "file": "assets/matador.jpg",
+     "where": "every matador.jpg in page.html"
+    },
+    {
+     "key": "painting-hole",
+     "label": "First figure: remake matador.jpg, -hole.jpg, -cut.webp, -outline.webp and -shadow.webp together. This one is the painting with a blank where the figure was",
+     "kind": "image",
+     "size": "1052x1600",
+     "file": "assets/matador-hole.jpg",
+     "where": "every matador-hole.jpg in page.html"
+    },
+    {
+     "key": "figure",
+     "label": "First figure: remake matador.jpg, -hole.jpg, -cut.webp, -outline.webp and -shadow.webp together. This one is the figure, clear background",
+     "kind": "image",
+     "size": "1029x1500",
+     "file": "assets/matador-cut.webp",
+     "where": "every matador-cut.webp in page.html"
+    },
+    {
+     "key": "figure-outline",
+     "label": "First figure: remake matador.jpg, -hole.jpg, -cut.webp, -outline.webp and -shadow.webp together. This one is the outline of the figure",
+     "kind": "image",
+     "size": "1053x1524",
+     "file": "assets/matador-outline.webp",
+     "where": "every matador-outline.webp in page.html"
+    },
+    {
+     "key": "figure-shadow",
+     "label": "First figure: remake matador.jpg, -hole.jpg, -cut.webp, -outline.webp and -shadow.webp together. This one is the shadow of the figure",
+     "kind": "image",
+     "size": "318x435",
+     "file": "assets/matador-shadow.webp",
+     "where": "every matador-shadow.webp in page.html"
+    },
+    {
+     "key": "landscape",
+     "label": "Wide painting the figure walks into",
+     "kind": "image",
+     "size": "1920x1080",
+     "file": "assets/sea.jpg",
+     "where": "every sea.jpg in page.html"
+    },
+    {
+     "key": "print",
+     "label": "Tall print that floods the frame",
+     "kind": "image",
+     "size": "1300x1931",
+     "file": "assets/naruto.jpg",
+     "where": "every naruto.jpg in page.html"
+    },
+    {
+     "key": "zoomed",
+     "label": "Painting for the deep zoom",
+     "kind": "image",
+     "size": "2200x1727",
+     "file": "assets/wheat.jpg",
+     "where": "every wheat.jpg in page.html"
+    },
+    {
+     "key": "detail",
+     "label": "Sharp crop of the zoomed painting, from the same place in the picture",
+     "kind": "image",
+     "size": "1100x620",
+     "file": "assets/wheat-detail.jpg",
+     "where": "every wheat-detail.jpg in page.html"
+    },
+    {
+     "key": "flower",
+     "label": "Painting that breaks into pieces",
+     "kind": "image",
+     "size": "1000x1242",
+     "file": "assets/sunflowers.jpg",
+     "where": "every sunflowers.jpg in page.html"
+    },
+    {
+     "key": "plate",
+     "label": "Botanical plate with clear background, on the made poster",
+     "kind": "image",
+     "size": "1083x1400",
+     "file": "assets/lily.webp",
+     "where": "every lily.webp in page.html"
+    },
+    {
+     "key": "wall-of-works",
+     "label": "Grid of 16 x 12 works, each cell 192x240",
+     "kind": "image",
+     "size": "3072x2880",
+     "file": "assets/atlas.jpg",
+     "where": "every atlas.jpg in page.html"
+    },
+    {
+     "key": "wall",
+     "label": "Wall surface",
+     "kind": "image",
+     "size": "1920x1080",
+     "file": "assets/wall.jpg",
+     "where": "every wall.jpg in page.html"
+    }
+   ],
+   "tags": [
+    "art",
+    "museum",
+    "cut-out",
+    "collage",
+    "three.js",
+    "zoom",
+    "poster",
+    "launch"
+   ],
+   "hash": "28aa78df6d99",
+   "hasSource": true,
+   "previewBytes": 4544690,
+   "zip": {
+    "bytes": 8063727,
+    "hash": "5b00d19f"
+   },
+   "published": "2027-01-01",
+   "modified": "2027-01-01"
+  },
+  {
+   "id": "field-recorder",
+   "title": "Field recorder",
+   "summary": "A 33 s launch film: a 3D pocket recorder, real places, and pictures cut by the waveform of what it hears.",
+   "category": "launch",
+   "tier": "free",
+   "length": 33,
+   "aspect": "16:9",
+   "structure": "waveform bars on a market, red line, 3D recorder, claim, rain footage through a slit, market rows, forest columns, harbour breath, button press, bar wall, end card",
+   "inputs": [
+    {
+     "key": "hook",
+     "label": "Hook, three words at most",
+     "default": "Hear this?",
+     "where": "#w-hook, WORDS.hook in page.html"
+    },
+    {
+     "key": "maker",
+     "label": "Maker name, one short word",
+     "default": "Tolland",
+     "where": "#w-maker, WORDS.maker in page.html"
+    },
+    {
+     "key": "model",
+     "label": "Model name",
+     "default": "R1",
+     "where": "#w-model, WORDS.model in page.html"
+    },
+    {
+     "key": "line",
+     "label": "The claim; the screen splits it after each comma",
+     "default": "Records places, not meetings.",
+     "where": "#w-line, WORDS.line in page.html"
+    },
+    {
+     "key": "detail",
+     "label": "Three short facts, split by commas",
+     "default": "two capsules, one red button, no transcripts",
+     "where": "WORDS.detail in page.html"
+    },
+    {
+     "key": "rain",
+     "label": "First place",
+     "default": "Rain",
+     "where": "#w-rain, WORDS.rain in page.html"
+    },
+    {
+     "key": "market",
+     "label": "Second place",
+     "default": "Market",
+     "where": "#w-market, WORDS.market in page.html"
+    },
+    {
+     "key": "forest",
+     "label": "Third place",
+     "default": "Forest",
+     "where": "#w-forest, WORDS.forest in page.html"
+    },
+    {
+     "key": "harbour",
+     "label": "Fourth place",
+     "default": "Harbour",
+     "where": "#w-harbour, WORDS.harbour in page.html"
+    },
+    {
+     "key": "press",
+     "label": "Line before the spectacle",
+     "default": "Press once.",
+     "where": "WORDS.press in page.html"
+    },
+    {
+     "key": "all",
+     "label": "Spectacle line",
+     "default": "Keep all of it.",
+     "where": "WORDS.all in page.html"
+    },
+    {
+     "key": "price",
+     "label": "Price",
+     "default": "$249",
+     "where": "#w-price, WORDS.price in page.html"
+    },
+    {
+     "key": "ships",
+     "label": "Date",
+     "default": "ships 9 March",
+     "where": "#w-ships, WORDS.ships in page.html"
+    }
+   ],
+   "slots": [
+    {
+     "key": "market-stall",
+     "label": "The hook photograph, seen through bars",
+     "kind": "image",
+     "size": "1920x1280",
+     "file": "assets/market-stall.jpg",
+     "where": "assets/market-stall.jpg"
+    },
+    {
+     "key": "market-mat",
+     "label": "Second place, seen from above",
+     "kind": "image",
+     "size": "1920x1280",
+     "file": "assets/market-mat.jpg",
+     "where": "assets/market-mat.jpg"
+    },
+    {
+     "key": "forest",
+     "label": "Third place, tall shapes",
+     "kind": "image",
+     "size": "1700x1133",
+     "file": "assets/forest.jpg",
+     "where": "assets/forest.jpg"
+    },
+    {
+     "key": "harbour",
+     "label": "Fourth place, calm",
+     "kind": "image",
+     "size": "1920x1080",
+     "file": "assets/harbour.jpg",
+     "where": "assets/harbour.jpg"
+    },
+    {
+     "key": "platform",
+     "label": "The spectacle photograph, with depth",
+     "kind": "image",
+     "size": "1920x1280",
+     "file": "assets/platform.jpg",
+     "where": "assets/platform.jpg"
+    }
+   ],
+   "tags": [
+    "launch",
+    "product",
+    "three.js",
+    "waveform",
+    "footage",
+    "hardware",
+    "editorial"
+   ],
+   "hash": "1e9ea3c262a8",
+   "hasSource": true,
+   "previewBytes": 3164924,
+   "zip": {
+    "bytes": 7903880,
+    "hash": "5878210d"
+   },
+   "published": "2027-01-01",
+   "modified": "2027-01-01"
+  },
+  {
    "id": "studio-reel",
    "title": "Studio reel",
    "summary": "An 18 s showreel: letters burn on, a pixel computer turns, and your films fly in a ring and a grid.",
@@ -584,6 +1515,79 @@
    "modified": "2026-12-29"
   },
   {
+   "id": "swap-field",
+   "title": "Swap field",
+   "summary": "A 10 s countdown in two colours: waves invert a field of tiny marks into 3, 2, 1, then the event name and date.",
+   "category": "launch",
+   "tier": "free",
+   "length": 10,
+   "aspect": "16:9",
+   "structure": "stripes drift behind the name, three waves build 3, 2, 1, the name, date and place open in boxes, one last wave inverts everything",
+   "inputs": [
+    {
+     "key": "name",
+     "label": "Event name",
+     "default": "SALTWORKS",
+     "where": "#name"
+    },
+    {
+     "key": "lead",
+     "label": "Line under the name before the count",
+     "default": "Doors open in",
+     "where": "#lead"
+    },
+    {
+     "key": "kind",
+     "label": "What it is",
+     "default": "Sound and print fair",
+     "where": "#kind"
+    },
+    {
+     "key": "date",
+     "label": "Date",
+     "default": "14 June",
+     "where": "#date"
+    },
+    {
+     "key": "place",
+     "label": "Place",
+     "default": "Pier 9, Osthaven",
+     "where": "#place"
+    },
+    {
+     "key": "dark",
+     "label": "Dark colour",
+     "default": "#222b12",
+     "where": ":root --dark"
+    },
+    {
+     "key": "light",
+     "label": "Light colour",
+     "default": "#ffb4c8",
+     "where": ":root --light"
+    }
+   ],
+   "slots": [],
+   "tags": [
+    "countdown",
+    "event",
+    "two colour",
+    "pattern",
+    "launch",
+    "date"
+   ],
+   "style": "Two colours only",
+   "hash": "d5a02a306770",
+   "hasSource": true,
+   "previewBytes": 1113838,
+   "zip": {
+    "bytes": 55870,
+    "hash": "19f9357e"
+   },
+   "published": "2027-01-01",
+   "modified": "2027-01-01"
+  },
+  {
    "id": "cut-paper-titles",
    "title": "Cut paper titles",
    "summary": "A 12 s thriller title sequence in cut paper: a key, a staircase, a door, then the sheets shut to a slit and tear open.",
@@ -901,6 +1905,145 @@
    "modified": "2026-12-30"
   },
   {
+   "id": "bottle-wheel",
+   "title": "Bottle wheel",
+   "summary": "A 10 s range ad: glass bottles ride a turning wheel, one flavour a stop, then a fast spin into the line-up.",
+   "category": "product",
+   "tier": "free",
+   "length": 10,
+   "aspect": "9:16",
+   "structure": "three flavour stops on a turning wheel, one fast spin through the range, the brake lands on six bottles under the brand",
+   "inputs": [
+    {
+     "key": "top",
+     "label": "Line over the flavour",
+     "default": "Millrace sodas",
+     "where": "#top"
+    },
+    {
+     "key": "label-brand",
+     "label": "Brand on the bottle labels",
+     "default": "MILLRACE",
+     "where": "#flavours, data-brand"
+    },
+    {
+     "key": "rim",
+     "label": "Words round the wheel",
+     "default": "PRESSED AT THE MILL   BOTTLED BY HAND   NOTHING FAKE   ",
+     "where": "#flavours, data-rim"
+    },
+    {
+     "key": "flavour-1",
+     "label": "Flavour 1: name, colours (data-ground, ink, liquid, label, band), note and fruit (stalks, root, plums, quince, leaves, slice)",
+     "default": "Rhubarb",
+     "where": "#flavours li:nth-child(1), data-name"
+    },
+    {
+     "key": "note-1",
+     "label": "Line under flavour 1",
+     "default": "Forced rhubarb and lemon.",
+     "where": "#flavours li:nth-child(1), data-note"
+    },
+    {
+     "key": "flavour-2",
+     "label": "Flavour 2: name, colours (data-ground, ink, liquid, label, band), note and fruit (stalks, root, plums, quince, leaves, slice)",
+     "default": "Ginger",
+     "where": "#flavours li:nth-child(2), data-name"
+    },
+    {
+     "key": "note-2",
+     "label": "Line under flavour 2",
+     "default": "Root ginger, brewed hot.",
+     "where": "#flavours li:nth-child(2), data-note"
+    },
+    {
+     "key": "flavour-3",
+     "label": "Flavour 3: name, colours (data-ground, ink, liquid, label, band), note and fruit (stalks, root, plums, quince, leaves, slice)",
+     "default": "Damson",
+     "where": "#flavours li:nth-child(3), data-name"
+    },
+    {
+     "key": "note-3",
+     "label": "Line under flavour 3",
+     "default": "Hedgerow damsons.",
+     "where": "#flavours li:nth-child(3), data-note"
+    },
+    {
+     "key": "flavour-4",
+     "label": "Flavour 4: name, colours (data-ground, ink, liquid, label, band), note and fruit (stalks, root, plums, quince, leaves, slice)",
+     "default": "Quince",
+     "where": "#flavours li:nth-child(4), data-name"
+    },
+    {
+     "key": "flavour-5",
+     "label": "Flavour 5: name, colours (data-ground, ink, liquid, label, band), note and fruit (stalks, root, plums, quince, leaves, slice)",
+     "default": "Sorrel",
+     "where": "#flavours li:nth-child(5), data-name"
+    },
+    {
+     "key": "flavour-6",
+     "label": "Flavour 6: name, colours (data-ground, ink, liquid, label, band), note and fruit (stalks, root, plums, quince, leaves, slice)",
+     "default": "Blood orange",
+     "where": "#flavours li:nth-child(6), data-name"
+    },
+    {
+     "key": "brand",
+     "label": "End brand name",
+     "default": "Millrace",
+     "where": "#brand"
+    },
+    {
+     "key": "sub",
+     "label": "End line",
+     "default": "Six small sodas.",
+     "where": "#sub"
+    },
+    {
+     "key": "count",
+     "label": "Last line",
+     "default": "At the mill shop",
+     "where": "#count"
+    },
+    {
+     "key": "wheel",
+     "label": "Wheel colour",
+     "default": "#16232a",
+     "where": ":root --wheel"
+    },
+    {
+     "key": "cream",
+     "label": "Rim and note colour",
+     "default": "#f6ecd9",
+     "where": ":root --cream"
+    },
+    {
+     "key": "end-ground",
+     "label": "End ground",
+     "default": "#ef6a48",
+     "where": ":root --end-ground"
+    }
+   ],
+   "slots": [],
+   "tags": [
+    "drink",
+    "range",
+    "flavours",
+    "bottles",
+    "food",
+    "vertical"
+   ],
+   "style": "Glass bottles stand on the rim of a large dark wheel that turns",
+   "hash": "7bbcad8c16df",
+   "hasSource": true,
+   "previewBytes": 1574086,
+   "zip": {
+    "bytes": 52216,
+    "hash": "9eb2d900"
+   },
+   "published": "2027-01-01",
+   "modified": "2027-01-01"
+  },
+  {
    "id": "transit-roadmap",
    "title": "Transit roadmap",
    "summary": "A plan drawn as a metro map: five lines meet at two interchanges, then the camera pulls back to the whole map.",
@@ -1015,6 +2158,116 @@
    },
    "published": "2026-12-28",
    "modified": "2026-12-29"
+  },
+  {
+   "id": "washing-line-lyrics",
+   "title": "Washing line lyric video",
+   "summary": "A 14 s lyric video: each word is pegged up as laundry on its beat, then the whole verse swings in one gust.",
+   "category": "art",
+   "tier": "free",
+   "length": 14,
+   "aspect": "16:9",
+   "structure": "words peg onto a line on their beats, the camera drops line by line, pulls back to four full lines with a title tag",
+   "inputs": [
+    {
+     "key": "line-1",
+     "label": "Lyric line 1",
+     "default": "I pegged my Monday on the line",
+     "where": "#song li:nth-child(1)"
+    },
+    {
+     "key": "line-2",
+     "label": "Lyric line 2",
+     "default": "the wind tried on my shirt",
+     "where": "#song li:nth-child(2)"
+    },
+    {
+     "key": "line-3",
+     "label": "Lyric line 3",
+     "default": "it waved one sleeve at your wall",
+     "where": "#song li:nth-child(3)"
+    },
+    {
+     "key": "line-4",
+     "label": "Lyric line 4",
+     "default": "come home and bring me in",
+     "where": "#song li:nth-child(4)"
+    },
+    {
+     "key": "title",
+     "label": "Song title",
+     "default": "Bring Me In",
+     "where": "#title"
+    },
+    {
+     "key": "artist",
+     "label": "Artist",
+     "default": "The Tansy Row Band",
+     "where": "#artist"
+    },
+    {
+     "key": "wall",
+     "label": "Wall colour",
+     "default": "#2d55a0",
+     "where": ":root --wall"
+    },
+    {
+     "key": "linen",
+     "label": "White cloth and line",
+     "default": "#f4ecd9",
+     "where": ":root --linen"
+    },
+    {
+     "key": "tomato",
+     "label": "Red cloth",
+     "default": "#df4f34",
+     "where": ":root --tomato"
+    },
+    {
+     "key": "mustard",
+     "label": "Yellow cloth",
+     "default": "#efb336",
+     "where": ":root --mustard"
+    },
+    {
+     "key": "mint",
+     "label": "Green cloth",
+     "default": "#a3d6c2",
+     "where": ":root --mint"
+    },
+    {
+     "key": "pink",
+     "label": "Pink cloth",
+     "default": "#f0a0ac",
+     "where": ":root --pink"
+    },
+    {
+     "key": "ink",
+     "label": "Print ink",
+     "default": "#17254a",
+     "where": ":root --ink"
+    }
+   ],
+   "slots": [],
+   "tags": [
+    "lyric video",
+    "music",
+    "laundry",
+    "cloth",
+    "kinetic type",
+    "handmade",
+    "typography"
+   ],
+   "style": "A sunlit washing yard on a blue limewashed brick wall",
+   "hash": "2f8666b0a101",
+   "hasSource": true,
+   "previewBytes": 2227872,
+   "zip": {
+    "bytes": 45662,
+    "hash": "2562c76b"
+   },
+   "published": "2027-01-01",
+   "modified": "2027-01-01"
   },
   {
    "id": "overprint-gig",
@@ -1234,6 +2487,74 @@
    },
    "published": "2026-12-28",
    "modified": "2026-12-29"
+  },
+  {
+   "id": "crowd-word",
+   "title": "Crowd spells the word",
+   "summary": "A hand-drawn queue rises into hundreds of walkers who spell your word, then the date and place.",
+   "category": "launch",
+   "tier": "free",
+   "length": 9,
+   "aspect": "1:1",
+   "structure": "close on a walking queue, the camera rises over hundreds, they settle into the word, a dog walks out, date and place are cut in below",
+   "inputs": [
+    {
+     "key": "word",
+     "label": "The word the crowd spells (3 to 6 letters)",
+     "default": "OPEN",
+     "where": "#word"
+    },
+    {
+     "key": "date",
+     "label": "Date",
+     "default": "SAT 12 JUNE",
+     "where": "#date"
+    },
+    {
+     "key": "place",
+     "label": "Place",
+     "default": "9 LANTERN ROW",
+     "where": "#place"
+    },
+    {
+     "key": "paper",
+     "label": "Paper",
+     "default": "#f6f2e9",
+     "where": ":root --paper"
+    },
+    {
+     "key": "ink",
+     "label": "Pen",
+     "default": "#16120f",
+     "where": ":root --ink"
+    },
+    {
+     "key": "accent",
+     "label": "The dog's collar and lead",
+     "default": "#f0391c",
+     "where": ":root --accent"
+    }
+   ],
+   "slots": [],
+   "tags": [
+    "crowd",
+    "opening",
+    "drop",
+    "teaser",
+    "hand drawn",
+    "square",
+    "word reveal"
+   ],
+   "style": "Black pen on white paper with long soft shadows",
+   "hash": "25026410a0a4",
+   "hasSource": true,
+   "previewBytes": 1944323,
+   "zip": {
+    "bytes": 8321,
+    "hash": "da36336e"
+   },
+   "published": "2027-01-01",
+   "modified": "2027-01-01"
   },
   {
    "id": "flap-board",
@@ -1481,6 +2802,98 @@
    "modified": "2026-12-29"
   },
   {
+   "id": "one-line-route",
+   "title": "One line route",
+   "summary": "A trip recap where one line draws road, ridge, bridge, ferry and the trip name, then shows it all.",
+   "category": "explainer",
+   "tier": "free",
+   "length": 12,
+   "aspect": "16:9",
+   "structure": "one line draws through four stops and becomes each landmark, writes the trip name by hand, then the camera pulls back to the whole route",
+   "inputs": [
+    {
+     "key": "stop-1",
+     "label": "First stop: name | distance",
+     "default": "Pellow Quay | 0",
+     "where": "#stop-1"
+    },
+    {
+     "key": "stop-2",
+     "label": "Second stop: name | distance",
+     "default": "High Tarn | 148",
+     "where": "#stop-2"
+    },
+    {
+     "key": "stop-3",
+     "label": "Bridge stop: name | distance",
+     "default": "Osier Bridge | 307",
+     "where": "#stop-3"
+    },
+    {
+     "key": "stop-4",
+     "label": "Last stop: name | distance",
+     "default": "Gannet Light | 462",
+     "where": "#stop-4"
+    },
+    {
+     "key": "title",
+     "label": "Trip name, lowercase, written by hand",
+     "default": "the marram way",
+     "where": "#title"
+    },
+    {
+     "key": "dates",
+     "label": "Dates line",
+     "default": "six days in May",
+     "where": "#dates"
+    },
+    {
+     "key": "unit",
+     "label": "Distance unit",
+     "default": "km",
+     "where": "#unit"
+    },
+    {
+     "key": "sea",
+     "label": "Sea",
+     "default": "#1d5566",
+     "where": ":root --sea"
+    },
+    {
+     "key": "land",
+     "label": "Land",
+     "default": "#8ea27a",
+     "where": ":root --land"
+    },
+    {
+     "key": "line",
+     "label": "Line",
+     "default": "#fff3d8",
+     "where": ":root --line"
+    }
+   ],
+   "slots": [],
+   "tags": [
+    "route",
+    "travel",
+    "map",
+    "trip recap",
+    "tour dates",
+    "line drawing",
+    "hand lettering"
+   ],
+   "style": "Flat printed layers with paper grain, offset shadows, an invented coast",
+   "hash": "00bae87c2e16",
+   "hasSource": true,
+   "previewBytes": 1428105,
+   "zip": {
+    "bytes": 35192,
+    "hash": "62f3b230"
+   },
+   "published": "2027-01-01",
+   "modified": "2027-01-01"
+  },
+  {
    "id": "radiant-lines",
    "title": "Radiant lines",
    "summary": "Op art titles: a dot sends rings that become a word, bulge, wind into a tunnel and open on a second word.",
@@ -1630,6 +3043,145 @@
    },
    "published": "2026-12-28",
    "modified": "2026-12-29"
+  },
+  {
+   "id": "track-card",
+   "title": "Track card",
+   "summary": "A 7.4 s sprint result: a foil card turns, races down a ruler track, and the time fills the frame.",
+   "category": "social-proof",
+   "tier": "free",
+   "length": 7.4,
+   "aspect": "9:16",
+   "structure": "a foil card turns to its front, a slanted wipe to a night track, the card races, the camera pushes in for the last 20 m, the time fills the frame",
+   "inputs": [
+    {
+     "key": "first",
+     "label": "First name, large",
+     "default": "TAMSIN",
+     "where": "#first span"
+    },
+    {
+     "key": "last",
+     "label": "Last name, large",
+     "default": "REYE",
+     "where": "#last span and #card-name"
+    },
+    {
+     "key": "full-name",
+     "label": "Full name, track and result screens",
+     "default": "Tamsin Reye",
+     "where": "#runner-name and #who-name"
+    },
+    {
+     "key": "club-code",
+     "label": "Club code, three letters",
+     "default": "HBR",
+     "where": "#code, #runner-club, #who-club"
+    },
+    {
+     "key": "club",
+     "label": "Club name on the card",
+     "default": "Harbour Road Athletics",
+     "where": "#card-club"
+    },
+    {
+     "key": "event",
+     "label": "Event",
+     "default": "100 m final",
+     "where": "#event-name and #what-event"
+    },
+    {
+     "key": "place",
+     "label": "Meet name",
+     "default": "Harbour Road meet",
+     "where": "#event-place"
+    },
+    {
+     "key": "lane",
+     "label": "Lane",
+     "default": "lane 4",
+     "where": "#lane and #runner-club"
+    },
+    {
+     "key": "time",
+     "label": "Time in seconds, two decimals (drives the clock)",
+     "default": "10.84",
+     "where": "#back-time"
+    },
+    {
+     "key": "reaction",
+     "label": "Stat 1: reaction in seconds",
+     "default": "0.131",
+     "where": "#stat-1 and #back-1"
+    },
+    {
+     "key": "speed",
+     "label": "Stat 2: top speed",
+     "default": "38.1",
+     "where": "#stat-2 and #back-2"
+    },
+    {
+     "key": "note",
+     "label": "Result note",
+     "default": "club record",
+     "where": "#what-note"
+    },
+    {
+     "key": "paper",
+     "label": "Light ground",
+     "default": "#dfe8e3",
+     "where": ":root --paper"
+    },
+    {
+     "key": "ink",
+     "label": "Dark ink",
+     "default": "#101820",
+     "where": ":root --ink"
+    },
+    {
+     "key": "night",
+     "label": "Track night",
+     "default": "#0d1a1f",
+     "where": ":root --night"
+    },
+    {
+     "key": "track",
+     "label": "Track colour",
+     "default": "#ff5126",
+     "where": ":root --track"
+    },
+    {
+     "key": "chalk",
+     "label": "Lane lines and clock",
+     "default": "#eef5f0",
+     "where": ":root --chalk"
+    },
+    {
+     "key": "volt",
+     "label": "Card highlight",
+     "default": "#c9ff4a",
+     "where": ":root --volt"
+    }
+   ],
+   "slots": [],
+   "tags": [
+    "sport",
+    "athlete",
+    "result",
+    "running",
+    "card",
+    "vertical"
+   ],
+   "style": "A foil-edged trading card with a sprinter of cut shapes",
+   "hash": "74b9d987ea00",
+   "hasSource": true,
+   "previewBytes": 641074,
+   "zip": {
+    "bytes": 47754,
+    "hash": "5be6b59f"
+   },
+   "published": "2027-01-01",
+   "modified": "2027-01-01"
   },
   {
    "id": "colour-sting",
@@ -1827,6 +3379,79 @@
    "modified": "2026-12-29"
   },
   {
+   "id": "shopfront-repaint",
+   "title": "Shopfront repaint",
+   "summary": "A 9 s before and after: a painter's cradle passes down a tired shopfront and leaves it restored.",
+   "category": "explainer",
+   "tier": "free",
+   "length": 9.2,
+   "aspect": "9:16",
+   "structure": "a faded shop, a cradle wipes it to fresh paint from top to bottom, the cradle is hauled away, the window warms and the line arrives",
+   "inputs": [
+    {
+     "key": "name",
+     "label": "Name on the sign",
+     "default": "TUCKWELL'S",
+     "where": "#name"
+    },
+    {
+     "key": "trade",
+     "label": "Line under the name",
+     "default": "BREAD AND BUNS SINCE 1926",
+     "where": "#trade"
+    },
+    {
+     "key": "line",
+     "label": "Closing line",
+     "default": "Open again Saturday 9 January.",
+     "where": "#line"
+    },
+    {
+     "key": "paint",
+     "label": "Shop paint",
+     "default": "#1f5647",
+     "where": ":root --paint"
+    },
+    {
+     "key": "awning",
+     "label": "Awning stripe",
+     "default": "#c2452f",
+     "where": ":root --awning"
+    },
+    {
+     "key": "gold",
+     "label": "Sign lettering",
+     "default": "#f0bc55",
+     "where": ":root --gold"
+    },
+    {
+     "key": "brick",
+     "label": "Brick",
+     "default": "#b96a4c",
+     "where": ":root --brick"
+    }
+   ],
+   "slots": [],
+   "tags": [
+    "before and after",
+    "renovation",
+    "shopfront",
+    "reopening",
+    "local business",
+    "wipe",
+    "vertical"
+   ],
+   "hash": "30a3415574e3",
+   "hasSource": true,
+   "previewBytes": 839004,
+   "zip": {
+    "bytes": 80374,
+    "hash": "09105746"
+   },
+   "published": "2027-01-01",
+   "modified": "2027-01-01"
+  },
+  {
    "id": "till-receipt",
    "title": "Till receipt",
    "summary": "A year in numbers printed on a pink till receipt, torn off, stamped and topped with a last ticket.",
@@ -1949,6 +3574,91 @@
    "modified": "2026-12-29"
   },
   {
+   "id": "key-letters",
+   "title": "Piano key hiring post",
+   "summary": "An 8 s hiring post: giant block letters press like piano keys, then slam into the one role.",
+   "category": "launch",
+   "tier": "free",
+   "length": 8,
+   "aspect": "9:16",
+   "structure": "a hook drops in as keys, a second line pushes it out, all rows slam into the role on a new ground, then place and address come in below",
+   "inputs": [
+    {
+     "key": "hook",
+     "label": "Hook, rows split by |",
+     "default": "EARLY | RISER?",
+     "where": "#hook"
+    },
+    {
+     "key": "lead",
+     "label": "Lead line, rows split by |",
+     "default": "WE | NEED | A NEW",
+     "where": "#lead"
+    },
+    {
+     "key": "role",
+     "label": "The role",
+     "default": "BAKER",
+     "where": "#role"
+    },
+    {
+     "key": "place",
+     "label": "Place",
+     "default": "IN OTTERBY",
+     "where": "#place"
+    },
+    {
+     "key": "address",
+     "label": "Address",
+     "default": "42 KILN ST",
+     "where": "#address"
+    },
+    {
+     "key": "apply",
+     "label": "How to apply",
+     "default": "APPLY BY HAND",
+     "where": "#apply"
+    },
+    {
+     "key": "ground",
+     "label": "First ground",
+     "default": "#ff4d1f",
+     "where": ":root --ground"
+    },
+    {
+     "key": "hit",
+     "label": "Ground on the big moment",
+     "default": "#ffc414",
+     "where": ":root --hit"
+    },
+    {
+     "key": "ink",
+     "label": "Letters",
+     "default": "#120d0a",
+     "where": ":root --ink"
+    }
+   ],
+   "slots": [],
+   "tags": [
+    "hiring",
+    "job post",
+    "vertical",
+    "kinetic type",
+    "typography",
+    "bakery"
+   ],
+   "style": "Black letters that fill the frame",
+   "hash": "63a47acae580",
+   "hasSource": true,
+   "previewBytes": 2647365,
+   "zip": {
+    "bytes": 6574,
+    "hash": "9cd18629"
+   },
+   "published": "2027-01-01",
+   "modified": "2027-01-01"
+  },
+  {
    "id": "moth-photogram",
    "title": "Moth photogram",
    "summary": "A 12 s loop of glowing moths in a cyanotype photogram, with one slow pull of focus and no text.",
@@ -2035,6 +3745,97 @@
    "modified": "2026-12-30"
   },
   {
+   "id": "read-along",
+   "title": "Read-along customer quote",
+   "summary": "A serif quote lights up word by word in a warm room, then the key phrase fills the frame.",
+   "category": "social-proof",
+   "tier": "free",
+   "length": 12,
+   "aspect": "16:9",
+   "structure": "a staircase quote with drawn objects in the lines lights word by word, the key phrase grows to the whole frame, then name and company",
+   "inputs": [
+    {
+     "key": "line-1",
+     "label": "Quote, line 1 ({needle} places the needle)",
+     "default": "I used to {needle} redo",
+     "where": ".line:nth-child(1)"
+    },
+    {
+     "key": "line-2",
+     "label": "Quote, line 2",
+     "default": "one seat in five.",
+     "where": ".line:nth-child(2)"
+    },
+    {
+     "key": "line-3",
+     "label": "Quote, line 3",
+     "default": "Now I stitch it once",
+     "where": ".line:nth-child(3)"
+    },
+    {
+     "key": "line-4",
+     "label": "Quote, line 4 (*key phrase*, {chair} places the chair)",
+     "default": "{chair} and *it stays put.*",
+     "where": ".line:nth-child(4)"
+    },
+    {
+     "key": "name",
+     "label": "Name",
+     "default": "Edda Marlow",
+     "where": "#name"
+    },
+    {
+     "key": "trade",
+     "label": "Trade and company",
+     "default": "upholsterer, Tallow Lane Workshop",
+     "where": "#trade"
+    },
+    {
+     "key": "wall",
+     "label": "Wall",
+     "default": "#2a1914",
+     "where": ":root --wall"
+    },
+    {
+     "key": "lamp",
+     "label": "Lamp light",
+     "default": "#ffb45e",
+     "where": ":root --lamp"
+    },
+    {
+     "key": "paper",
+     "label": "Lit words",
+     "default": "#f8ead2",
+     "where": ":root --paper"
+    },
+    {
+     "key": "fabric",
+     "label": "Fabric",
+     "default": "#b9482f",
+     "where": ":root --fabric"
+    }
+   ],
+   "slots": [],
+   "tags": [
+    "testimonial",
+    "quote",
+    "customer story",
+    "serif",
+    "word by word",
+    "craft"
+   ],
+   "style": "An evening workshop wall with a panel stripe and a dado rail",
+   "hash": "4fade9813b56",
+   "hasSource": true,
+   "previewBytes": 1426567,
+   "zip": {
+    "bytes": 50335,
+    "hash": "fb60524b"
+   },
+   "published": "2027-01-01",
+   "modified": "2027-01-01"
+  },
+  {
    "id": "sliced-type",
    "title": "Sliced type",
    "summary": "A talk title as kinetic poster type: huge condensed italics cut, repeated, waved and rolled until one line locks.",
@@ -2114,6 +3915,97 @@
    },
    "published": "2026-12-28",
    "modified": "2026-12-29"
+  },
+  {
+   "id": "tile-steps",
+   "title": "Tile steps",
+   "summary": "A 12 s how-to in three steps: a grid of flat tiles turns in waves into each picture, then into one whole image.",
+   "category": "explainer",
+   "tier": "free",
+   "length": 12,
+   "aspect": "1:1",
+   "structure": "a tile pattern turns into step 1, waves turn it into steps 2 and 3, then the whole grid turns into one last picture with a closing line",
+   "inputs": [
+    {
+     "key": "step-1",
+     "label": "Step 1 line",
+     "default": "Mix flour, water and yeast.",
+     "where": "#l1"
+    },
+    {
+     "key": "step-2",
+     "label": "Step 2 line",
+     "default": "Wait. The yeast blows bubbles.",
+     "where": "#l2"
+    },
+    {
+     "key": "step-3",
+     "label": "Step 3 line",
+     "default": "Bake. The bubbles set.",
+     "where": "#l3"
+    },
+    {
+     "key": "punch",
+     "label": "Closing line over the last picture",
+     "default": "Every hole was a bubble.",
+     "where": "#punch"
+    },
+    {
+     "key": "cream",
+     "label": "Cream",
+     "default": "#f0e7d3",
+     "where": ":root --cream"
+    },
+    {
+     "key": "navy",
+     "label": "Navy",
+     "default": "#222d4a",
+     "where": ":root --navy"
+    },
+    {
+     "key": "clay",
+     "label": "Clay",
+     "default": "#c65f3e",
+     "where": ":root --clay"
+    },
+    {
+     "key": "wheat",
+     "label": "Wheat",
+     "default": "#e6ac45",
+     "where": ":root --wheat"
+    },
+    {
+     "key": "sage",
+     "label": "Sage",
+     "default": "#86a48d",
+     "where": ":root --sage"
+    },
+    {
+     "key": "blush",
+     "label": "Blush",
+     "default": "#e9b3a0",
+     "where": ":root --blush"
+    }
+   ],
+   "slots": [],
+   "tags": [
+    "how-to",
+    "steps",
+    "recipe",
+    "tiles",
+    "geometric",
+    "square"
+   ],
+   "style": "A strict 12 by 12 grid of flat tiles",
+   "hash": "07298c9e6d06",
+   "hasSource": true,
+   "previewBytes": 1757600,
+   "zip": {
+    "bytes": 38015,
+    "hash": "21f93dfc"
+   },
+   "published": "2027-01-01",
+   "modified": "2027-01-01"
   },
   {
    "id": "build-times",
@@ -2248,6 +4140,109 @@
    },
    "published": "2026-12-27",
    "modified": "2026-12-29"
+  },
+  {
+   "id": "fruit-sticker-sale",
+   "title": "Fruit sticker sale",
+   "summary": "A 7 s sale offer: price stickers slap on to one huge pear, then the offer sticker lands and peels.",
+   "category": "product",
+   "tier": "free",
+   "length": 7.2,
+   "aspect": "1:1",
+   "structure": "one huge pear, seven oval stickers slap on faster and faster, a short wait, the big offer sticker lands and its corner lifts",
+   "inputs": [
+    {
+     "key": "shop",
+     "label": "Shop name: line one | line two",
+     "default": "Fairfold|Greengrocer",
+     "where": "#shop"
+    },
+    {
+     "key": "s1",
+     "label": "Sticker 1: top | big word | foot",
+     "default": "Pears|RIPE|eat today",
+     "where": "#s1"
+    },
+    {
+     "key": "s2",
+     "label": "Sticker 2",
+     "default": "Each|45p|or 3 for £1.20",
+     "where": "#s2"
+    },
+    {
+     "key": "s3",
+     "label": "Sticker 3",
+     "default": "Conference|JUICY|grade one",
+     "where": "#s3"
+    },
+    {
+     "key": "s4",
+     "label": "Sticker 4",
+     "default": "Per kilo|£2.40|loose",
+     "where": "#s4"
+    },
+    {
+     "key": "s5",
+     "label": "Sticker 5",
+     "default": "Orchard|LOCAL|9 miles away",
+     "where": "#s5"
+    },
+    {
+     "key": "s6",
+     "label": "Sticker 6",
+     "default": "Bag of 6|£2|firm",
+     "where": "#s6"
+    },
+    {
+     "key": "s7",
+     "label": "Sticker 7",
+     "default": "No wax|SWEET|as picked",
+     "where": "#s7"
+    },
+    {
+     "key": "offer",
+     "label": "Offer sticker: top | line one | line two | foot",
+     "default": "All pears|A THIRD|OFF|till Sunday 10 Jan",
+     "where": "#offer"
+    },
+    {
+     "key": "ground",
+     "label": "Background",
+     "default": "#1f3f99",
+     "where": ":root --ground"
+    },
+    {
+     "key": "red",
+     "label": "Offer red",
+     "default": "#d63a26",
+     "where": ":root --red"
+    },
+    {
+     "key": "yellow",
+     "label": "Sticker yellow",
+     "default": "#f7c531",
+     "where": ":root --yellow"
+    }
+   ],
+   "slots": [],
+   "tags": [
+    "sale",
+    "offer",
+    "stickers",
+    "greengrocer",
+    "print",
+    "halftone",
+    "square"
+   ],
+   "hash": "95436c08c1a6",
+   "hasSource": true,
+   "previewBytes": 707310,
+   "zip": {
+    "bytes": 78243,
+    "hash": "8adc867e"
+   },
+   "published": "2027-01-01",
+   "modified": "2027-01-01"
   },
   {
    "id": "release-notes",

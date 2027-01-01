@@ -10,6 +10,7 @@ import { jsonLdScript, breadcrumbSchema } from "../../lib/schema";
 import { RESOURCES, resourceGroups, type Item } from "../../lib/content/resources";
 import { llmsFull, llmsText } from "../../lib/llms";
 import { renderMarkdown } from "../../lib/md/registry";
+import { Collection } from "./Collection";
 import "../components/study.css";
 import "../components/intent.css";
 import "./resources.css";
@@ -90,25 +91,9 @@ export default async function Resources() {
             <Toc items={[{ href: "#topics", label: RESOURCES.topicsTitle }, { href: "#vawe", label: RESOURCES.ownTitle }]} label={RESOURCES.tocLabel} />
           </section>
 
-          <section className="rs-group" id="topics">
-            <h2>{RESOURCES.topicsTitle}</h2>
-            <ul className="rs-list">
-              {TOPICS.map((t) => (
-                <li key={t.id}>
-                  <a className="rs-row rs-topic" href={topicPath(t.id)}>
-                    <span className="rs-body">
-                      <span className="rs-title">{t.title}</span>
-                      <span className="rs-line">{t.description}</span>
-                      <span className="rs-source">{t.links.length} links</span>
-                    </span>
-                    <span className="arw" aria-hidden="true">
-                      <Icon name="arrow" size={16} />
-                    </span>
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </section>
+          <div id="topics">
+            <Collection groups={TOPICS.map((t) => ({ id: t.id, title: t.title, path: topicPath(t.id), description: t.description, links: t.links }))} />
+          </div>
 
           <h2 className="rs-own" id="vawe">{RESOURCES.ownTitle}</h2>
 

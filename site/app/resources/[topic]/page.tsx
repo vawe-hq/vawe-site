@@ -6,7 +6,8 @@ import { pageMetadata } from "../../components/seo";
 import { PageTop } from "../../components/Xp";
 import { jsonLdScript, breadcrumbSchema } from "../../../lib/schema";
 import { linkListSchema } from "../../../lib/schema-content";
-import { CHECKED, TOPICS, domainOf, facts, ownLinks, topicById, topicPath } from "../../../lib/content/resource-topics";
+import { CHECKED, TOPICS, ownLinks, topicById, topicPath } from "../../../lib/content/resource-topics";
+import { domainOf, facts, marks } from "../../../lib/resource-links";
 import { RESOURCES } from "../../../lib/content/resources";
 import "../../components/study.css";
 import "../../components/intent.css";
@@ -59,6 +60,7 @@ export default async function ResourceTopic({ params }: Props) {
                       <span className="rs-source">
                         <b>{domainOf(l.url)}</b> · {facts(l)}
                       </span>
+                      {l.inVideo ? <span className="rs-marks">{marks(l).map((m) => <span key={m}>{m}</span>)}</span> : null}
                     </span>
                     <span className="arw" aria-hidden="true">
                       <Icon name="external" size={16} />

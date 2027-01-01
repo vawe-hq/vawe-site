@@ -98,15 +98,16 @@ export const resourceGroups = (sizes?: FileSizes): Group[] => [
   {
     id: "skills",
     title: "Agent skills",
-    lead: "Six SKILL.md files in the skills/ folder of the GitHub repo.",
+    lead: "Seven SKILL.md files in the skills/ folder of the GitHub repo.",
     tile: "skills",
     items: [
-      skill("html-to-video", "Start here: make a film from one HTML page when none exists yet."),
-      skill("vawe-brief", "Ask for the missing facts, then write the film’s brief."),
       skill("vawe-page", "Write page.html: audio tags, springs and the usual first-draft mistakes."),
       skill("vawe-transitions", "Plan what carries over at every cut."),
       skill("vawe-critique", "Review a rendered film in a fresh session."),
-      skill("vawe-reference", "Match a reference film, line by line."),
+      skill("vawe-reference-to-template", "Turn a reference video and a song into your own film, then into a template."),
+      skill("vawe-threejs-film", "Build a 3D film on the beat with three.js."),
+      skill("vawe-gradients", "Make a moving gradient that comes from real light."),
+      skill("vawe-approve", "Give your OK on a film. Only a person can run it."),
     ],
   },
   {
@@ -155,14 +156,14 @@ export const resourceGroups = (sizes?: FileSizes): Group[] => [
 export const RESOURCES = {
   path: "/resources",
   meta: {
-    title: "Motion graphics and video-from-code resources | vawe",
-    description: "References, tools and free assets for making video with code: easing, web animation, ffmpeg, sound, fonts, colour, shaders, 3D and motion design.",
+    title: "Video and motion design resources: free assets and tools | vawe",
+    description: "Free footage, sounds, fonts, 3D, motion capture, effects and references for video makers. Each asset says if you can use it and share it.",
   } as Meta,
   crumb: { current: "Resources" } as Crumb,
-  h1: "Resources for video and motion by code",
+  h1: "Everything you need to make a video",
   lede: (topics: number, links: number, checked: string) =>
-    `${links} references, tools and assets on other sites, in ${topics} topics. The links were checked on ${checked}. Below them are the pages and files of vawe itself.`,
-  topicsTitle: "Topics",
+    `${links} places to get footage, sounds, fonts, 3D, effects and ideas, in ${topics} topics. Each asset says if you can use it in your video, and if you can pass the file on. Checked on ${checked}.`,
+  topicsTitle: "The collection",
   ownTitle: "From vawe",
   tocLabel: "Groups",
 };

@@ -109,10 +109,10 @@ export default function AiAgents() {
             <div className="isec-text">
               <h2>Skills teach the parts that are not defaults.</h2>
               <p>
-                The repo ships skills an agent loads on demand: <code>vawe-brief</code> turns a
-                request into a brief, <code>vawe-page</code> writes the page, <code>vawe-critique</code>{" "}
-                looks at a render as a fresh session, and <code>vawe-reference</code> matches a
-                reference video. <code>AGENTS.md</code> holds only what an agent would get wrong on
+                The repo ships skills an agent loads on demand: <code>vawe-page</code> writes the
+                page, <code>vawe-transitions</code> plans each cut, <code>vawe-critique</code> looks at
+                a render as a fresh session, and <code>vawe-reference-to-template</code> turns a
+                reference video into your own film. <code>AGENTS.md</code> holds only what an agent would get wrong on
                 its own: the page contract, the motion rules that are not its defaults, and the
                 first-draft habits it should not ship.
               </p>

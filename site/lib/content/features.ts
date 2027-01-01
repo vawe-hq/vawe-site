@@ -53,7 +53,7 @@ export const FEATURES_BARS: { label: string; s: number }[] = [
   { label: "moth-photogram, seconds 4 to 6 only", s: 6.8 },
 ];
 
-const SKILLS = "html-to-video, vawe-brief, vawe-page, vawe-critique, vawe-transitions and vawe-reference";
+const SKILLS = "vawe-page, vawe-transitions, vawe-critique, vawe-reference-to-template, vawe-threejs-film and vawe-gradients";
 
 export const FEATURES = {
   path: "/features",

@@ -65,7 +65,7 @@
 
 .phead p.rs-checked{font-size:var(--fs-label);color:var(--dim);white-space:normal}
 .rs-list h3,.rs-group h3{font-size:var(--fs-ui);font-weight:600;margin-top:var(--sp-5)}
-.rs-row.rs-out,.rs-row.rs-topic{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"body arw"}
+.rs-row.rs-out{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"body arw"}
 .rs-source{font-family:var(--font-mono),monospace;font-size:var(--fs-label);color:var(--dim);overflow-wrap:anywhere}
 .rs-source b{font-weight:400;color:var(--muted)}
 .rs-chips{list-style:none;display:flex;flex-wrap:wrap;gap:var(--sp-2);margin-top:var(--sp-3)}
@@ -74,3 +74,18 @@
 .rs-chips a:focus-visible{outline:var(--focus-ring);outline-offset:2px}
 @media (hover:hover){.rs-chips a:hover{background:var(--surface-2);box-shadow:0 0 0 1px var(--line-2)}}
 .rs-own{margin-top:var(--sp-8)}
+.rs-tools{position:sticky;top:0;z-index:var(--z-sticky);display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-3);margin-top:var(--sp-6);padding-block:var(--sp-3);background:var(--bg)}
+.rs-tools input{flex:1 1 240px;min-width:0;max-width:360px;min-height:var(--hit);padding:0 var(--sp-4);background:var(--surface-2);border:1px solid var(--line-2);border-radius:var(--r-ctl);color:var(--ink);font:inherit;font-size:var(--fs-ui)}
+.rs-tools input::placeholder{color:var(--muted)}
+.rs-tools input:focus-visible,.rs-filters button:focus-visible,.rs-group h2 a:focus-visible{outline:var(--focus-ring);outline-offset:2px}
+.rs-tools > .rs-meta{margin-left:auto}
+.rs-filters{display:flex;flex-wrap:wrap;gap:var(--sp-1)}
+.rs-filters button{min-height:var(--hit);padding:0 var(--sp-3);border:0;border-radius:var(--r-ctl);background:transparent;color:var(--muted);font:inherit;font-size:var(--fs-ui);white-space:nowrap;cursor:pointer;
+  transition:color var(--dur-hover) var(--ease-out),background-color var(--dur-hover) var(--ease-out)}
+.rs-filters button[aria-pressed=true]{color:var(--ink);background:var(--raised)}
+.rs-group h2 a{color:inherit}
+@media (hover:hover){.rs-filters button:hover{color:var(--ink);background:var(--raised)} .rs-group h2 a:hover{text-decoration:underline;text-underline-offset:3px}}
+.rs-about,.rs-none{margin-top:var(--sp-2);color:var(--ink-2);font-size:var(--fs-ui);max-width:var(--measure)}
+.rs-none{margin-top:var(--sp-6)}
+.rs-marks{display:flex;flex-wrap:wrap;gap:var(--sp-1) var(--sp-4);font-size:var(--fs-label);color:var(--ink-2)}
+@media (max-width:640px){.rs-tools{position:static} .rs-tools input{max-width:none;flex-basis:100%}}
