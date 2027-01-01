@@ -291,168 +291,168 @@
      "label": "Eye close-up, looking at the camera, centred: the opening shot",
      "kind": "image",
      "size": "1792x1344",
-     "file": "assets/eye.jpg",
-     "where": "every eye.jpg in page.html and assets/film.js"
+     "file": "assets/eye.webp",
+     "where": "every eye.webp in page.html and assets/film.js"
     },
     {
      "key": "eye-neg",
      "label": "The eye, blue negative version",
      "kind": "image",
      "size": "1792x1344",
-     "file": "assets/eye-neg.jpg",
-     "where": "every eye-neg.jpg in page.html and assets/film.js"
+     "file": "assets/eye-neg.webp",
+     "where": "every eye-neg.webp in page.html and assets/film.js"
     },
     {
      "key": "hands",
      "label": "Two hands reaching, one holding a phone, on black; gap in the middle",
      "kind": "image",
      "size": "2000x951",
-     "file": "assets/hands.jpg",
-     "where": "every hands.jpg in page.html and assets/film.js"
+     "file": "assets/hands.webp",
+     "where": "every hands.webp in page.html and assets/film.js"
     },
     {
      "key": "hands-hot",
      "label": "The hands, heat-map version",
      "kind": "image",
      "size": "2000x951",
-     "file": "assets/hands-hot.jpg",
-     "where": "every hands-hot.jpg in page.html and assets/film.js"
+     "file": "assets/hands-hot.webp",
+     "where": "every hands-hot.webp in page.html and assets/film.js"
     },
     {
      "key": "hands2",
      "label": "Second pair of hands, on black",
      "kind": "image",
      "size": "1792x1344",
-     "file": "assets/hands2.jpg",
-     "where": "every hands2.jpg in page.html and assets/film.js"
+     "file": "assets/hands2.webp",
+     "where": "every hands2.webp in page.html and assets/film.js"
     },
     {
      "key": "hands2-neg",
      "label": "Second hands, blue negative version",
      "kind": "image",
      "size": "1792x1344",
-     "file": "assets/hands2-neg.jpg",
-     "where": "every hands2-neg.jpg in page.html and assets/film.js"
+     "file": "assets/hands2-neg.webp",
+     "where": "every hands2-neg.webp in page.html and assets/film.js"
     },
     {
      "key": "dove",
      "label": "Bird with open wings, on black",
      "kind": "image",
      "size": "1792x1344",
-     "file": "assets/dove.jpg",
-     "where": "every dove.jpg in page.html and assets/film.js"
+     "file": "assets/dove.webp",
+     "where": "every dove.webp in page.html and assets/film.js"
     },
     {
      "key": "dove-neg",
      "label": "The bird, blue negative version",
      "kind": "image",
      "size": "1792x1344",
-     "file": "assets/dove-neg.jpg",
-     "where": "every dove-neg.jpg in page.html and assets/film.js"
+     "file": "assets/dove-neg.webp",
+     "where": "every dove-neg.webp in page.html and assets/film.js"
     },
     {
      "key": "dove-hot",
      "label": "The bird, heat-map version",
      "kind": "image",
      "size": "1792x1344",
-     "file": "assets/dove-hot.jpg",
-     "where": "every dove-hot.jpg in page.html and assets/film.js"
+     "file": "assets/dove-hot.webp",
+     "where": "every dove-hot.webp in page.html and assets/film.js"
     },
     {
      "key": "garden",
      "label": "Garden, wide",
      "kind": "image",
      "size": "1792x1344",
-     "file": "assets/garden.jpg",
-     "where": "every garden.jpg in page.html and assets/film.js"
+     "file": "assets/garden.webp",
+     "where": "every garden.webp in page.html and assets/film.js"
     },
     {
      "key": "garden2",
      "label": "Second garden view",
      "kind": "image",
      "size": "1792x1344",
-     "file": "assets/garden2.jpg",
-     "where": "every garden2.jpg in page.html and assets/film.js"
+     "file": "assets/garden2.webp",
+     "where": "every garden2.webp in page.html and assets/film.js"
     },
     {
      "key": "garden-hot",
      "label": "The garden, heat-map version",
      "kind": "image",
      "size": "1792x1344",
-     "file": "assets/garden-hot.jpg",
-     "where": "every garden-hot.jpg in page.html and assets/film.js"
+     "file": "assets/garden-hot.webp",
+     "where": "every garden-hot.webp in page.html and assets/film.js"
     },
     {
      "key": "field",
      "label": "Flower field under a big sky: the drop",
      "kind": "image",
      "size": "1792x1344",
-     "file": "assets/field.jpg",
-     "where": "every field.jpg in page.html and assets/film.js"
+     "file": "assets/field.webp",
+     "where": "every field.webp in page.html and assets/film.js"
     },
     {
      "key": "y2k",
      "label": "Flat lay of small objects",
      "kind": "image",
      "size": "1408x1760",
-     "file": "assets/y2k.jpg",
-     "where": "every y2k.jpg in page.html and assets/film.js"
+     "file": "assets/y2k.webp",
+     "where": "every y2k.webp in page.html and assets/film.js"
     },
     {
      "key": "y2k2",
      "label": "Second flat lay",
      "kind": "image",
      "size": "1408x1760",
-     "file": "assets/y2k2.jpg",
-     "where": "every y2k2.jpg in page.html and assets/film.js"
+     "file": "assets/y2k2.webp",
+     "where": "every y2k2.webp in page.html and assets/film.js"
     },
     {
      "key": "desk",
      "label": "Desk with an old computer",
      "kind": "image",
      "size": "1792x1344",
-     "file": "assets/desk.jpg",
-     "where": "every desk.jpg in page.html and assets/film.js"
+     "file": "assets/desk.webp",
+     "where": "every desk.webp in page.html and assets/film.js"
     },
     {
      "key": "desk2",
      "label": "Second desk picture",
      "kind": "image",
      "size": "1408x1760",
-     "file": "assets/desk2.jpg",
-     "where": "every desk2.jpg in page.html and assets/film.js"
+     "file": "assets/desk2.webp",
+     "where": "every desk2.webp in page.html and assets/film.js"
     },
     {
      "key": "lily",
      "label": "Potted flower",
      "kind": "image",
      "size": "1408x1760",
-     "file": "assets/lily.jpg",
-     "where": "every lily.jpg in page.html and assets/film.js"
+     "file": "assets/lily.webp",
+     "where": "every lily.webp in page.html and assets/film.js"
     },
     {
      "key": "lily2",
      "label": "Flower close-up",
      "kind": "image",
      "size": "1408x1760",
-     "file": "assets/lily2.jpg",
-     "where": "every lily2.jpg in page.html and assets/film.js"
+     "file": "assets/lily2.webp",
+     "where": "every lily2.webp in page.html and assets/film.js"
     },
     {
      "key": "book",
      "label": "Blank notebook on a desk, seen from above. The page overlay is placed for this picture: keep its layout",
      "kind": "image",
      "size": "1408x1760",
-     "file": "assets/book.jpg",
-     "where": "every book.jpg in page.html and assets/film.js"
+     "file": "assets/book.webp",
+     "where": "every book.webp in page.html and assets/film.js"
     },
     {
      "key": "thumb",
      "label": "Small picture in the phone message",
      "kind": "image",
      "size": "560x324",
-     "file": "assets/thumb.jpg",
-     "where": "every thumb.jpg in page.html and assets/film.js"
+     "file": "assets/thumb.webp",
+     "where": "every thumb.webp in page.html and assets/film.js"
     },
     {
      "key": "statue",
@@ -482,12 +482,12 @@
     "flip phone",
     "pixel"
    ],
-   "hash": "30e919576ce0",
+   "hash": "f693362d2ae0",
    "hasSource": true,
-   "previewBytes": 4610302,
+   "previewBytes": 4839949,
    "zip": {
-    "bytes": 7059767,
-    "hash": "4d4de688"
+    "bytes": 5096168,
+    "hash": "f2e42c0c"
    },
    "published": "2027-01-01",
    "modified": "2027-01-01"
@@ -692,23 +692,23 @@
    "slots": [
     {
      "key": "painting",
-     "label": "First figure: remake matador.jpg, -hole.jpg, -cut.webp, -outline.webp and -shadow.webp together. This one is the painting",
+     "label": "First figure: remake matador.webp, -hole.webp, -cut.webp, -outline.webp and -shadow.webp together. This one is the painting",
      "kind": "image",
      "size": "1052x1600",
-     "file": "assets/matador.jpg",
-     "where": "every matador.jpg in page.html"
+     "file": "assets/matador.webp",
+     "where": "every matador.webp in page.html"
     },
     {
      "key": "painting-hole",
-     "label": "First figure: remake matador.jpg, -hole.jpg, -cut.webp, -outline.webp and -shadow.webp together. This one is the painting with a blank where the figure was",
+     "label": "First figure: remake matador.webp, -hole.webp, -cut.webp, -outline.webp and -shadow.webp together. This one is the painting with a blank where the figure was",
      "kind": "image",
      "size": "1052x1600",
-     "file": "assets/matador-hole.jpg",
-     "where": "every matador-hole.jpg in page.html"
+     "file": "assets/matador-hole.webp",
+     "where": "every matador-hole.webp in page.html"
     },
     {
      "key": "figure",
-     "label": "First figure: remake matador.jpg, -hole.jpg, -cut.webp, -outline.webp and -shadow.webp together. This one is the figure, clear background",
+     "label": "First figure: remake matador.webp, -hole.webp, -cut.webp, -outline.webp and -shadow.webp together. This one is the figure, clear background",
      "kind": "image",
      "size": "1029x1500",
      "file": "assets/matador-cut.webp",
@@ -716,7 +716,7 @@
     },
     {
      "key": "figure-outline",
-     "label": "First figure: remake matador.jpg, -hole.jpg, -cut.webp, -outline.webp and -shadow.webp together. This one is the outline of the figure",
+     "label": "First figure: remake matador.webp, -hole.webp, -cut.webp, -outline.webp and -shadow.webp together. This one is the outline of the figure",
      "kind": "image",
      "size": "1053x1524",
      "file": "assets/matador-outline.webp",
@@ -724,7 +724,7 @@
     },
     {
      "key": "figure-shadow",
-     "label": "First figure: remake matador.jpg, -hole.jpg, -cut.webp, -outline.webp and -shadow.webp together. This one is the shadow of the figure",
+     "label": "First figure: remake matador.webp, -hole.webp, -cut.webp, -outline.webp and -shadow.webp together. This one is the shadow of the figure",
      "kind": "image",
      "size": "318x435",
      "file": "assets/matador-shadow.webp",
@@ -735,40 +735,40 @@
      "label": "Wide painting the figure walks into",
      "kind": "image",
      "size": "1920x1080",
-     "file": "assets/sea.jpg",
-     "where": "every sea.jpg in page.html"
+     "file": "assets/sea.webp",
+     "where": "every sea.webp in page.html"
     },
     {
      "key": "print",
      "label": "Tall print that floods the frame",
      "kind": "image",
      "size": "1300x1931",
-     "file": "assets/naruto.jpg",
-     "where": "every naruto.jpg in page.html"
+     "file": "assets/naruto.webp",
+     "where": "every naruto.webp in page.html"
     },
     {
      "key": "zoomed",
      "label": "Painting for the deep zoom",
      "kind": "image",
      "size": "2200x1727",
-     "file": "assets/wheat.jpg",
-     "where": "every wheat.jpg in page.html"
+     "file": "assets/wheat.webp",
+     "where": "every wheat.webp in page.html"
     },
     {
      "key": "detail",
      "label": "Sharp crop of the zoomed painting, from the same place in the picture",
      "kind": "image",
      "size": "1100x620",
-     "file": "assets/wheat-detail.jpg",
-     "where": "every wheat-detail.jpg in page.html"
+     "file": "assets/wheat-detail.webp",
+     "where": "every wheat-detail.webp in page.html"
     },
     {
      "key": "flower",
      "label": "Painting that breaks into pieces",
      "kind": "image",
      "size": "1000x1242",
-     "file": "assets/sunflowers.jpg",
-     "where": "every sunflowers.jpg in page.html"
+     "file": "assets/sunflowers.webp",
+     "where": "every sunflowers.webp in page.html"
     },
     {
      "key": "plate",
@@ -783,16 +783,16 @@
      "label": "Grid of 16 x 12 works, each cell 192x240",
      "kind": "image",
      "size": "3072x2880",
-     "file": "assets/atlas.jpg",
-     "where": "every atlas.jpg in page.html"
+     "file": "assets/atlas.webp",
+     "where": "every atlas.webp in page.html"
     },
     {
      "key": "wall",
      "label": "Wall surface",
      "kind": "image",
      "size": "1920x1080",
-     "file": "assets/wall.jpg",
-     "where": "every wall.jpg in page.html"
+     "file": "assets/wall.webp",
+     "where": "every wall.webp in page.html"
     }
    ],
    "tags": [
@@ -809,8 +809,8 @@
    "hasSource": true,
    "previewBytes": 4544690,
    "zip": {
-    "bytes": 8063727,
-    "hash": "5b00d19f"
+    "bytes": 4020397,
+    "hash": "41f9bb9e"
    },
    "published": "2027-01-01",
    "modified": "2027-01-01"
@@ -910,40 +910,40 @@
      "label": "The hook photograph, seen through bars",
      "kind": "image",
      "size": "1920x1280",
-     "file": "assets/market-stall.jpg",
-     "where": "assets/market-stall.jpg"
+     "file": "assets/market-stall.webp",
+     "where": "assets/market-stall.webp"
     },
     {
      "key": "market-mat",
      "label": "Second place, seen from above",
      "kind": "image",
      "size": "1920x1280",
-     "file": "assets/market-mat.jpg",
-     "where": "assets/market-mat.jpg"
+     "file": "assets/market-mat.webp",
+     "where": "assets/market-mat.webp"
     },
     {
      "key": "forest",
      "label": "Third place, tall shapes",
      "kind": "image",
      "size": "1700x1133",
-     "file": "assets/forest.jpg",
-     "where": "assets/forest.jpg"
+     "file": "assets/forest.webp",
+     "where": "assets/forest.webp"
     },
     {
      "key": "harbour",
      "label": "Fourth place, calm",
      "kind": "image",
      "size": "1920x1080",
-     "file": "assets/harbour.jpg",
-     "where": "assets/harbour.jpg"
+     "file": "assets/harbour.webp",
+     "where": "assets/harbour.webp"
     },
     {
      "key": "platform",
      "label": "The spectacle photograph, with depth",
      "kind": "image",
      "size": "1920x1280",
-     "file": "assets/platform.jpg",
-     "where": "assets/platform.jpg"
+     "file": "assets/platform.webp",
+     "where": "assets/platform.webp"
     }
    ],
    "tags": [
@@ -959,8 +959,8 @@
    "hasSource": true,
    "previewBytes": 3164924,
    "zip": {
-    "bytes": 7903880,
-    "hash": "5878210d"
+    "bytes": 4383261,
+    "hash": "6c4af14c"
    },
    "published": "2027-01-01",
    "modified": "2027-01-01"
@@ -1221,12 +1221,12 @@
     "3d",
     "dark-and-light"
    ],
-   "hash": "92913775cc30",
+   "hash": "ed90b800efa3",
    "hasSource": true,
-   "previewBytes": 1639126,
+   "previewBytes": 1566044,
    "zip": {
-    "bytes": 2410283,
-    "hash": "89b344e6"
+    "bytes": 2284716,
+    "hash": "e89a0668"
    },
    "published": "2026-12-29",
    "modified": "2026-12-30"
@@ -1307,15 +1307,15 @@
     "flat print"
    ],
    "style": "Mid-century wooden toys and flat printed toy boxes",
-   "hash": "ec968173ee76",
+   "hash": "e672ac974c7f",
    "hasSource": true,
-   "previewBytes": 1937924,
+   "previewBytes": 1920392,
    "zip": {
-    "bytes": 63457,
-    "hash": "84ef97e4"
+    "bytes": 100563,
+    "hash": "5f6ae372"
    },
    "published": "2026-12-29",
-   "modified": "2026-12-29"
+   "modified": "2026-12-30"
   },
   {
    "id": "patent-drawing",
@@ -1411,12 +1411,12 @@
     "product"
    ],
    "style": "A letters-patent sheet of the 1890s",
-   "hash": "57338379eab5",
+   "hash": "e6a3af260126",
    "hasSource": true,
-   "previewBytes": 1053907,
+   "previewBytes": 1048515,
    "zip": {
-    "bytes": 172376,
-    "hash": "21062e48"
+    "bytes": 161762,
+    "hash": "6f864ff2"
    },
    "published": "2026-12-28",
    "modified": "2026-12-30"
@@ -1504,15 +1504,15 @@
     "sunset"
    ],
    "style": "Early 1980s broadcast video on tape",
-   "hash": "839f06f9f571",
+   "hash": "dfe39877116d",
    "hasSource": true,
-   "previewBytes": 1645554,
+   "previewBytes": 1664012,
    "zip": {
-    "bytes": 118299,
-    "hash": "92cf596d"
+    "bytes": 135466,
+    "hash": "52085b34"
    },
    "published": "2026-12-28",
-   "modified": "2026-12-29"
+   "modified": "2026-12-30"
   },
   {
    "id": "swap-field",
@@ -1675,15 +1675,15 @@
     "hand lettering"
    ],
    "style": "Flat coloured paper cut with scissors",
-   "hash": "f2c74f9caada",
+   "hash": "eaf9e83b7327",
    "hasSource": true,
-   "previewBytes": 884867,
+   "previewBytes": 741898,
    "zip": {
-    "bytes": 108588,
-    "hash": "6a62d695"
+    "bytes": 48566,
+    "hash": "d889f7d2"
    },
    "published": "2026-12-28",
-   "modified": "2026-12-29"
+   "modified": "2026-12-30"
   },
   {
    "id": "kintsugi-mark",
@@ -1761,15 +1761,15 @@
     "webgl"
    ],
    "style": "A studio product photograph",
-   "hash": "bfd4bbd4039b",
+   "hash": "5315796a9436",
    "hasSource": true,
-   "previewBytes": 917235,
+   "previewBytes": 899266,
    "zip": {
-    "bytes": 214541,
-    "hash": "2d68e690"
+    "bytes": 183515,
+    "hash": "c65f27e2"
    },
    "published": "2026-12-29",
-   "modified": "2026-12-29"
+   "modified": "2026-12-30"
   },
   {
    "id": "tracking-hud",
@@ -1894,12 +1894,12 @@
     "titles"
    ],
    "style": "A computer-vision tracking overlay on big words, cut fast",
-   "hash": "d5a6538731b9",
+   "hash": "d2b97ca84f66",
    "hasSource": true,
-   "previewBytes": 1965576,
+   "previewBytes": 1933941,
    "zip": {
-    "bytes": 117812,
-    "hash": "86f52430"
+    "bytes": 105519,
+    "hash": "84b8835c"
    },
    "published": "2026-12-30",
    "modified": "2026-12-30"
@@ -2356,15 +2356,15 @@
     "event"
    ],
    "style": "Two-ink screen and riso print",
-   "hash": "4c948c8bba5d",
+   "hash": "efd4736099e3",
    "hasSource": true,
-   "previewBytes": 2087790,
+   "previewBytes": 2022056,
    "zip": {
-    "bytes": 132238,
-    "hash": "66fe4c71"
+    "bytes": 116244,
+    "hash": "3bf8ca26"
    },
    "published": "2026-12-28",
-   "modified": "2026-12-29"
+   "modified": "2026-12-30"
   },
   {
    "id": "one-bit-desktop",
@@ -2478,15 +2478,15 @@
     "monochrome"
    ],
    "style": "A one-bit desktop on a 480 x 270 grid, scaled up with hard pixels",
-   "hash": "7adde127b78c",
+   "hash": "34d183abfd60",
    "hasSource": true,
-   "previewBytes": 607540,
+   "previewBytes": 564955,
    "zip": {
-    "bytes": 94455,
-    "hash": "827e4cd6"
+    "bytes": 82236,
+    "hash": "92e6080d"
    },
    "published": "2026-12-28",
-   "modified": "2026-12-29"
+   "modified": "2026-12-30"
   },
   {
    "id": "crowd-word",
@@ -2668,15 +2668,15 @@
     "typography"
    ],
    "style": "An electromechanical station board",
-   "hash": "96751c690d24",
+   "hash": "72df801fc72c",
    "hasSource": true,
-   "previewBytes": 749096,
+   "previewBytes": 763753,
    "zip": {
-    "bytes": 137863,
-    "hash": "7bad1691"
+    "bytes": 233822,
+    "hash": "85ac542f"
    },
    "published": "2026-12-28",
-   "modified": "2026-12-29"
+   "modified": "2026-12-30"
   },
   {
    "id": "torn-paper-story",
@@ -2791,15 +2791,15 @@
     "science"
    ],
    "style": "Hand-made editorial collage",
-   "hash": "f58ffa4f06eb",
+   "hash": "909ebb0666ef",
    "hasSource": true,
-   "previewBytes": 3381477,
+   "previewBytes": 3238193,
    "zip": {
-    "bytes": 235182,
-    "hash": "5eca5abf"
+    "bytes": 185643,
+    "hash": "0cf35088"
    },
    "published": "2026-12-28",
-   "modified": "2026-12-29"
+   "modified": "2026-12-30"
   },
   {
    "id": "one-line-route",
@@ -2944,15 +2944,15 @@
     "titles"
    ],
    "style": "Black, warm white, one flat vermilion",
-   "hash": "00d21fbed2d7",
+   "hash": "c6e2372a0360",
    "hasSource": true,
-   "previewBytes": 2346493,
+   "previewBytes": 2314581,
    "zip": {
-    "bytes": 90684,
-    "hash": "0c1feaca"
+    "bytes": 84525,
+    "hash": "1ca47d1c"
    },
    "published": "2026-12-29",
-   "modified": "2026-12-29"
+   "modified": "2026-12-30"
   },
   {
    "id": "matchbox-mark",
@@ -3034,15 +3034,15 @@
     "square"
    ],
    "style": "A matchbox label of the 1950s and 1960s",
-   "hash": "e71a99c2e834",
+   "hash": "07b2189fd59f",
    "hasSource": true,
-   "previewBytes": 432330,
+   "previewBytes": 390615,
    "zip": {
-    "bytes": 142156,
-    "hash": "af9cf278"
+    "bytes": 102727,
+    "hash": "470fe299"
    },
    "published": "2026-12-28",
-   "modified": "2026-12-29"
+   "modified": "2026-12-30"
   },
   {
    "id": "track-card",
@@ -3270,12 +3270,12 @@
     "colour"
    ],
    "style": "Glossy 3D ring on saturated gradient grounds",
-   "hash": "2d6d5feccfe6",
+   "hash": "b7d64c68665e",
    "hasSource": true,
-   "previewBytes": 559739,
+   "previewBytes": 574895,
    "zip": {
-    "bytes": 282084,
-    "hash": "f98d4e12"
+    "bytes": 292386,
+    "hash": "bb56f9a5"
    },
    "published": "2026-12-30",
    "modified": "2026-12-30"
@@ -3368,15 +3368,15 @@
     "titles"
    ],
    "style": "After the Zurich concert posters of the 1950s and 60s",
-   "hash": "68b0cd649582",
+   "hash": "162401fee3a7",
    "hasSource": true,
-   "previewBytes": 584793,
+   "previewBytes": 567917,
    "zip": {
-    "bytes": 82117,
-    "hash": "a86d03c5"
+    "bytes": 181966,
+    "hash": "7b0b33cb"
    },
    "published": "2026-12-28",
-   "modified": "2026-12-29"
+   "modified": "2026-12-30"
   },
   {
    "id": "shopfront-repaint",
@@ -3563,15 +3563,15 @@
     "print"
    ],
    "style": "A thermal till receipt photographed flat on one saturated ground under one hard light",
-   "hash": "55ecb0ad5ebf",
+   "hash": "f81021fe5821",
    "hasSource": true,
-   "previewBytes": 1623427,
+   "previewBytes": 1551006,
    "zip": {
-    "bytes": 125204,
-    "hash": "66d1d12c"
+    "bytes": 149666,
+    "hash": "86420d9e"
    },
    "published": "2026-12-28",
-   "modified": "2026-12-29"
+   "modified": "2026-12-30"
   },
   {
    "id": "key-letters",
@@ -3734,12 +3734,12 @@
     "no text"
    ],
    "style": "Glowing moths in a blue photogram, soft and grainy",
-   "hash": "435d5a032477",
+   "hash": "3b313d2dead6",
    "hasSource": true,
-   "previewBytes": 2219775,
+   "previewBytes": 2205427,
    "zip": {
-    "bytes": 230119,
-    "hash": "38292eea"
+    "bytes": 213093,
+    "hash": "d8cb9cff"
    },
    "published": "2026-12-30",
    "modified": "2026-12-30"
@@ -3906,15 +3906,15 @@
     "titles"
    ],
    "style": "Flat two colour poster type that is cut, repeated, bent and rolled",
-   "hash": "aac4f72e84f0",
+   "hash": "a0d38242e5de",
    "hasSource": true,
-   "previewBytes": 2544367,
+   "previewBytes": 2413915,
    "zip": {
-    "bytes": 84876,
-    "hash": "5dff8ee9"
+    "bytes": 45016,
+    "hash": "61ee1e85"
    },
    "published": "2026-12-28",
-   "modified": "2026-12-29"
+   "modified": "2026-12-30"
   },
   {
    "id": "tile-steps",
@@ -4131,15 +4131,15 @@
     "saas",
     "launch"
    ],
-   "hash": "adc3100e2aee",
+   "hash": "5acd16980053",
    "hasSource": true,
-   "previewBytes": 708948,
+   "previewBytes": 632033,
    "zip": {
-    "bytes": 159337,
-    "hash": "410c9595"
+    "bytes": 106139,
+    "hash": "b17f4fcc"
    },
    "published": "2026-12-27",
-   "modified": "2026-12-29"
+   "modified": "2026-12-30"
   },
   {
    "id": "fruit-sticker-sale",
@@ -4518,15 +4518,15 @@
     "saas",
     "launch"
    ],
-   "hash": "828f4942ac9d",
+   "hash": "06aed7ec3e32",
    "hasSource": true,
-   "previewBytes": 714395,
+   "previewBytes": 672657,
    "zip": {
-    "bytes": 155432,
-    "hash": "6a4d077b"
+    "bytes": 131291,
+    "hash": "9c666384"
    },
    "published": "2026-12-27",
-   "modified": "2026-12-29"
+   "modified": "2026-12-30"
   },
   {
    "id": "terminal-demo",
@@ -4750,12 +4750,12 @@
     "developer tool",
     "typing"
    ],
-   "hash": "e25d5478c9df",
+   "hash": "c29743092876",
    "hasSource": true,
-   "previewBytes": 1066339,
+   "previewBytes": 1074301,
    "zip": {
-    "bytes": 142490,
-    "hash": "5f51661f"
+    "bytes": 112205,
+    "hash": "8d25c923"
    },
    "published": "2026-11-21",
    "modified": "2026-12-30"
@@ -5041,15 +5041,15 @@
     "saas",
     "launch"
    ],
-   "hash": "652050930e26",
+   "hash": "c21fb80fee22",
    "hasSource": true,
-   "previewBytes": 795217,
+   "previewBytes": 717385,
    "zip": {
-    "bytes": 217491,
-    "hash": "55cd0996"
+    "bytes": 141423,
+    "hash": "947e7ea7"
    },
    "published": "2026-12-27",
-   "modified": "2026-12-29"
+   "modified": "2026-12-30"
   },
   {
    "id": "stat-poster",
@@ -5170,12 +5170,12 @@
     "bar chart",
     "photo"
    ],
-   "hash": "3fa4966a1392",
+   "hash": "f7f6df4df992",
    "hasSource": true,
-   "previewBytes": 951926,
+   "previewBytes": 947368,
    "zip": {
-    "bytes": 907201,
-    "hash": "0d1688f5"
+    "bytes": 907277,
+    "hash": "ddde4740"
    },
    "published": "2026-11-29",
    "modified": "2026-12-30"

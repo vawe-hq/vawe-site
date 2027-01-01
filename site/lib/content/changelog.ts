@@ -10,6 +10,40 @@ export type Release = { version: string; date: string; beta: boolean; summary: s
 
 export const RELEASES: Release[] = [
   {
+    version: "0.1.1",
+    date: "2027-01-01",
+    beta: true,
+    summary: "Longer films and a sound kit. vawe now comes with three launch films you can change, and 389 free sound effects you call by name.",
+    install: "npm install github:vawe-hq/vawe#v0.1.1",
+    changes: [
+      {
+        kind: "Added",
+        items: [
+          [{ strong: "Launch films." }, " Three templates of about 33\u00a0seconds, with photos, footage and 3D: ", { text: "field recorder", href: "/templates/field-recorder" }, ", ", { text: "open museum", href: "/templates/open-museum" }, " and ", { text: "pink desktop", href: "/templates/pink-desktop" }, "."],
+          [{ strong: "14 new templates." }, " That makes 38 in all. ", { text: "See the templates", href: "/templates" }, "."],
+          [{ strong: "389 free sound effects." }, " Put the name of a sound in the page, and its hit lands on the second you give it. Your own sound files still work."],
+          [{ strong: "Two guides for AI agents." }, " One turns a video you like into a template. The other makes a 3D film cut to a song."],
+        ],
+      },
+      {
+        kind: "Fixed",
+        items: [
+          ["3D pages failed with the downloaded engine. They draw now."],
+          ["Some very full frames could not be drawn. They draw now."],
+          ["A shape cut with clip-path: path() now works."],
+        ],
+      },
+      {
+        kind: "Known limits",
+        items: [
+          ["3D scenes (WebGL, three.js) and the lens effects need a Mac with Apple silicon. On Linux and Intel Macs, vawe stops on such a page and says why. 8 of the 38 templates need it."],
+          ["On Windows, use WSL 2 or Docker."],
+          ["This version is not on npm. Install it from GitHub."],
+        ],
+      },
+    ],
+  },
+  {
     version: "0.1.0",
     date: "2027-01-01",
     beta: true,
